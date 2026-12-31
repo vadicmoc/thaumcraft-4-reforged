@@ -2,6 +2,11 @@ package thaumcraft.platform;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -21,7 +26,16 @@ public final class GolemFluids {
 
     public static FluidStack contained(ItemStack stack) {
         if (stack.isEmpty()) return FluidStack.EMPTY;
-        return net.neoforged.neoforge.transfer.fluid.FluidUtil.getFirstStackContained(stack);
+        Storage<FluidVariant> storage = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
+        if (storage == null) return FluidStack.EMPTY;
+        for (StorageView<FluidVariant> view : storage.nonEmptyViews()) {
+            int millibuckets = (int) (view.getAmount() / 81L);
+            if (millibuckets > 0) {
+                FluidVariant variant = view.getResource();
+                return new FluidStack(variant.getFluid(), millibuckets, variant.getComponentsPatch());
+            }
+        }
+        return FluidStack.EMPTY;
     }
 
     public static FluidStack pickup(Level level, BlockPos pos, boolean simulate) {
