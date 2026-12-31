@@ -23,6 +23,7 @@ public final class StackData {
 
     public static <T> StackKey<T> registerTransient(String name) {
         DataComponentType<T> type = DataComponentType.<T>builder().build();
-        return new StackKey<>(Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(name), type)::get);
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(name), type);
+        return new StackKey<>(() -> type);
     }
 }
