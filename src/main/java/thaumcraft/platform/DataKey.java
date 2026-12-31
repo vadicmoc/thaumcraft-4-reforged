@@ -2,20 +2,23 @@ package thaumcraft.platform;
 
 import com.mojang.serialization.Codec;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import org.jspecify.annotations.Nullable;
 
 public final class DataKey<T> {
-    private final Supplier<AttachmentType<T>> type;
+    private final AttachmentType<T> type;
+    private final Supplier<T> defaultValue;
 
-    DataKey(Supplier<AttachmentType<T>> type) {
+    DataKey(AttachmentType<T> type, Supplier<T> defaultValue) {
         this.type = type;
+        this.defaultValue = defaultValue;
     }
 
     public static <T> Builder<T> builder(String name, Supplier<T> defaultValue) {
@@ -31,7 +34,7 @@ public final class DataKey<T> {
     }
 
     public T get(Level holder) {
-        return read(holder);
+        return read((AttachmentTarget) holder);
     }
 
     public void set(Entity holder, T value) {
@@ -43,7 +46,7 @@ public final class DataKey<T> {
     }
 
     public void set(Level holder, T value) {
-        write(holder, value);
+        write((AttachmentTarget) holder, value);
     }
 
     public boolean has(Entity holder) {
@@ -55,7 +58,7 @@ public final class DataKey<T> {
     }
 
     public boolean has(Level holder) {
-        return exists(holder);
+        return exists((AttachmentTarget) holder);
     }
 
     public void remove(Entity holder) {
@@ -67,7 +70,7 @@ public final class DataKey<T> {
     }
 
     public void remove(Level holder) {
-        delete(holder);
+        delete((AttachmentTarget) holder);
     }
 
     public void sync(Entity holder) {
@@ -79,27 +82,28 @@ public final class DataKey<T> {
     }
 
     public void sync(Level holder) {
-        push(holder);
+        push((AttachmentTarget) holder);
     }
 
-    private T read(IAttachmentHolder holder) {
-        return holder.getData(type.get());
+    private T read(AttachmentTarget holder) {
+        return holder.getAttachedOrCreate(type, defaultValue);
     }
 
-    private void write(IAttachmentHolder holder, T value) {
-        holder.setData(type.get(), value);
+    private void write(AttachmentTarget holder, T value) {
+        holder.setAttached(type, value);
     }
 
-    private boolean exists(IAttachmentHolder holder) {
-        return holder.hasData(type.get());
+    private boolean exists(AttachmentTarget holder) {
+        return holder.hasAttached(type);
     }
 
-    private void delete(IAttachmentHolder holder) {
-        holder.removeData(type.get());
+    private void delete(AttachmentTarget holder) {
+        holder.removeAttached(type);
     }
 
-    private void push(IAttachmentHolder holder) {
-        holder.syncData(type.get());
+    private void push(AttachmentTarget holder) {
+        T value = holder.getAttachedOrCreate(type, defaultValue);
+        holder.setAttached(type, value);
     }
 
     public static final class Builder<T> {
@@ -136,21 +140,21 @@ public final class DataKey<T> {
         }
 
         public DataKey<T> build() {
-            return new DataKey<>(DataAttachments.register(name, () -> {
-                AttachmentType.Builder<T> builder = AttachmentType.builder(defaultValue);
+            AttachmentType<T> attachment = DataAttachments.register(name, builder -> {
+                builder.initializer(defaultValue);
                 if (codec != null) {
-                    builder.serialize(codec.fieldOf("value"));
+                    builder.persistent(codec.fieldOf("value").codec());
                     if (copyOnDeath) {
                         builder.copyOnDeath();
                     }
                 }
                 if (allSync != null) {
-                    builder.sync(allSync);
+                    builder.syncWith(allSync, AttachmentSyncPredicate.all());
                 } else if (selfSync != null) {
-                    builder.sync((holder, player) -> holder == player, selfSync);
+                    builder.syncWith(selfSync, AttachmentSyncPredicate.targetOnly());
                 }
-                return builder.build();
-            }));
+            });
+            return new DataKey<>(attachment, defaultValue);
         }
     }
 }
