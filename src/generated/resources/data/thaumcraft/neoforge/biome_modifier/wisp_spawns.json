@@ -1,9 +1,0 @@
-{
-  "type": "neoforge:add_spawns",
-  "biomes": "#thaumcraft:nether_mob_biomes",
-  "spawners": {
-    "type": "thaumcraft:wisp",
-    "count": 1,
-    "weight": 5
-  }
-}
