@@ -1,33 +1,31 @@
 package thaumcraft.registry;
 
 import com.mojang.serialization.MapCodec;
-import java.util.function.Supplier;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import thaumcraft.Thaumcraft;
+import thaumcraft.platform.registry.RegistryEntry;
 import thaumcraft.world.biome.MagicalForestDecorationFeature;
 import thaumcraft.world.biome.TaintDecorationFeature;
 import thaumcraft.world.gen.ThaumcraftWorldGenFeature;
 
 public final class ModFeatures {
-    private static final DeferredRegister<MapCodec<? extends Feature>> FEATURE_TYPES = DeferredRegister.create(Registries.FEATURE_TYPE, Thaumcraft.MODID);
-
-    public static final Supplier<MapCodec<ThaumcraftWorldGenFeature>> WORLD_GENERATION = FEATURE_TYPES.register("world_generation", () -> ThaumcraftWorldGenFeature.CODEC);
-    public static final Supplier<MapCodec<MagicalForestDecorationFeature>> MAGICAL_FOREST_DECORATION = FEATURE_TYPES.register(
-        "magical_forest_decoration",
-        () -> MagicalForestDecorationFeature.CODEC
-    );
-    public static final Supplier<MapCodec<TaintDecorationFeature>> TAINT_DECORATION = FEATURE_TYPES.register(
-        "taint_decoration",
-        () -> TaintDecorationFeature.CODEC
-    );
+    public static final RegistryEntry<MapCodec<ThaumcraftWorldGenFeature>> WORLD_GENERATION = register("world_generation", ThaumcraftWorldGenFeature.CODEC);
+    public static final RegistryEntry<MapCodec<MagicalForestDecorationFeature>> MAGICAL_FOREST_DECORATION = register("magical_forest_decoration", MagicalForestDecorationFeature.CODEC);
+    public static final RegistryEntry<MapCodec<TaintDecorationFeature>> TAINT_DECORATION = register("taint_decoration", TaintDecorationFeature.CODEC);
 
     private ModFeatures() {
     }
 
-    public static void register(IEventBus bus) {
-        FEATURE_TYPES.register(bus);
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static <F extends Feature<?>> RegistryEntry<MapCodec<F>> register(String name, MapCodec<F> codec) {
+        var id = Thaumcraft.id(name);
+        MapCodec<? extends Feature<?>> registered = Registry.register((Registry) BuiltInRegistries.FEATURE, id, codec);
+        return new RegistryEntry<>(id, (MapCodec<F>) registered);
+    }
+
+    public static void register() {
+        // Entries are registered eagerly when this class is initialized.
     }
 }
