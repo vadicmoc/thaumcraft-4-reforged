@@ -7,6 +7,7 @@ public final class BaublesSetup {
     }
 
     public static void register(IEventBus bus) {
+        BaubleEvents.register();
         BaubleMenus.register(bus);
         OpenBaublesPayload.register();
     }
