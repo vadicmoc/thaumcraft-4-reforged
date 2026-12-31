@@ -1,22 +1,22 @@
 package thaumcraft.platform.baubles;
 
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import thaumcraft.Thaumcraft;
 
 public final class BaubleMenus {
-    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Thaumcraft.MODID);
-
-    public static final DeferredHolder<MenuType<?>, MenuType<BaublesMenu>> EXPANDED = MENUS.register("baubles", () -> IMenuTypeExtension.create((containerId, inventory, buffer) -> new BaublesMenu(containerId, inventory)));
+    public static final MenuType<BaublesMenu> EXPANDED = Registry.register(
+        BuiltInRegistries.MENU,
+        Thaumcraft.id("baubles"),
+        new MenuType<>(BaublesMenu::new, FeatureFlags.DEFAULT_FLAGS)
+    );
 
     private BaubleMenus() {
     }
 
-    public static void register(IEventBus bus) {
-        MENUS.register(bus);
+    public static void register() {
+        // The menu type is registered during class initialization.
     }
 }
