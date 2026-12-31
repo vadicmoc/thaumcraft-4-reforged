@@ -5,138 +5,154 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
-import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
-import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public final class Transfer {
-    private static final List<Exposure<?>> ITEMS = new ArrayList<>();
-    private static final List<Exposure<?>> FLUIDS = new ArrayList<>();
+    // Fabric measures fluid in droplets: 81,000 droplets per bucket (1,000 mB).
+    private static final long DROPLETS_PER_MILLIBUCKET = 81L;
+    private static final List<ItemExposure<?>> ITEMS = new ArrayList<>();
+    private static final List<FluidExposure<?>> FLUIDS = new ArrayList<>();
 
     private Transfer() {
     }
 
-    private record Exposure<B extends BlockEntity>(Supplier<? extends BlockEntityType<B>> type, BiFunction<B, @Nullable Direction, @Nullable Object> provider) {
+    private record ItemExposure<B extends BlockEntity>(
+        Supplier<? extends BlockEntityType<B>> type,
+        BiFunction<B, @Nullable Direction, @Nullable Container> provider
+    ) {
     }
 
-    public static final class FluidTank {
-        private final Handler handler;
+    private record FluidExposure<B extends BlockEntity>(
+        Supplier<? extends BlockEntityType<B>> type,
+        BiFunction<B, @Nullable Direction, @Nullable FluidTank> provider
+    ) {
+    }
+
+    public static final class FluidTank extends SingleFluidStorage {
+        private final int capacityMillibuckets;
+        private final Predicate<FluidStack> filter;
+        private final boolean extractable;
+        private final Runnable onChanged;
 
         public FluidTank(int capacity, Predicate<FluidStack> filter, boolean extractable, Runnable onChanged) {
-            this.handler = new Handler(capacity, filter, extractable, onChanged);
+            this.capacityMillibuckets = capacity;
+            this.filter = filter;
+            this.extractable = extractable;
+            this.onChanged = onChanged;
         }
 
         public FluidStack getFluid() {
-            return handler.getResource(0).toStack(handler.getAmountAsInt(0));
+            if (amount <= 0 || variant.isBlank()) {
+                return FluidStack.EMPTY;
+            }
+            return new FluidStack(variant.getFluid(), (int) (amount / DROPLETS_PER_MILLIBUCKET), variant.getComponentsPatch());
         }
 
         public void setFluid(FluidStack stack) {
-            handler.set(0, FluidResource.of(stack), stack.getAmount());
+            if (stack.isEmpty() || stack.getAmount() <= 0) {
+                variant = FluidVariant.blank();
+                amount = 0;
+            } else {
+                variant = FluidVariant.of(stack.getFluid(), stack.getComponentsPatch());
+                amount = Math.min((long) stack.getAmount() * DROPLETS_PER_MILLIBUCKET, getCapacity(variant));
+            }
+            onChanged.run();
         }
 
         public int getAmount() {
-            return handler.getAmountAsInt(0);
+            return (int) (amount / DROPLETS_PER_MILLIBUCKET);
         }
 
         public int getCapacity() {
-            return handler.capacity();
+            return capacityMillibuckets;
         }
 
-        private static final class Handler extends FluidStacksResourceHandler {
-            private final Predicate<FluidStack> filter;
-            private final boolean extractable;
-            private final Runnable onChanged;
+        @Override
+        protected long getCapacity(FluidVariant resource) {
+            return (long) capacityMillibuckets * DROPLETS_PER_MILLIBUCKET;
+        }
 
-            private Handler(int capacity, Predicate<FluidStack> filter, boolean extractable, Runnable onChanged) {
-                super(1, capacity);
-                this.filter = filter;
-                this.extractable = extractable;
-                this.onChanged = onChanged;
-            }
+        @Override
+        protected boolean canInsert(FluidVariant resource) {
+            return !resource.isBlank() && filter.test(new FluidStack(
+                resource.getFluid(), 1, resource.getComponentsPatch()
+            ));
+        }
 
-            private int capacity() {
-                return capacity;
-            }
+        @Override
+        protected boolean canExtract(FluidVariant resource) {
+            return extractable;
+        }
 
-            @Override
-            public boolean isValid(int index, FluidResource resource) {
-                return filter.test(resource.toStack(1));
-            }
-
-            @Override
-            public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-                return extractable ? super.extract(index, resource, amount, transaction) : 0;
-            }
-
-            @Override
-            protected void onContentsChanged(int index, FluidStack previousContents) {
-                onChanged.run();
-            }
+        @Override
+        protected void onFinalCommit() {
+            onChanged.run();
         }
     }
 
-    public static <B extends BlockEntity> void exposeItems(Supplier<? extends BlockEntityType<B>> type, BiFunction<B, @Nullable Direction, @Nullable Container> provider) {
-        ITEMS.add(new Exposure<>(type, provider::apply));
+    public static <B extends BlockEntity> void exposeItems(
+        Supplier<? extends BlockEntityType<B>> type,
+        BiFunction<B, @Nullable Direction, @Nullable Container> provider
+    ) {
+        ITEMS.add(new ItemExposure<>(type, provider));
     }
 
-    public static <B extends BlockEntity> void exposeFluids(Supplier<? extends BlockEntityType<B>> type, BiFunction<B, @Nullable Direction, @Nullable FluidTank> provider) {
-        FLUIDS.add(new Exposure<>(type, provider::apply));
+    public static <B extends BlockEntity> void exposeFluids(
+        Supplier<? extends BlockEntityType<B>> type,
+        BiFunction<B, @Nullable Direction, @Nullable FluidTank> provider
+    ) {
+        FLUIDS.add(new FluidExposure<>(type, provider));
     }
 
-    public static void register(IEventBus bus) {
-        bus.addListener(Transfer::registerCapabilities);
-    }
-
-    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        for (Exposure<?> exposure : ITEMS) {
-            registerItems(event, exposure);
+    public static void register() {
+        for (ItemExposure<?> exposure : ITEMS) {
+            registerItems(exposure);
         }
-        for (Exposure<?> exposure : FLUIDS) {
-            registerFluids(event, exposure);
+        for (FluidExposure<?> exposure : FLUIDS) {
+            registerFluids(exposure);
         }
     }
 
-    private static <B extends BlockEntity> void registerItems(RegisterCapabilitiesEvent event, Exposure<B> exposure) {
-        event.registerBlockEntity(Capabilities.Item.BLOCK, exposure.type().get(), (entity, side) -> {
-            Object container = exposure.provider().apply(entity, side);
-            if (container instanceof WorldlyContainer worldly && side != null) {
-                return new WorldlyContainerWrapper(worldly, side);
-            }
-            return container instanceof Container plain ? VanillaContainerWrapper.of(plain) : null;
-        });
-    }
-
-    private static <B extends BlockEntity> void registerFluids(RegisterCapabilitiesEvent event, Exposure<B> exposure) {
-        event.registerBlockEntity(Capabilities.Fluid.BLOCK, exposure.type().get(), (entity, side) ->
-            exposure.provider().apply(entity, side) instanceof FluidTank tank ? tank.handler : null
+    private static <B extends BlockEntity> void registerItems(ItemExposure<B> exposure) {
+        ItemStorage.SIDED.registerForBlockEntity(
+            (entity, side) -> {
+                Container container = exposure.provider().apply(entity, side);
+                return container == null ? null : ContainerStorage.of(container, side);
+            },
+            exposure.type().get()
         );
     }
 
-    private static @Nullable ResourceHandler<ItemResource> items(Level level, BlockPos pos, @Nullable Direction side) {
-        return level.getCapability(Capabilities.Item.BLOCK, pos, side);
+    private static <B extends BlockEntity> void registerFluids(FluidExposure<B> exposure) {
+        FluidStorage.SIDED.registerForBlockEntity(
+            (entity, side) -> exposure.provider().apply(entity, side),
+            exposure.type().get()
+        );
     }
 
-    private static @Nullable ResourceHandler<FluidResource> fluids(Level level, BlockPos pos, @Nullable Direction side) {
-        return level.getCapability(Capabilities.Fluid.BLOCK, pos, side);
+    private static @Nullable Storage<ItemVariant> items(Level level, BlockPos pos, @Nullable Direction side) {
+        return ItemStorage.SIDED.find(level, pos, side);
+    }
+
+    private static @Nullable Storage<FluidVariant> fluids(Level level, BlockPos pos, @Nullable Direction side) {
+        return FluidStorage.SIDED.find(level, pos, side);
     }
 
     public static boolean hasItems(Level level, BlockPos pos, @Nullable Direction side) {
@@ -148,117 +164,96 @@ public final class Transfer {
     }
 
     public static List<ItemStack> contents(Level level, BlockPos pos, @Nullable Direction side) {
-        ResourceHandler<ItemResource> handler = items(level, pos, side);
-        if (handler == null) return List.of();
+        Storage<ItemVariant> storage = items(level, pos, side);
+        if (storage == null) return List.of();
         List<ItemStack> result = new ArrayList<>();
-        for (int index = 0; index < handler.size(); index++) {
-            ItemResource resource = handler.getResource(index);
-            if (!resource.isEmpty()) result.add(resource.toStack(handler.getAmountAsInt(index)));
+        for (StorageView<ItemVariant> view : storage.nonEmptyViews()) {
+            result.add(view.getResource().toStack((int) view.getAmount()));
         }
         return List.copyOf(result);
     }
 
     public static int count(Level level, BlockPos pos, @Nullable Direction side, Predicate<ItemStack> filter) {
-        ResourceHandler<ItemResource> handler = items(level, pos, side);
-        if (handler == null) {
-            return 0;
-        }
+        Storage<ItemVariant> storage = items(level, pos, side);
+        if (storage == null) return 0;
         int total = 0;
-        for (int index = 0; index < handler.size(); index++) {
-            ItemResource resource = handler.getResource(index);
-            if (!resource.isEmpty() && filter.test(resource.toStack(1))) {
-                total += handler.getAmountAsInt(index);
+        for (StorageView<ItemVariant> view : storage.nonEmptyViews()) {
+            if (filter.test(view.getResource().toStack(1))) {
+                total += (int) view.getAmount();
             }
         }
         return total;
     }
 
     public static ItemStack insert(Level level, BlockPos pos, @Nullable Direction side, ItemStack stack, boolean simulate) {
-        ResourceHandler<ItemResource> handler = items(level, pos, side);
-        if (handler == null || stack.isEmpty()) {
-            return stack;
+        Storage<ItemVariant> storage = items(level, pos, side);
+        if (storage == null || stack.isEmpty()) return stack;
+        long inserted;
+        try (Transaction transaction = Transaction.openOuter()) {
+            inserted = storage.insert(ItemVariant.of(stack), stack.getCount(), transaction);
+            if (!simulate) transaction.commit();
         }
-        try (Transaction transaction = Transaction.openRoot()) {
-            int inserted = ResourceHandlerUtil.insertStacking(handler, ItemResource.of(stack), stack.getCount(), transaction);
-            if (!simulate) {
-                transaction.commit();
-            }
-            return stack.copyWithCount(stack.getCount() - inserted);
-        }
+        return stack.copyWithCount(stack.getCount() - (int) inserted);
     }
 
     public static ItemStack extract(Level level, BlockPos pos, @Nullable Direction side, Predicate<ItemStack> filter, int maxAmount, boolean simulate) {
-        ResourceHandler<ItemResource> handler = items(level, pos, side);
-        if (handler == null || maxAmount <= 0) {
-            return ItemStack.EMPTY;
-        }
-        for (int index = 0; index < handler.size(); index++) {
-            ItemResource resource = handler.getResource(index);
-            if (resource.isEmpty() || !filter.test(resource.toStack(1))) {
-                continue;
+        Storage<ItemVariant> storage = items(level, pos, side);
+        if (storage == null || maxAmount <= 0) return ItemStack.EMPTY;
+        for (StorageView<ItemVariant> view : storage.nonEmptyViews()) {
+            ItemVariant resource = view.getResource();
+            if (!filter.test(resource.toStack(1))) continue;
+            long extracted;
+            try (Transaction transaction = Transaction.openOuter()) {
+                extracted = storage.extract(resource, maxAmount, transaction);
+                if (!simulate && extracted > 0) transaction.commit();
             }
-            try (Transaction transaction = Transaction.openRoot()) {
-                int extracted = handler.extract(index, resource, maxAmount, transaction);
-                if (extracted <= 0) {
-                    continue;
-                }
-                if (!simulate) {
-                    transaction.commit();
-                }
-                return resource.toStack(extracted);
-            }
+            if (extracted > 0) return resource.toStack((int) extracted);
         }
         return ItemStack.EMPTY;
     }
 
     public static int countFluid(Level level, BlockPos pos, @Nullable Direction side, Predicate<FluidStack> filter) {
-        ResourceHandler<FluidResource> handler = fluids(level, pos, side);
-        if (handler == null) {
-            return 0;
-        }
-        int total = 0;
-        for (int index = 0; index < handler.size(); index++) {
-            FluidResource resource = handler.getResource(index);
-            if (!resource.isEmpty() && filter.test(resource.toStack(1))) {
-                total += handler.getAmountAsInt(index);
+        Storage<FluidVariant> storage = fluids(level, pos, side);
+        if (storage == null) return 0;
+        long total = 0;
+        for (StorageView<FluidVariant> view : storage.nonEmptyViews()) {
+            FluidVariant resource = view.getResource();
+            if (filter.test(new FluidStack(resource.getFluid(), 1, resource.getComponentsPatch()))) {
+                total += view.getAmount();
             }
         }
-        return total;
+        return (int) (total / DROPLETS_PER_MILLIBUCKET);
     }
 
     public static FluidStack insertFluid(Level level, BlockPos pos, @Nullable Direction side, FluidStack stack, boolean simulate) {
-        ResourceHandler<FluidResource> handler = fluids(level, pos, side);
-        if (handler == null || stack.isEmpty()) {
-            return stack;
+        Storage<FluidVariant> storage = fluids(level, pos, side);
+        if (storage == null || stack.isEmpty()) return stack;
+        long requested = (long) stack.getAmount() * DROPLETS_PER_MILLIBUCKET;
+        long inserted;
+        try (Transaction transaction = Transaction.openOuter()) {
+            inserted = storage.insert(FluidVariant.of(stack.getFluid(), stack.getComponentsPatch()), requested, transaction);
+            if (!simulate) transaction.commit();
         }
-        try (Transaction transaction = Transaction.openRoot()) {
-            int inserted = handler.insert(FluidResource.of(stack), stack.getAmount(), transaction);
-            if (!simulate) {
-                transaction.commit();
-            }
-            return stack.copyWithAmount(stack.getAmount() - inserted);
-        }
+        int remaining = stack.getAmount() - (int) (inserted / DROPLETS_PER_MILLIBUCKET);
+        return remaining > 0 ? stack.copyWithAmount(remaining) : FluidStack.EMPTY;
     }
 
     public static FluidStack extractFluid(Level level, BlockPos pos, @Nullable Direction side, Predicate<FluidStack> filter, int maxAmount, boolean simulate) {
-        ResourceHandler<FluidResource> handler = fluids(level, pos, side);
-        if (handler == null || maxAmount <= 0) {
-            return FluidStack.EMPTY;
-        }
-        for (int index = 0; index < handler.size(); index++) {
-            FluidResource resource = handler.getResource(index);
-            if (resource.isEmpty() || !filter.test(resource.toStack(1))) {
-                continue;
+        Storage<FluidVariant> storage = fluids(level, pos, side);
+        if (storage == null || maxAmount <= 0) return FluidStack.EMPTY;
+        for (StorageView<FluidVariant> view : storage.nonEmptyViews()) {
+            FluidVariant resource = view.getResource();
+            if (!filter.test(new FluidStack(resource.getFluid(), 1, resource.getComponentsPatch()))) continue;
+            long extracted;
+            try (Transaction transaction = Transaction.openOuter()) {
+                extracted = storage.extract(resource, (long) maxAmount * DROPLETS_PER_MILLIBUCKET, transaction);
+                if (!simulate && extracted > 0) transaction.commit();
             }
-            try (Transaction transaction = Transaction.openRoot()) {
-                int extracted = handler.extract(index, resource, maxAmount, transaction);
-                if (extracted <= 0) {
-                    continue;
+            if (extracted > 0) {
+                int millibuckets = (int) (extracted / DROPLETS_PER_MILLIBUCKET);
+                if (millibuckets > 0) {
+                    return new FluidStack(resource.getFluid(), millibuckets, resource.getComponentsPatch());
                 }
-                if (!simulate) {
-                    transaction.commit();
-                }
-                return resource.toStack(extracted);
             }
         }
         return FluidStack.EMPTY;
