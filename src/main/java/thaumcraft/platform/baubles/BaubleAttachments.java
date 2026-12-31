@@ -16,7 +16,7 @@ public final class BaubleAttachments {
         Thaumcraft.id("baubles"),
         builder -> builder
             .initializer(() -> NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY))
-            .persistent(ItemStack.CODEC.listOf().xmap(BaubleAttachments::toNonNullList, ArrayList::new))
+            .persistent(ItemStack.OPTIONAL_CODEC.listOf().xmap(BaubleAttachments::toNonNullList, ArrayList::new))
             .copyOnDeath()
             .syncWith(
                 ItemStack.OPTIONAL_LIST_STREAM_CODEC.map(BaubleAttachments::toNonNullList, ArrayList::new),
