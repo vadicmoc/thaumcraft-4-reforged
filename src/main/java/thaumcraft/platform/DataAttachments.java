@@ -1,23 +1,15 @@
 package thaumcraft.platform;
 
-import java.util.function.Supplier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import java.util.function.Consumer;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import thaumcraft.Thaumcraft;
 
 public final class DataAttachments {
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, Thaumcraft.MODID);
-
     private DataAttachments() {
     }
 
-    static <T> Supplier<AttachmentType<T>> register(String name, Supplier<AttachmentType<T>> factory) {
-        return ATTACHMENTS.register(name, factory);
-    }
-
-    static void register(IEventBus bus) {
-        ATTACHMENTS.register(bus);
+    static <T> AttachmentType<T> register(String name, Consumer<AttachmentRegistry.Builder<T>> factory) {
+        return AttachmentRegistry.create(Thaumcraft.id(name), factory);
     }
 }
