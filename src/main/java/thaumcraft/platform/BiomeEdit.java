@@ -7,6 +7,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
@@ -14,14 +15,14 @@ import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class BiomeEdit {
     private static final Map<ServerLevel, Map<ChunkPos, ChunkAccess>> DIRTY = new HashMap<>();
+
+    static {
+        ServerTickEvents.END_SERVER_TICK.register(BiomeEdit::onServerTick);
+    }
 
     private BiomeEdit() {
     }
@@ -109,8 +110,7 @@ public final class BiomeEdit {
         return true;
     }
 
-    @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Post event) {
+    private static void onServerTick(MinecraftServer server) {
         if (DIRTY.isEmpty()) {
             return;
         }
