@@ -8,8 +8,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.flag.FeatureFlags;
-import thaumcraft.platform.Menus.PosFactory;
-import thaumcraft.platform.Menus.EntityFactory;
 
 public final class Menus {
     private Menus() {
