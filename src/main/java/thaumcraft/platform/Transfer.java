@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.base.SingleFluidStorage;
@@ -29,6 +30,7 @@ public final class Transfer {
     private static final long DROPLETS_PER_MILLIBUCKET = 81L;
     private static final List<ItemExposure<?>> ITEMS = new ArrayList<>();
     private static final List<FluidExposure<?>> FLUIDS = new ArrayList<>();
+    private static boolean registered;
 
     private Transfer() {
     }
@@ -127,12 +129,16 @@ public final class Transfer {
     }
 
     public static void register() {
-        for (ItemExposure<?> exposure : ITEMS) {
-            registerItems(exposure);
-        }
-        for (FluidExposure<?> exposure : FLUIDS) {
-            registerFluids(exposure);
-        }
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            if (registered) return;
+            registered = true;
+            for (ItemExposure<?> exposure : ITEMS) {
+                registerItems(exposure);
+            }
+            for (FluidExposure<?> exposure : FLUIDS) {
+                registerFluids(exposure);
+            }
+        });
     }
 
     private static <B extends BlockEntity> void registerItems(ItemExposure<B> exposure) {
