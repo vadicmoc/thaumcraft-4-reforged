@@ -63,7 +63,7 @@ public class Thaumcraft {
         ChampionKeys.init();
         thaumcraft.device.MirrorKeys.init();
         Platform.register();
-        ModEffects.register(modEventBus);
+        ModEffects.register();
         ModFluids.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
@@ -73,7 +73,7 @@ public class Thaumcraft {
         thaumcraft.registry.EldritchEntities.register(modEventBus);
         thaumcraft.registry.EldritchWorld.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
-        ModSounds.register(modEventBus);
+        ModSounds.register();
         ModFeatures.register(modEventBus);
         thaumcraft.world.gen.HalloweenFirebatSpawnModifier.register(modEventBus);
         ModVillagers.register(modEventBus);
