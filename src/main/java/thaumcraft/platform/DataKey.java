@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jspecify.annotations.Nullable;
 
@@ -33,7 +33,7 @@ public final class DataKey<T> {
         return read(holder);
     }
 
-    public T get(Level holder) {
+    public T get(ServerLevel holder) {
         return read((AttachmentTarget) holder);
     }
 
@@ -45,7 +45,7 @@ public final class DataKey<T> {
         write(holder, value);
     }
 
-    public void set(Level holder, T value) {
+    public void set(ServerLevel holder, T value) {
         write((AttachmentTarget) holder, value);
     }
 
@@ -57,7 +57,7 @@ public final class DataKey<T> {
         return exists(holder);
     }
 
-    public boolean has(Level holder) {
+    public boolean has(ServerLevel holder) {
         return exists((AttachmentTarget) holder);
     }
 
@@ -69,7 +69,7 @@ public final class DataKey<T> {
         delete(holder);
     }
 
-    public void remove(Level holder) {
+    public void remove(ServerLevel holder) {
         delete((AttachmentTarget) holder);
     }
 
@@ -81,7 +81,7 @@ public final class DataKey<T> {
         push(holder);
     }
 
-    public void sync(Level holder) {
+    public void sync(ServerLevel holder) {
         push((AttachmentTarget) holder);
     }
 
