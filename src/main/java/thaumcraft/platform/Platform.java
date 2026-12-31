@@ -8,7 +8,6 @@ public final class Platform {
     }
 
     public static void register(IEventBus bus) {
-        DataAttachments.register(bus);
         BaublesSetup.register(bus);
         Transfer.register(bus);
     }
