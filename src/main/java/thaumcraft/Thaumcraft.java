@@ -72,7 +72,7 @@ public class Thaumcraft {
         thaumcraft.registry.EldritchContent.register(modEventBus);
         thaumcraft.registry.EldritchEntities.register(modEventBus);
         thaumcraft.registry.EldritchWorld.register();
-        ModCreativeTabs.register(modEventBus);
+        ModCreativeTabs.register();
         ModSounds.register();
         ModFeatures.register();
         thaumcraft.world.gen.HalloweenFirebatSpawnModifier.register(modEventBus);
