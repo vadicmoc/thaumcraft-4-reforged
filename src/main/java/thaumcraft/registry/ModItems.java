@@ -8,7 +8,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import thaumcraft.Thaumcraft;
@@ -68,6 +67,7 @@ import thaumcraft.item.tool.VoidPickaxeItem;
 import thaumcraft.item.tool.VoidShovelItem;
 import thaumcraft.item.tool.VoidSwordItem;
 import thaumcraft.platform.ArmorSlot;
+import thaumcraft.platform.registry.RegistryEntry;
 import thaumcraft.platform.Registration;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.focus.ExcavationFocus;
@@ -348,7 +348,7 @@ public final class ModItems {
         return ITEMS.registerSimpleItem(name, properties -> Registration.food(properties, 1, 0.3F, false, 0.5F));
     }
 
-    private static DeferredItem<SpawnEggItem> spawnEgg(String name, DeferredHolder<EntityType<?>, ? extends EntityType<?>> entityType) {
+    private static DeferredItem<SpawnEggItem> spawnEgg(String name, RegistryEntry<? extends EntityType<?>> entityType) {
         return ITEMS.registerItem(name, SpawnEggItem::new, properties -> properties.spawnEgg(entityType.get()));
     }
 
