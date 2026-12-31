@@ -33,7 +33,7 @@ public final class Menus {
     }
 
     public static <M extends AbstractContainerMenu> MenuType<M> simple(MenuType.MenuSupplier<M> factory) {
-        return new MenuType<>(factory, FeatureFlags.DEFAULT_FLAGS);
+        return new MenuType<>(factory, FeatureFlags.VANILLA_SET);
     }
 
     public static void open(ServerPlayer player, MenuProvider provider) {
