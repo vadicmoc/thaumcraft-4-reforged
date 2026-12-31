@@ -1,5 +1,6 @@
 package thaumcraft.platform;
 
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,5 +34,47 @@ public final class Menus {
 
     public static <M extends AbstractContainerMenu> MenuType<M> simple(MenuType.MenuSupplier<M> factory) {
         return new MenuType<>(factory, FeatureFlags.DEFAULT_FLAGS);
+    }
+
+    public static void open(ServerPlayer player, MenuProvider provider) {
+        player.openMenu(provider);
+    }
+
+    public static void open(ServerPlayer player, MenuProvider provider, BlockPos pos) {
+        player.openMenu(new ExtendedScreenHandlerFactory<BlockPos>() {
+            @Override
+            public BlockPos getScreenOpeningData(ServerPlayer openingPlayer) {
+                return pos;
+            }
+
+            @Override
+            public net.minecraft.network.chat.Component getDisplayName() {
+                return provider.getDisplayName();
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int containerId, Inventory inventory, net.minecraft.world.entity.player.Player openingPlayer) {
+                return provider.createMenu(containerId, inventory, openingPlayer);
+            }
+        });
+    }
+
+    public static void openEntity(ServerPlayer player, MenuProvider provider, int entityId) {
+        player.openMenu(new ExtendedScreenHandlerFactory<Integer>() {
+            @Override
+            public Integer getScreenOpeningData(ServerPlayer openingPlayer) {
+                return entityId;
+            }
+
+            @Override
+            public net.minecraft.network.chat.Component getDisplayName() {
+                return provider.getDisplayName();
+            }
+
+            @Override
+            public AbstractContainerMenu createMenu(int containerId, Inventory inventory, net.minecraft.world.entity.player.Player openingPlayer) {
+                return provider.createMenu(containerId, inventory, openingPlayer);
+            }
+        });
     }
 }
