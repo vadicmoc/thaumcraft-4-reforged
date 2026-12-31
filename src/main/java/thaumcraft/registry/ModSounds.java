@@ -7,17 +7,6 @@ import thaumcraft.Thaumcraft;
 import thaumcraft.platform.registry.RegistryEntry;
 
 public final class ModSounds {
-    private static final String[] SOUND_NAMES = {
-        "urnbreak", "coins", "wand", "wandfail", "zap", "craftfail", "crystal", "cameraticks",
-        "jar", "cameraclack", "learn", "write", "erase", "page", "whispers", "hhoff", "hhon",
-        "key", "bubble", "spill", "alembicknock", "creak", "squeek", "tool", "pump", "infuser",
-        "infuserstart", "craftstart", "gore", "golemironshoot", "upgrade", "fireloop", "ice", "jacobs",
-        "shock", "rumble", "runic_shield_effect", "runic_shield_charge", "wind", "swing", "doorfail",
-        "brain", "heartbeat", "roots", "pech_idle", "pech_hit", "pech_death", "pech_trade", "pech_charge",
-        "wisplive", "wispdead", "tentacle", "swarm", "swarmattack", "crabclaw", "crabdeath", "crabtalk",
-        "egidle", "egattack", "egdeath", "egscreech", "chant", "evilportal", "fly"
-    };
-
     public static final RegistryEntry<SoundEvent> URNBREAK = register("urnbreak");
     public static final RegistryEntry<SoundEvent> COINS = register("coins");
     public static final RegistryEntry<SoundEvent> WAND = register("wand");
