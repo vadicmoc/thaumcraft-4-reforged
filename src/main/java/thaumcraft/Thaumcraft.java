@@ -76,6 +76,7 @@ public class Thaumcraft {
         ModSounds.register();
         ModFeatures.register();
         thaumcraft.world.gen.ModBiomeSpawns.register();
+        thaumcraft.world.gen.ModBiomeFeatures.register();
         ModVillagers.register();
         ModMenus.register();
         ModRecipes.register();
