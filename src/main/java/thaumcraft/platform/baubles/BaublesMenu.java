@@ -51,7 +51,7 @@ public class BaublesMenu extends AbstractCraftingMenu {
     private final BaubleInventory baubles;
 
     public BaublesMenu(int containerId, Inventory inventory) {
-        super(BaubleMenus.EXPANDED.get(), containerId, 2, 2);
+        super(BaubleMenus.EXPANDED, containerId, 2, 2);
         this.owner = inventory.player;
         this.baubles = BaubleAttachments.inventory(owner);
         addResultSlot(owner, 144, 36);
