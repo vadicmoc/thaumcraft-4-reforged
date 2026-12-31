@@ -73,6 +73,7 @@ import thaumcraft.registry.ModBlocks;
 import thaumcraft.registry.ModItems;
 import thaumcraft.registry.ModEntities;
 import thaumcraft.registry.ModSounds;
+import thaumcraft.platform.Menus;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.Wands;
 
@@ -286,7 +287,7 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
         if (!this.isTamed() || this.isTrading() || this.distanceToSqr(player) > 64.0) {
             return false;
         }
-        player.openMenu(this, buffer -> buffer.writeVarInt(this.getId()));
+        Menus.openEntity(player, this, this.getId());
         return true;
     }
 
