@@ -55,7 +55,7 @@ import thaumcraft.entity.monster.taint.TaintedVillager;
 import thaumcraft.platform.registry.RegistryEntry;
 
 public final class ModEntities {
-    public static final RegistryEntry<EntityType<FireBat>> FIREBAT = mob("firebat", FireBat::new, 0.5F, 0.9F, 4, 3, true, FireBat::checkFireBatSpawnRules);
+    public static final RegistryEntry<EntityType<FireBat>> FIREBAT = mob("firebat", FireBat::new, 0.5F, 0.9F, 4, 3, true, FireBat::checkFireBatSpawnRules, 0.45F);
     public static final RegistryEntry<EntityType<PrimalOrb>> PRIMAL_ORB = projectile("primal_orb", PrimalOrb::new, 0.25F);
     public static final RegistryEntry<EntityType<FrostShard>> FROST_SHARD = projectile("frost_shard", FrostShard::new, 0.25F);
     public static final RegistryEntry<EntityType<PrimalArrow>> PRIMAL_ARROW = projectile("primal_arrow", PrimalArrow::new, 0.5F);
@@ -131,7 +131,7 @@ public final class ModEntities {
         } else {
             builder = EntityType.Builder.of(factory, MobCategory.MONSTER);
         }
-        builder.sized(width, height).clientTrackingRange(range).updateInterval(interval);
+        builder.sized(width, height).clientTrackingRange(range).updateInterval(interval).notInPeaceful();
         if (fireImmune) {
             builder.fireImmune();
         }
