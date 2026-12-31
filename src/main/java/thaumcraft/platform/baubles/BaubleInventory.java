@@ -2,28 +2,24 @@ package thaumcraft.platform.baubles;
 
 import java.util.Collection;
 import net.minecraft.core.NonNullList;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
 import thaumcraft.platform.Bauble;
 import thaumcraft.platform.BaubleType;
 import thaumcraft.platform.Baubles;
 
-public final class BaubleInventory implements Container, ValueIOSerializable {
+public final class BaubleInventory implements Container {
     private final Player player;
-    private final NonNullList<ItemStack> stacks = NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY);
+    private final NonNullList<ItemStack> stacks;
     private boolean blockEvents;
 
-    public BaubleInventory(Player player) {
+    public BaubleInventory(Player player, NonNullList<ItemStack> stacks) {
         this.player = player;
+        this.stacks = stacks;
     }
 
     public Player player() {
@@ -117,7 +113,7 @@ public final class BaubleInventory implements Container, ValueIOSerializable {
     @Override
     public void setChanged() {
         if (!player.level().isClientSide()) {
-            player.syncData(BaubleAttachments.BAUBLES);
+            BaubleAttachments.sync(player, stacks);
         }
     }
 
@@ -151,25 +147,5 @@ public final class BaubleInventory implements Container, ValueIOSerializable {
         setChanged();
     }
 
-    public void write(RegistryFriendlyByteBuf buffer) {
-        for (ItemStack stack : stacks) {
-            ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, stack);
-        }
-    }
 
-    public void read(RegistryFriendlyByteBuf buffer) {
-        for (int slot = 0; slot < stacks.size(); slot++) {
-            stacks.set(slot, ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer));
-        }
-    }
-
-    @Override
-    public void serialize(ValueOutput output) {
-        ContainerHelper.saveAllItems(output, stacks);
-    }
-
-    @Override
-    public void deserialize(ValueInput input) {
-        ContainerHelper.loadAllItems(input, stacks);
-    }
 }
