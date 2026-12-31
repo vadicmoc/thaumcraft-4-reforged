@@ -1,16 +1,18 @@
 package thaumcraft.registry;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import thaumcraft.Thaumcraft;
+import thaumcraft.platform.registry.RegistryEntry;
 import thaumcraft.entity.boss.CultistLeader;
 import thaumcraft.entity.boss.CultistPortal;
 import thaumcraft.entity.boss.EldritchGolem;
@@ -18,37 +20,35 @@ import thaumcraft.entity.boss.EldritchWarden;
 import thaumcraft.entity.boss.TaintacleGiant;
 
 public final class EldritchEntities {
-    private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities(Thaumcraft.MODID);
-    public static final DeferredHolder<EntityType<?>, EntityType<EldritchGolem>> ELDRITCH_GOLEM = register("eldritch_golem", EldritchGolem::new, 1.75F, 3.5F, true);
-    public static final DeferredHolder<EntityType<?>, EntityType<EldritchWarden>> ELDRITCH_WARDEN = register("eldritch_warden", EldritchWarden::new, 1.5F, 3.5F, false);
-    public static final DeferredHolder<EntityType<?>, EntityType<CultistLeader>> CULTIST_LEADER = register("cultist_leader", CultistLeader::new, 0.75F, 2.25F, false);
-    public static final DeferredHolder<EntityType<?>, EntityType<TaintacleGiant>> TAINTACLE_GIANT = register("taintacle_giant", TaintacleGiant::new, 1.1F, 6.0F, false);
-    public static final DeferredHolder<EntityType<?>, EntityType<CultistPortal>> CULTIST_PORTAL = register("cultist_portal", CultistPortal::new, 1.5F, 3.0F, true);
+    public static final RegistryEntry<EntityType<EldritchGolem>> ELDRITCH_GOLEM = register("eldritch_golem", EldritchGolem::new, 1.75F, 3.5F, true);
+    public static final RegistryEntry<EntityType<EldritchWarden>> ELDRITCH_WARDEN = register("eldritch_warden", EldritchWarden::new, 1.5F, 3.5F, false);
+    public static final RegistryEntry<EntityType<CultistLeader>> CULTIST_LEADER = register("cultist_leader", CultistLeader::new, 0.75F, 2.25F, false);
+    public static final RegistryEntry<EntityType<TaintacleGiant>> TAINTACLE_GIANT = register("taintacle_giant", TaintacleGiant::new, 1.1F, 6.0F, false);
+    public static final RegistryEntry<EntityType<CultistPortal>> CULTIST_PORTAL = register("cultist_portal", CultistPortal::new, 1.5F, 3.0F, true);
 
     private EldritchEntities() {
     }
 
-    private static <T extends net.minecraft.world.entity.Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String name, EntityType.EntityFactory<T> factory, float width, float height, boolean fireImmune) {
-        return ENTITIES.registerEntityType(name, factory, MobCategory.MONSTER, builder -> {
-            builder.sized(width, height).clientTrackingRange(10).updateInterval(3).notInPeaceful();
-            if (fireImmune) {
-                builder.fireImmune();
-            }
-            return builder;
-        });
+    private static <T extends net.minecraft.world.entity.Entity> RegistryEntry<EntityType<T>> register(String name, EntityType.EntityFactory<T> factory, float width, float height, boolean fireImmune) {
+        var id = Thaumcraft.id(name);
+        var key = ResourceKey.create(Registries.ENTITY_TYPE, id);
+        var builder = EntityType.Builder.of(factory, MobCategory.MONSTER)
+            .sized(width, height)
+            .clientTrackingRange(10)
+            .updateInterval(3)
+            .notInPeaceful();
+        if (fireImmune) {
+            builder.fireImmune();
+        }
+        return new RegistryEntry<>(id, Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(key)));
     }
 
-    public static void register(IEventBus bus) {
-        ENTITIES.register(bus);
-        bus.addListener(EldritchEntities::registerAttributes);
-    }
-
-    private static void registerAttributes(EntityAttributeCreationEvent event) {
-        event.put(ELDRITCH_GOLEM.get(), EldritchGolem.createAttributes().build());
-        event.put(ELDRITCH_WARDEN.get(), EldritchWarden.createAttributes().build());
-        event.put(CULTIST_LEADER.get(), CultistLeader.createAttributes().build());
-        event.put(TAINTACLE_GIANT.get(), TaintacleGiant.createAttributes().build());
-        event.put(CULTIST_PORTAL.get(), CultistPortal.createAttributes().build());
+    public static void register() {
+        FabricDefaultAttributeRegistry.register(ELDRITCH_GOLEM.get(), EldritchGolem.createAttributes());
+        FabricDefaultAttributeRegistry.register(ELDRITCH_WARDEN.get(), EldritchWarden.createAttributes());
+        FabricDefaultAttributeRegistry.register(CULTIST_LEADER.get(), CultistLeader.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTACLE_GIANT.get(), TaintacleGiant.createAttributes());
+        FabricDefaultAttributeRegistry.register(CULTIST_PORTAL.get(), CultistPortal.createAttributes());
     }
 
     public static boolean spawnBoss(ServerLevel level, BlockPos pos, BossKind kind) {
