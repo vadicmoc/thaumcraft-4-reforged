@@ -102,6 +102,11 @@ public final class Transfer {
         }
 
         @Override
+        public boolean supportsExtraction() {
+            return extractable;
+        }
+
+        @Override
         protected void onFinalCommit() {
             onChanged.run();
         }
