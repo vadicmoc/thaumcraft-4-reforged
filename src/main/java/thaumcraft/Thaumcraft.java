@@ -70,7 +70,7 @@ public class Thaumcraft {
         ModBlockEntities.register(modEventBus);
         ModEntities.register(modEventBus);
         thaumcraft.registry.EldritchContent.register(modEventBus);
-        thaumcraft.registry.EldritchEntities.register(modEventBus);
+        thaumcraft.registry.EldritchEntities.register();
         thaumcraft.registry.EldritchWorld.register();
         ModCreativeTabs.register();
         ModSounds.register();
