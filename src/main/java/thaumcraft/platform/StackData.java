@@ -3,7 +3,6 @@ package thaumcraft.platform;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.component.DataComponentType;
@@ -18,7 +17,8 @@ public final class StackData {
             .persistent(codec)
             .networkSynchronized(streamCodec)
             .build();
-        return new StackKey<>(Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(name), type)::get);
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Thaumcraft.id(name), type);
+        return new StackKey<>(() -> type);
     }
 
     public static <T> StackKey<T> registerTransient(String name) {
