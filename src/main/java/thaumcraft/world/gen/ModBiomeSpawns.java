@@ -101,17 +101,16 @@ public final class ModBiomeSpawns {
             1
         );
 
-        // This callback is evaluated during world biome setup, just like the old modifier.
-        if (isHalloween()) {
-            BiomeModifications.addSpawn(
-                BiomeSelectors.tag(BRAINY_ZOMBIE_BIOMES),
-                MobCategory.MONSTER,
-                ModEntities.FIREBAT.get(),
-                5,
-                1,
-                2
-            );
-        }
+        // Evaluate the date when biome modifications are applied to a world,
+        // matching the old modifier's per-world-generation date check.
+        BiomeModifications.addSpawn(
+            BiomeSelectors.tag(BRAINY_ZOMBIE_BIOMES).and(context -> isHalloween()),
+            MobCategory.MONSTER,
+            ModEntities.FIREBAT.get(),
+            5,
+            1,
+            2
+        );
 
         // The original custom modifier only added these spawns when the biome already
         // contained at least one monster spawn entry.
