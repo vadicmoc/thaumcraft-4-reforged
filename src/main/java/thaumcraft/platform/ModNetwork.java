@@ -1,26 +1,32 @@
 package thaumcraft.platform;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Consumer;
+import java.util.Collection;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.ChunkPos;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import thaumcraft.Thaumcraft;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ModNetwork {
-    private static final List<Consumer<PayloadRegistrar>> REGISTRATIONS = new ArrayList<>();
+    private static MinecraftServer server;
+
+    static {
+        ServerLifecycleEvents.SERVER_STARTED.register(started -> server = started);
+        ServerLifecycleEvents.SERVER_STOPPED.register(stopped -> {
+            if (server == stopped) {
+                server = null;
+            }
+        });
+    }
 
     private ModNetwork() {
     }
@@ -30,43 +36,70 @@ public final class ModNetwork {
         void handle(T payload, Player player);
     }
 
-    public static <T extends CustomPacketPayload> void toClient(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
-        REGISTRATIONS.add(registrar -> registrar.playToClient(type, codec));
+    public static <T extends CustomPacketPayload> void toClient(
+        CustomPacketPayload.Type<T> type,
+        StreamCodec<? super RegistryFriendlyByteBuf, T> codec
+    ) {
+        PayloadTypeRegistry.playS2C().register(type, codec);
     }
 
-    public static <T extends CustomPacketPayload> void toServer(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, Handler<T> handler) {
-        REGISTRATIONS.add(registrar -> registrar.playToServer(type, codec, (payload, context) -> handler.handle(payload, context.player())));
-    }
-
-    @SubscribeEvent
-    static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
-        for (Consumer<PayloadRegistrar> registration : REGISTRATIONS) {
-            registration.accept(registrar);
-        }
+    public static <T extends CustomPacketPayload> void toServer(
+        CustomPacketPayload.Type<T> type,
+        StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+        Handler<T> handler
+    ) {
+        PayloadTypeRegistry.playC2S().register(type, codec);
+        ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
+            handler.handle(payload, context.player())
+        );
     }
 
     public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayer(player, payload);
+        ServerPlayNetworking.send(player, payload);
     }
 
     public static void sendToTracking(Entity entity, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayersTrackingEntity(entity, payload);
+        for (ServerPlayer player : PlayerLookup.tracking(entity)) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 
     public static void sendToTrackingAndSelf(Entity entity, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, payload);
+        sendToTracking(entity, payload);
+        if (entity instanceof ServerPlayer player) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 
-    public static void sendToNear(ServerLevel level, ServerPlayer excluded, double x, double y, double z, double radius, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayersNear(level, excluded, x, y, z, radius, payload);
+    public static void sendToNear(
+        ServerLevel level,
+        ServerPlayer excluded,
+        double x,
+        double y,
+        double z,
+        double radius,
+        CustomPacketPayload payload
+    ) {
+        for (ServerPlayer player : PlayerLookup.around(level, new Vec3(x, y, z), radius)) {
+            if (player != excluded) {
+                ServerPlayNetworking.send(player, payload);
+            }
+        }
     }
 
     public static void sendToTrackingChunk(ServerLevel level, ChunkPos chunkPos, CustomPacketPayload payload) {
-        PacketDistributor.sendToPlayersTrackingChunk(level, chunkPos, payload);
+        for (ServerPlayer player : PlayerLookup.tracking(level, chunkPos)) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 
     public static void sendToAll(CustomPacketPayload payload) {
-        PacketDistributor.sendToAllPlayers(payload);
+        MinecraftServer current = server;
+        if (current == null) {
+            return;
+        }
+        for (ServerPlayer player : PlayerLookup.all(current)) {
+            ServerPlayNetworking.send(player, payload);
+        }
     }
 }
