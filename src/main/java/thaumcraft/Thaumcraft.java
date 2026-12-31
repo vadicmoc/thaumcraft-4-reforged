@@ -77,7 +77,7 @@ public class Thaumcraft {
         ModFeatures.register();
         thaumcraft.world.gen.HalloweenFirebatSpawnModifier.register(modEventBus);
         ModVillagers.register();
-        ModMenus.register(modEventBus);
+        ModMenus.register();
         ModRecipes.register();
         ModCapabilities.register();
         ModPayloads.register();
