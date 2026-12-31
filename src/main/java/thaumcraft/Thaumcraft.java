@@ -62,7 +62,7 @@ public class Thaumcraft {
         WardedKeys.init();
         ChampionKeys.init();
         thaumcraft.device.MirrorKeys.init();
-        Platform.register(modEventBus);
+        Platform.register();
         ModEffects.register(modEventBus);
         ModFluids.register(modEventBus);
         ModBlocks.register(modEventBus);
