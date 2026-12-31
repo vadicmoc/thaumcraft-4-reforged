@@ -123,39 +123,15 @@ public final class ModEntities {
     }
 
     private static <T extends Mob> RegistryEntry<EntityType<T>> mob(String name, EntityType.EntityFactory<T> factory, float width, float height, int range, int interval, boolean fireImmune, SpawnPlacements.SpawnPredicate<T> predicate, float eyeHeight) {
-        EntityType.Builder<T> builder = FabricEntityType.Builder.createMob(factory, MobCategory.MONSTER, mobBuilder -> {
-            mobBuilder.defaultAttributes(() -> switch (name) {
-                case "firebat" -> FireBat.createAttributes();
-                case "taint_spider" -> TaintSpider.createAttributes();
-                case "taintacle" -> Taintacle.createAttributes();
-                case "taintacle_small" -> TaintacleTiny.createAttributes();
-                case "taint_spore" -> TaintSpore.createAttributes();
-                case "taint_spore_swarmer" -> TaintSwarmer.createAttributes();
-                case "taint_swarm" -> TaintSwarm.createAttributes();
-                case "tainted_chicken" -> TaintedChicken.createAttributes();
-                case "tainted_cow" -> TaintedCow.createAttributes();
-                case "tainted_creeper" -> TaintedCreeper.createAttributes();
-                case "tainted_pig" -> TaintedPig.createAttributes();
-                case "tainted_sheep" -> TaintedSheep.createAttributes();
-                case "tainted_villager" -> TaintedVillager.createAttributes();
-                case "brainy_zombie" -> BrainyZombie.createAttributes();
-                case "giant_brainy_zombie" -> GiantBrainyZombie.createAttributes();
-                case "wisp" -> Wisp.createAttributes();
-                case "pech" -> Pech.createAttributes();
-                case "thaumic_slime" -> ThaumicSlime.createAttributes();
-                case "inhabited_zombie" -> InhabitedZombie.createAttributes();
-                case "cultist_knight" -> CultistKnight.createAttributes();
-                case "cultist_cleric" -> CultistCleric.createAttributes();
-                case "eldritch_crab" -> EldritchCrab.createAttributes();
-                case "mind_spider" -> MindSpider.createAttributes();
-                case "eldritch_guardian" -> EldritchGuardian.createAttributes();
-                default -> throw new IllegalArgumentException("Missing attributes for " + name);
-            });
-            if (predicate != null) {
-                mobBuilder.spawnPlacement(SpawnPlacementType.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate);
-            }
-            return mobBuilder;
-        }).sized(width, height).clientTrackingRange(range).updateInterval(interval);
+        EntityType.Builder<T> builder;
+        if (predicate != null) {
+            builder = FabricEntityType.Builder.createMob(factory, MobCategory.MONSTER, mobBuilder ->
+                mobBuilder.spawnPlacement(SpawnPlacementType.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate)
+            );
+        } else {
+            builder = EntityType.Builder.of(factory, MobCategory.MONSTER);
+        }
+        builder.sized(width, height).clientTrackingRange(range).updateInterval(interval);
         if (fireImmune) {
             builder.fireImmune();
         }
@@ -166,8 +142,32 @@ public final class ModEntities {
     }
 
     public static void register() {
-        FabricDefaultAttributeRegistry.register(thaumcraft.entity.golem.TravelingTrunk.createAttributesType(), thaumcraft.entity.golem.TravelingTrunk.createAttributes());
-        FabricDefaultAttributeRegistry.register(thaumcraft.entity.golem.GolemBase.createAttributesType(), thaumcraft.entity.golem.GolemBase.createAttributes());
+        FabricDefaultAttributeRegistry.register(FIREBAT.get(), FireBat.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINT_SPIDER.get(), TaintSpider.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTACLE.get(), Taintacle.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTACLE_TINY.get(), TaintacleTiny.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINT_SPORE.get(), TaintSpore.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINT_SPORE_SWARMER.get(), TaintSwarmer.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINT_SWARM.get(), TaintSwarm.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_CHICKEN.get(), TaintedChicken.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_COW.get(), TaintedCow.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_CREEPER.get(), TaintedCreeper.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_PIG.get(), TaintedPig.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_SHEEP.get(), TaintedSheep.createAttributes());
+        FabricDefaultAttributeRegistry.register(TAINTED_VILLAGER.get(), TaintedVillager.createAttributes());
+        FabricDefaultAttributeRegistry.register(BRAINY_ZOMBIE.get(), BrainyZombie.createAttributes());
+        FabricDefaultAttributeRegistry.register(GIANT_BRAINY_ZOMBIE.get(), GiantBrainyZombie.createAttributes());
+        FabricDefaultAttributeRegistry.register(WISP.get(), Wisp.createAttributes());
+        FabricDefaultAttributeRegistry.register(PECH.get(), Pech.createAttributes());
+        FabricDefaultAttributeRegistry.register(THAUMIC_SLIME.get(), ThaumicSlime.createAttributes());
+        FabricDefaultAttributeRegistry.register(INHABITED_ZOMBIE.get(), InhabitedZombie.createAttributes());
+        FabricDefaultAttributeRegistry.register(CULTIST_KNIGHT.get(), CultistKnight.createAttributes());
+        FabricDefaultAttributeRegistry.register(CULTIST_CLERIC.get(), CultistCleric.createAttributes());
+        FabricDefaultAttributeRegistry.register(ELDRITCH_CRAB.get(), EldritchCrab.createAttributes());
+        FabricDefaultAttributeRegistry.register(MIND_SPIDER.get(), MindSpider.createAttributes());
+        FabricDefaultAttributeRegistry.register(ELDRITCH_GUARDIAN.get(), EldritchGuardian.createAttributes());
+        FabricDefaultAttributeRegistry.register(TRAVELING_TRUNK.get(), thaumcraft.entity.golem.TravelingTrunk.createAttributes());
+        FabricDefaultAttributeRegistry.register(GOLEM.get(), thaumcraft.entity.golem.GolemBase.createAttributes());
         thaumcraft.research.WarpEncounterHooks.install(new thaumcraft.research.WarpEncounterHooks.Spawner() {
             @Override
             public boolean spawnGuardianAt(net.minecraft.server.level.ServerLevel level, net.minecraft.server.level.ServerPlayer player, net.minecraft.core.BlockPos pos) {
