@@ -2,7 +2,7 @@ package thaumcraft.client.platform;
 
 import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.blaze3d.pipeline.DepthTest;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import java.util.Optional;
@@ -25,28 +25,28 @@ public final class ModRenderPipelines {
         .withLocation(Thaumcraft.id("pipeline/eldritch_portal"))
         .withCull(false)
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true))
+        .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, true))
         .build();
 
     public static final RenderPipeline ELDRITCH_SURFACE = particleBase().toBuilder()
         .withLocation(Thaumcraft.id("pipeline/eldritch_surface"))
         .withCull(false)
         .withColorTargetState(ColorTargetState.DEFAULT)
-        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true))
+        .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, true))
         .build();
 
     public static final RenderPipeline ADDITIVE_PARTICLE = particleBase().toBuilder()
         .withLocation(Thaumcraft.id("pipeline/additive_particle"))
         .withCull(false)
         .withColorTargetState(new ColorTargetState(BlendFunction.LIGHTNING))
-        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, false))
         .build();
 
     public static final RenderPipeline TRANSLUCENT_PARTICLE = particleBase().toBuilder()
         .withLocation(Thaumcraft.id("pipeline/translucent_particle"))
         .withCull(false)
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+        .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, false))
         .build();
 
     public static final RenderPipeline ADDITIVE_NO_DEPTH = particleBase().toBuilder()
@@ -70,7 +70,7 @@ public final class ModRenderPipelines {
             .withShaderDefine("PER_FACE_LIGHTING")
             .withBindGroupLayout(BindGroupLayouts.SAMPLER1)
             .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
+            .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, false))
             .withCull(false)
             .build();
 
