@@ -32,7 +32,7 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
         ArcaneBoreBlockEntity bore = menu.bore();
         if (bore == null) {
