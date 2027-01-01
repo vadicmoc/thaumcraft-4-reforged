@@ -86,7 +86,9 @@ public class CrucibleBlock extends Block implements EntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
         if (Wands.isWand(stack)) {
-            return InteractionResult.PASS;
+            return level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible
+                ? crucible.onWandUse(level, pos, player, stack)
+                : InteractionResult.PASS;
         }
         if (stack.is(Items.WATER_BUCKET) && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible) {
             if (crucible.getWaterAmount() + 1000 > CrucibleBlockEntity.TANK_CAPACITY) {
