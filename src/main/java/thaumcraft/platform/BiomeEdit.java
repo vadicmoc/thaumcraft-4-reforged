@@ -35,7 +35,7 @@ public final class BiomeEdit {
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
         boolean changed = false;
-        int minY = QuartPos.fromBlock(chunk.getMinBuildHeight());
+        int minY = QuartPos.fromBlock(chunk.getMinY());
         int maxY = QuartPos.fromBlock(chunk.getMinBuildHeight() + chunk.getHeight());
         for (int y = minY; y < maxY; y++) {
             if (!chunk.getBiome(quartX, y, quartZ).is(biome)) {
@@ -98,7 +98,7 @@ public final class BiomeEdit {
                 }
             }
             if (!restore) return current;
-            Holder<Biome> original = originalResolver.getBiome(x, y, z);
+            Holder<Biome> original = originalResolver.getNoiseBiome(x, y, z);
             return original.is(taintedBiome) ? taintFallback : original;
         });
         chunk.markUnsaved();
