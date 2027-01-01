@@ -18,7 +18,7 @@ import java.util.Random;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,9 +53,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectHelper;
@@ -71,7 +68,6 @@ import thaumcraft.research.ResearchManager;
 import thaumcraft.research.Warp;
 import thaumcraft.research.WarpType;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ThaumcraftCommand {
     private static final int DEFAULT_BEAM_COLOR = 0xFF00FF;
     private static final List<String> WARP_TYPES = List.of("PERM", "TEMP", "STICKY");
@@ -89,9 +85,15 @@ public final class ThaumcraftCommand {
     private ThaumcraftCommand() {
     }
 
-    @SubscribeEvent
-    static void onRegisterCommands(RegisterCommandsEvent event) {
-        register(event.getDispatcher(), event.getBuildContext());
+
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> register(dispatcher, buildContext));
+    }
+
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggest(Iterable<String> values, com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
+        values.forEach(builder::suggest);
+        return builder.buildFuture();
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
@@ -143,7 +145,7 @@ public final class ThaumcraftCommand {
                                 .then(Commands.literal("reset").executes(ThaumcraftCommand::researchReset))
                                 .then(
                                     Commands.argument("key", StringArgumentType.word())
-                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                        .suggests((context, builder) -> suggest(
                                             ResearchCategories.allResearch().stream().map(ResearchItem::key),
                                             builder
                                         ))
