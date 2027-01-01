@@ -88,9 +88,9 @@ public class GolemOrb extends ThrowableProjectile {
                 double dy = (target.getBoundingBox().minY + target.getBbHeight() * 0.6 - this.getY()) / distance * 0.2;
                 double dz = (target.getZ() - this.getZ()) / distance * 0.2;
                 this.setDeltaMovement(
-                    Mth.clamp(this.getDeltaMovement().x + dx, -0.25, 0.25),
-                    Mth.clamp(this.getDeltaMovement().y + dy, -0.25, 0.25),
-                    Mth.clamp(this.getDeltaMovement().z + dz, -0.25, 0.25)
+                    Math.clamp(this.getDeltaMovement().x + dx, -0.25, 0.25),
+                    Math.clamp(this.getDeltaMovement().y + dy, -0.25, 0.25),
+                    Math.clamp(this.getDeltaMovement().z + dz, -0.25, 0.25)
                 );
             }
         }
