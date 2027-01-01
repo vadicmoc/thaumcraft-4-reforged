@@ -11,15 +11,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.registry.ModCreativeTabs;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public class BannerItem extends BlockItem {
     public BannerItem(Block block, Properties properties) {
         super(block, properties);
@@ -71,15 +69,13 @@ public class BannerItem extends BlockItem {
         return result;
     }
 
-    @SubscribeEvent
-    static void addVariants(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() != ModCreativeTabs.THAUMCRAFT.get()) {
-            return;
-        }
-        for (int color = 0; color < 16; color++) {
-            ItemStack banner = new ItemStack(ModBlocks.BANNER.get());
-            WardedKeys.BANNER_COLOR.set(banner, color);
-            event.accept(banner);
-        }
+    public static void register() {
+        ItemGroupEvents.modifyEntriesEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, ModCreativeTabs.THAUMCRAFT.getId())).register(entries -> {
+            for (int color = 0; color < 16; color++) {
+                ItemStack banner = new ItemStack(ModBlocks.BANNER.get());
+                WardedKeys.BANNER_COLOR.set(banner, color);
+                entries.accept(banner);
+            }
+        });
     }
 }
