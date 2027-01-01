@@ -12,11 +12,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.RandomSource;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import thaumcraft.Config;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.effect.WarpEffectEvents;
 import thaumcraft.item.armor.FortressArmorItem;
@@ -24,16 +21,19 @@ import thaumcraft.network.WarpEventPayload;
 import thaumcraft.platform.ModNetwork;
 import thaumcraft.registry.ModEffects;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class WarpEvents {
     private WarpEvents() {
     }
 
-    @SubscribeEvent
-    static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                onPlayerTick(player);
+            }
+        });
+    }
+
+    private static void onPlayerTick(ServerPlayer player) {
         if (player.tickCount > 0 && player.tickCount % 2000 == 0) {
             checkWarpEvent(player);
         }
