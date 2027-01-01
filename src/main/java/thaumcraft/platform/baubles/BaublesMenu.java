@@ -66,11 +66,11 @@ public class BaublesMenu extends AbstractCraftingMenu {
         addSlot(new BaubleSlot(baubles, BaubleType.BELT, 3, 80, 62));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + (row + 1) * 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + (row + 1) * 9, 8 + column * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
