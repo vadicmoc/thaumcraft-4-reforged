@@ -305,7 +305,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
         int total = stackSize;
         for (int index = 0; index < total; index++) {
             CrucibleRecipe recipe = CrucibleCrafting.find(player, aspects, item);
-            if (recipe != null && tank.getAmountMillibuckets() > 0) {
+            if (recipe != null && tank.getAmountMillibuckets() >= 50) {
                 ItemStack output = recipe.result().create();
                 if (player != null) {
                     if (player instanceof ServerPlayer serverPlayer) {
