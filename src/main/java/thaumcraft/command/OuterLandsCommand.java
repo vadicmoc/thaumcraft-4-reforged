@@ -18,7 +18,7 @@ public final class OuterLandsCommand {
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> dispatcher.register(Commands.literal(Thaumcraft.MODID)
-            .requires(source -> source.hasPermission(2))
+            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.literal("outer")
                 .then(Commands.literal("prepare")
                     .then(Commands.argument("pos", BlockPosArgument.blockPos())
