@@ -70,17 +70,17 @@ public final class ThaumcraftClient implements ClientModInitializer {
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
         ThaumometerClient.register();
 
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("research_table"), ResearchTableScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_workbench"), ArcaneWorkbenchScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("deconstruction_table"), DeconstructionTableScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("alchemical_furnace"), AlchemicalFurnaceScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("thaumatorium"), ThaumatoriumScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("focal_manipulator"), FocalManipulatorScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("focus_pouch"), FocusPouchScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("hover_harness"), HoverHarnessScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_bore"), ArcaneBoreScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_spa"), ArcaneSpaScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("pech_trade"), PechTradeScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("research_table"), ResearchTableScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("arcane_workbench"), ArcaneWorkbenchScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("deconstruction_table"), DeconstructionTableScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("alchemical_furnace"), AlchemicalFurnaceScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("thaumatorium"), ThaumatoriumScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("focal_manipulator"), FocalManipulatorScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("focus_pouch"), FocusPouchScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("hover_harness"), HoverHarnessScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("arcane_bore"), ArcaneBoreScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("arcane_spa"), ArcaneSpaScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("pech_trade"), PechTradeScreen::new);
 
     }
 
