@@ -8,9 +8,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
@@ -26,14 +23,12 @@ import thaumcraft.wand.Wands;
 import thaumcraft.world.dim.MazeHandler;
 import thaumcraft.world.dim.OuterLands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class EldritchWandTriggers {
     private EldritchWandTriggers() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> WandTriggers.register(state -> state.is(EldritchContent.ELDRITCH_ALTAR.get()), EldritchWandTriggers::activateAltar));
+    public static void register() {
+        WandTriggers.register(state -> state.is(EldritchContent.ELDRITCH_ALTAR.get()), EldritchWandTriggers::activateAltar);
     }
 
     private static boolean activateAltar(Level level, ItemStack stack, Player player, BlockPos pos, Direction side) {
