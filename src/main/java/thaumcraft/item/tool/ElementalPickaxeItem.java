@@ -21,7 +21,6 @@ public class ElementalPickaxeItem extends Item implements Repairable {
         super(properties);
     }
 
-    @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         if (player.level() instanceof ServerLevel level && (!(entity instanceof Player) || level.isPvpAllowed())) {
             entity.igniteForSeconds(2.0F);
