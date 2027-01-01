@@ -184,12 +184,12 @@ public class ArcanePressurePlateBlock extends Block implements EntityBlock, Wand
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
         OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
         UUID id = player.getUUID();
-        if (owned != null && (owned.isOwner(id) || owned.hasAccess(id, OwnedBlockEntity.GOLD))) {
+        if (owned == null || !(owned.isOwner(id) || owned.hasAccess(id, OwnedBlockEntity.GOLD))) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide()) {
             int setting = (state.getValue(SETTING) + 1) % 3;
             level.setBlock(pos, state.setValue(SETTING, setting), 2);
             player.sendSystemMessage(Component.translatable(switch (setting) {
