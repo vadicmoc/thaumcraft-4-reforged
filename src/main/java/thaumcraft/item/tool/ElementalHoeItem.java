@@ -53,7 +53,7 @@ public class ElementalHoeItem extends Item implements Repairable {
         }
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof MagicalSaplingBlock)) {
-            did = BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, player);
+            did = BoneMealItem.growCrop(new ItemStack(Items.BONE_MEAL), level, pos);
         }
         if (did) {
             stack.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
