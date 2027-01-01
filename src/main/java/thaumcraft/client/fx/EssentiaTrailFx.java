@@ -55,9 +55,9 @@ public class EssentiaTrailFx extends ParticleFx {
         motionX *= 0.985;
         motionY *= 0.985;
         motionZ *= 0.985;
-        motionX = Mth.clamp((float) motionX, -0.05F, 0.05F);
-        motionY = Mth.clamp((float) motionY, -0.05F, 0.05F);
-        motionZ = Mth.clamp((float) motionZ, -0.05F, 0.05F);
+        motionX = Math.clamp((float) motionX, -0.05F, 0.05F);
+        motionY = Math.clamp((float) motionY, -0.05F, 0.05F);
+        motionZ = Math.clamp((float) motionZ, -0.05F, 0.05F);
         double dx = targetX - x;
         double dy = targetY - y;
         double dz = targetZ - z;
