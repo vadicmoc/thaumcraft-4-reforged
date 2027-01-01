@@ -47,7 +47,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
             boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
-            if (useKeyDown && !useKeyWasDown && client.player != null && client.screen == null
+            if (useKeyDown && !useKeyWasDown && client.player != null && client.getScreen() == null
                 && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
                     || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)
                 && (client.hitResult == null || client.hitResult.getType() == HitResult.Type.MISS)) {
