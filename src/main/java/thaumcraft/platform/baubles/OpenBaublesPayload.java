@@ -20,6 +20,7 @@ public record OpenBaublesPayload() implements CustomPacketPayload {
 
     private static void handle(OpenBaublesPayload payload, Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
+            Thaumcraft.LOGGER.info("Opening Baubles menu for {}", serverPlayer.getGameProfile().name());
             serverPlayer.openMenu(new SimpleMenuProvider((containerId, inventory, user) -> new BaublesMenu(containerId, inventory), Component.translatable("container.crafting")));
         }
     }
