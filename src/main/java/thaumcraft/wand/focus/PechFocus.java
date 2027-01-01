@@ -69,7 +69,8 @@ public class PechFocus extends FocusItem {
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
-        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+        AspectList cost = this.getVisCost(wand);
+        if (!item.consumeAllVis(wand, player, cost, false, false)) {
             return InteractionResult.PASS;
         }
         PechBlast blast = PechBlast.create(
@@ -80,6 +81,10 @@ public class PechFocus extends FocusItem {
             this.isUpgradedWith(Wands.getFocusItem(wand), NIGHTSHADE)
         );
         if (!serverLevel.addFreshEntity(blast)) {
+            return InteractionResult.PASS;
+        }
+        if (!item.consumeAllVis(wand, player, cost, true, false)) {
+            blast.discard();
             return InteractionResult.PASS;
         }
         serverLevel.playSound(null, blast.getX(), blast.getY(), blast.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
