@@ -79,10 +79,10 @@ public abstract class ParticleFx extends WorldFx {
     }
 
     protected static int argb(float red, float green, float blue, float alpha) {
-        return Mth.clamp((int) (alpha * 255.0F), 0, 255) << 24
-            | Mth.clamp((int) (red * 255.0F), 0, 255) << 16
-            | Mth.clamp((int) (green * 255.0F), 0, 255) << 8
-            | Mth.clamp((int) (blue * 255.0F), 0, 255);
+        return Math.clamp((int) (alpha * 255.0F), 0, 255) << 24
+            | Math.clamp((int) (red * 255.0F), 0, 255) << 16
+            | Math.clamp((int) (green * 255.0F), 0, 255) << 8
+            | Math.clamp((int) (blue * 255.0F), 0, 255);
     }
 
     protected void billboard(QuadSink sink, float partialTick, Vec3 camera, float cameraYaw, float cameraPitch, float size, float u0, float v0, float u1, float v1, float alpha) {
