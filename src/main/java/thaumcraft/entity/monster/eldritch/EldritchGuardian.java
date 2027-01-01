@@ -154,7 +154,7 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, thaumc
             this.spawnAtLocation(level, essence);
         }
         int looting = source.getEntity() instanceof net.minecraft.world.entity.LivingEntity killer
-            ? net.minecraft.world.item.enchantment.EnchantmentHelper.getEnchantmentLevel(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING), killer) : 0;
+            ? net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING), killer) : 0;
         if (recentlyHit && this.random.nextInt(200) - looting < 5) this.spawnAtLocation(level, new net.minecraft.world.item.ItemStack(thaumcraft.registry.EldritchContent.ELDRITCH_EYE.get()));
         super.dropCustomDeathLoot(level, source, recentlyHit);
     }
