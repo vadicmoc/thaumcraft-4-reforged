@@ -190,7 +190,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
             for (int index = 0; index < possibleUpgrades.size(); index++) {
                 GuiBlit.blit(graphics, possibleUpgrades.get(index).icon(), k + 48 + index * 16, l + 104, 16, 16, 0, 0, 16, 16, 16, 16, 0xFFFFFFFF);
             }
-        } else if (rank == 0 && !table.getItem(0).isEmpty()) {
+        } else if (rank == 0 && !menu.getFocusStack().isEmpty()) {
             gatherInfo(table);
         }
         for (int index = 0; index < upgrades.size(); index++) {
