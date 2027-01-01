@@ -123,13 +123,13 @@ public class CultistLeader extends ThaumcraftBoss implements RangedAttackMob {
         float tension = 0.0F;
         boolean hard = level.getDifficulty() == Difficulty.HARD;
         if (level.hasChunkAt(pos)) {
-            tension += Mth.clamp((float) level.getChunkAt(pos).getInhabitedTime() / 3600000.0F, 0.0F, 1.0F) * (hard ? 1.0F : 0.75F);
+            tension += Math.clamp((float) level.getChunkAt(pos).getInhabitedTime() / 3600000.0F, 0.0F, 1.0F) * (hard ? 1.0F : 0.75F);
             tension += level.getMoonBrightness(pos) * 0.25F;
         }
         if (level.getDifficulty() == Difficulty.EASY || level.getDifficulty() == Difficulty.PEACEFUL) {
             tension *= level.getDifficulty().getId() / 2.0F;
         }
-        return Mth.clamp(tension, 0.0F, hard ? 1.5F : 1.0F);
+        return Math.clamp(tension, 0.0F, hard ? 1.5F : 1.0F);
     }
 
     @Override
