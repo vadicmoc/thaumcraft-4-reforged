@@ -109,7 +109,7 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
             double relativeY = event.y() - (topPos + 35);
             if (relativeX >= 0 && relativeY >= 0 && relativeX < 8 && relativeY < 8) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ArcaneSpaMenu.BUTTON_MIX);
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.CAMERACLACK.get(), 1.0F, 0.4F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.CAMERACLACK.get()), 1.0F, 0.4F));
                 return true;
             }
         }
