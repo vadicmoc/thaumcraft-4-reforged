@@ -238,8 +238,7 @@ public final class EldritchBlockRenderer implements BlockEntityRenderer<Eldritch
         poseStack.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(EldritchBlockEntity entity) {
+        public AABB getRenderBoundingBox(EldritchBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(3.0, 5.0, 3.0);
     }
 }
