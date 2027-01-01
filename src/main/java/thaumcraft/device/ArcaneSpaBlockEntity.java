@@ -78,10 +78,10 @@ public class ArcaneSpaBlockEntity extends TcBlockEntity implements WorldlyContai
 
     public boolean fillFrom(FluidStack stack) {
         FluidStack current = tank.getFluid();
-        if (tank.getAmount() >= CAPACITY || !current.isEmpty() && !FluidStack.isSameFluidSameComponents(current, stack)) {
+        if (tank.getAmountMillibuckets() >= CAPACITY || !current.isEmpty() && !FluidStack.isSameFluidSameComponents(current, stack)) {
             return false;
         }
-        int total = Math.min(CAPACITY, tank.getAmount() + stack.getAmount());
+        int total = Math.min(CAPACITY, tank.getAmountMillibuckets() + stack.getAmount());
         tank.setFluid(stack.copyWithAmount(total));
         return true;
     }
@@ -130,7 +130,7 @@ public class ArcaneSpaBlockEntity extends TcBlockEntity implements WorldlyContai
         if (mix) {
             items.get(0).shrink(1);
         }
-        int remaining = tank.getAmount() - PORTION;
+        int remaining = tank.getAmountMillibuckets() - PORTION;
         FluidStack fluid = tank.getFluid();
         tank.setFluid(remaining > 0 ? fluid.copyWithAmount(remaining) : FluidStack.EMPTY);
         sync();
