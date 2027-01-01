@@ -1,6 +1,96 @@
 {
   "variants": {
-    "": {
+    "light_level=0": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=1": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=2": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=3": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=4": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=5": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=6": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=7": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=8": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=9": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=10": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=11": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=12": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=13": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=14": {
+      "fabric:type": "thaumcraft:warded",
+      "fallback": {
+        "model": "minecraft:block/stone"
+      }
+    },
+    "light_level=15": {
       "fabric:type": "thaumcraft:warded",
       "fallback": {
         "model": "minecraft:block/stone"
