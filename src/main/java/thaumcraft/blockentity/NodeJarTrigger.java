@@ -10,10 +10,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.node.Node;
@@ -25,7 +21,6 @@ import thaumcraft.research.ResearchGate;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandTriggers;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class NodeJarTrigger {
     private static final int[][][] BLUEPRINT = {
         {{1, 1, 1}, {1, 1, 1}, {1, 1, 1}},
@@ -37,9 +32,8 @@ public final class NodeJarTrigger {
     private NodeJarTrigger() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> WandTriggers.register(state -> state.is(Blocks.GLASS), NodeJarTrigger::perform));
+    public static void register() {
+        WandTriggers.register(state -> state.is(Blocks.GLASS), NodeJarTrigger::perform);
     }
 
     private static boolean perform(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
