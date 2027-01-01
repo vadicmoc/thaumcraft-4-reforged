@@ -182,6 +182,11 @@ public class ResearchTableBlockEntity extends TcBlockEntity implements Container
             ResearchNoteKeys.NOTE.set(noteStack, updated);
         }
         sync();
+        // The note is stored in the block entity's container. Push the changed
+        // ItemStack component to the open menu immediately instead of waiting for
+        // the next menu broadcast tick (which caused the client sheet to vanish
+        // or briefly render stale data).
+        player.containerMenu.broadcastChanges();
     }
 
     public void duplicate(ServerPlayer player) {
