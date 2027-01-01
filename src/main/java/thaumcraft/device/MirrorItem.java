@@ -54,7 +54,7 @@ public class MirrorItem extends BlockItem {
     public void appendMirrorTooltip(ItemStack stack, TooltipContext context, java.util.List<Component> lines) {
         GlobalPos link = MirrorKeys.LINK.get(stack);
         if (link != null) {
-            MirrorLinks.appendLink(link, builder);
+            MirrorLinks.appendLink(link, lines::add);
         }
         
     }
