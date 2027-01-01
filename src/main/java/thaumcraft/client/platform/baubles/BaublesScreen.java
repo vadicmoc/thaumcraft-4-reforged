@@ -29,14 +29,14 @@ public class BaublesScreen extends AbstractContainerScreen<BaublesMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         effects.extractRenderState(graphics, mouseX, mouseY);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos, topPos, 0.0F, 0.0F, imageWidth, imageHeight, 256, 256);
         for (int index = BaublesMenu.ARMOR_START; index < BaublesMenu.BAUBLE_END; index++) {
             Slot slot = menu.slots.get(index);
@@ -44,7 +44,7 @@ public class BaublesScreen extends AbstractContainerScreen<BaublesMenu> {
                 graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, leftPos + slot.x, topPos + slot.y, 200.0F, 0.0F, 16, 16, 256, 256);
             }
         }
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 75, topPos + 78, 30, 0.0625F, mouseX, mouseY, minecraft.player);
+        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 75, topPos + 78, 30, 0.0625F, graphics.mouseX(), graphics.mouseY(), minecraft.player);
     }
 
     @Override
