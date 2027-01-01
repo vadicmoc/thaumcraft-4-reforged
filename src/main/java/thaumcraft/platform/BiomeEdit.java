@@ -13,9 +13,9 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
@@ -38,14 +38,14 @@ public final class BiomeEdit {
         int minY = QuartPos.fromBlock(chunk.getMinBuildHeight());
         int maxY = QuartPos.fromBlock(chunk.getMinBuildHeight() + chunk.getHeight());
         for (int y = minY; y < maxY; y++) {
-            if (!chunk.getNoiseBiome(quartX, y, quartZ).is(biome)) {
+            if (!chunk.getBiome(quartX, y, quartZ).is(biome)) {
                 changed = true;
                 break;
             }
         }
         if (!changed) return false;
         fillColumn(chunk, quartX, quartZ, (x, y, z) -> biome);
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
         DIRTY.computeIfAbsent(level, key -> new LinkedHashMap<>()).put(chunk.getPos(), chunk);
         return true;
     }
@@ -55,11 +55,11 @@ public final class BiomeEdit {
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
         fillColumn(chunk, quartX, quartZ, (x, y, z) -> biome);
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
     }
 
     public static Holder<Biome> getColumnBiome(LevelReader level, BlockPos pos) {
-        return level.getNoiseBiome(QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()));
+        return level.getBiome(new BlockPos(QuartPos.toBlock(QuartPos.fromBlock(pos.getX())), QuartPos.toBlock(QuartPos.fromBlock(pos.getY())), QuartPos.toBlock(QuartPos.fromBlock(pos.getZ()))));
     }
 
     public static boolean restoreColumn(
@@ -71,14 +71,14 @@ public final class BiomeEdit {
     ) {
         ChunkAccess chunk = level.getChunk(pos.getX() >> 4, pos.getZ() >> 4, ChunkStatus.FULL, false);
         if (chunk == null) return false;
-        BiomeResolver originalResolver = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(level.getChunkSource().randomState());
+        NoiseBiomeResolver originalResolver = level.getChunkSource().getGenerator().getBiomeSource().createUncachedResolver(level.getChunkSource().randomState());
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
         boolean changed = false;
         int minY = QuartPos.fromBlock(chunk.getMinBuildHeight());
         int maxY = QuartPos.fromBlock(chunk.getMinBuildHeight() + chunk.getHeight());
         for (int y = minY; y < maxY; y++) {
-            Holder<Biome> current = chunk.getNoiseBiome(quartX, y, quartZ);
+            Holder<Biome> current = chunk.getBiome(quartX, y, quartZ);
             for (Holder<Biome> biome : biomes) {
                 if (current.is(biome)) {
                     changed = true;
@@ -89,7 +89,7 @@ public final class BiomeEdit {
         }
         if (!changed) return false;
         fillColumn(chunk, quartX, quartZ, (x, y, z) -> {
-            Holder<Biome> current = chunk.getNoiseBiome(x, y, z);
+            Holder<Biome> current = chunk.getBiome(x, y, z);
             boolean restore = false;
             for (Holder<Biome> biome : biomes) {
                 if (current.is(biome)) {
@@ -98,27 +98,16 @@ public final class BiomeEdit {
                 }
             }
             if (!restore) return current;
-            Holder<Biome> original = originalResolver.getNoiseBiome(x, y, z);
+            Holder<Biome> original = originalResolver.getBiome(x, y, z);
             return original.is(taintedBiome) ? taintFallback : original;
         });
-        chunk.setUnsaved(true);
+        chunk.markUnsaved();
         DIRTY.computeIfAbsent(level, key -> new LinkedHashMap<>()).put(chunk.getPos(), chunk);
         return true;
     }
 
     private static void fillColumn(ChunkAccess chunk, int quartX, int quartZ, BiomeResolver columnResolver) {
-        int minX = QuartPos.fromBlock(chunk.getPos().getMinBlockX());
-        int minZ = QuartPos.fromBlock(chunk.getPos().getMinBlockZ());
-        int minY = QuartPos.fromBlock(chunk.getMinBuildHeight());
-        LevelChunkSection[] sections = chunk.getSections();
-        for (int index = 0; index < sections.length; index++) {
-            LevelChunkSection section = sections[index];
-            int sectionMinY = minY + index * 4;
-            section.fillBiome((x, y, z) -> {
-                if (x == quartX && z == quartZ) return columnResolver.getNoiseBiome(x, y, z);
-                return chunk.getNoiseBiome(x, y, z);
-            }, minX, sectionMinY, minZ);
-        }
+        chunk.fillBiomes((x, y, z) -> x == quartX && z == quartZ ? columnResolver.getBiome(x, y, z) : chunk.getBiome(x, y, z));
     }
 
     private static void onServerTick(MinecraftServer server) {
