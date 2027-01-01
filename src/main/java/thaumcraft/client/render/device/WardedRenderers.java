@@ -10,9 +10,9 @@ public final class WardedRenderers {
     }
 
     public static void register() {
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.HUNGRY_CHEST.getId(), HungryChestRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BRAIN_JAR.getId(), BrainJarRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BANNER.getId(), BannerRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(ModBlockEntities.HUNGRY_CHEST.getId(), HungryChestRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(ModBlockEntities.BRAIN_JAR.getId(), BrainJarRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(ModBlockEntities.BANNER.getId(), BannerRenderer::new);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("hungry_chest"), WardedSpecialRenderers.HungryChest.Unbaked.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("brain_jar"), WardedSpecialRenderers.BrainJar.Unbaked.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("banner"), WardedSpecialRenderers.Banner.Unbaked.MAP_CODEC);
