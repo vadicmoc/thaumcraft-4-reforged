@@ -67,6 +67,10 @@ public final class EldritchPortalTravel {
         int maxChunkZ = (center.getZ() + 128) >> 4;
         for (int x = minChunkX; x <= maxChunkX; x++) {
             for (int z = minChunkZ; z <= maxChunkZ; z++) {
+                BlockPos chunkProbe = new BlockPos(x << 4, level.getMinY(), z << 4);
+                if (!level.hasChunkAt(chunkProbe)) {
+                    continue;
+                }
                 LevelChunk chunk = level.getChunk(x, z);
                 for (BlockPos pos : chunk.getBlockEntities().keySet()) {
                     if (Math.abs(pos.getX() - center.getX()) > 128 || Math.abs(pos.getZ() - center.getZ()) > 128 || !chunk.getBlockState(pos).is(EldritchContent.ELDRITCH_PORTAL.get())) {
