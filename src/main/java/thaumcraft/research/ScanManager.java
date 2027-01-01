@@ -139,7 +139,48 @@ public final class ScanManager {
     public static @Nullable Target resolveStack(ItemStack stack) {
         ItemStack single = stack.copyWithCount(1);
         AspectList aspects = AspectHelper.getBonusTags(single, AspectHelper.getObjectTags(single));
-        return new Target(ScanKind.OBJECT, itemKey(single), aspects, single, null);
+        return new Target(ScanKind.OBJECT, itemKey(single, aspects), aspects, single, null);
+    }
+
+    private static String itemKey(ItemStack stack, @Nullable AspectList aspects) {
+        String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        ItemStack defaultStack = new ItemStack(stack.getItem());
+        AspectList defaultAspects = AspectHelper.getBonusTags(
+            defaultStack,
+            AspectHelper.getObjectTags(defaultStack)
+        );
+        if (sameAspects(aspects, defaultAspects)) {
+            return key;
+        }
+        if (aspects == null || aspects.size() == 0) {
+            return key;
+        }
+        StringBuilder variant = new StringBuilder(key).append('#');
+        for (Aspect aspect : aspects.getAspectsSorted()) {
+            variant.append(aspect.getTag())
+                .append('=')
+                .append(aspects.getAmount(aspect))
+                .append(';');
+        }
+        return variant.toString();
+    }
+
+    private static boolean sameAspects(@Nullable AspectList first, @Nullable AspectList second) {
+        if (first == second) {
+            return true;
+        }
+        if (first == null || second == null || first.size() != second.size()) {
+            return false;
+        }
+        for (Aspect aspect : first.getAspects()) {
+            if (first.getAmount(aspect) != second.getAmount(aspect)) {
+                return false;
+            }
+            if (!second.getAspects().contains(aspect)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static @Nullable Target resolveNode(Level level, BlockPos pos) {
