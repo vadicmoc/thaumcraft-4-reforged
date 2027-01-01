@@ -7,6 +7,6 @@ public final class FlightGuard {
     }
 
     public static void reset(ServerPlayer player) {
-        player.connection.aboveGroundTickCount = 0;
+        ((thaumcraft.mixin.ServerGamePacketListenerAccessor) player.connection).thaumcraft$setAboveGroundTickCount(0);
     }
 }
