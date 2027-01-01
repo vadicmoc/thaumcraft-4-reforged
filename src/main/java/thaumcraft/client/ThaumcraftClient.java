@@ -8,11 +8,13 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ArmorModels;
 import thaumcraft.client.fx.ClientFx;
 import thaumcraft.client.research.ResearchBrowserScreen;
+import thaumcraft.item.ThaumonomiconItem;
 import thaumcraft.client.research.ThaumometerClient;
 import thaumcraft.client.fx.MachineClientFx;
 import thaumcraft.client.screen.AlchemicalFurnaceScreen;
@@ -29,11 +31,12 @@ import thaumcraft.client.screen.PechTradeScreen;
 import thaumcraft.device.MachineFx;
 import thaumcraft.fx.Fx;
 import thaumcraft.registry.ModMenus;
-import thaumcraft.registry.ModItems;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.research.ResearchClientHooks;
 
 public final class ThaumcraftClient implements ClientModInitializer {
+    private static boolean useKeyWasDown;
+
     @Override
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
@@ -43,6 +46,17 @@ public final class ThaumcraftClient implements ClientModInitializer {
             if (client.player != null) {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
+            boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
+            if (useKeyDown && !useKeyWasDown && client.player != null && client.screen == null
+                && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
+                    || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)
+                && (client.hitResult == null || client.hitResult.getType() == HitResult.Type.MISS)) {
+                Thaumcraft.LOGGER.info("Thaumonomicon right-click fallback invoked");
+                client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
+                    ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                ResearchClientHooks.openBook();
+            }
+            useKeyWasDown = useKeyDown;
         });
         ClientPayloadHandlers.register();
         thaumcraft.client.gear.GearTooltips.register();
@@ -84,7 +98,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         UseItemCallback.EVENT.register((player, level, hand) -> {
             ItemStack stack = player.getItemInHand(hand);
             if (!level.isClientSide()
-                || (!stack.is(ModItems.THAUMONOMICON.get()) && !stack.is(ModItems.THAUMONOMICON_CHEAT.get()))) {
+                || !(stack.getItem() instanceof ThaumonomiconItem)) {
                 return null;
             }
             Thaumcraft.LOGGER.info("Thaumonomicon UseItemCallback invoked: hand={}, item={}", hand, stack.getItem());
@@ -98,7 +112,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         ItemEvents.USE.register((level, player, hand) -> {
             ItemStack stack = player.getItemInHand(hand);
             if (!level.isClientSide()
-                || (!stack.is(ModItems.THAUMONOMICON.get()) && !stack.is(ModItems.THAUMONOMICON_CHEAT.get()))) {
+                || !(stack.getItem() instanceof ThaumonomiconItem)) {
                 return null;
             }
             Thaumcraft.LOGGER.info("Thaumonomicon ItemEvents.USE invoked: hand={}, item={}", hand, stack.getItem());
