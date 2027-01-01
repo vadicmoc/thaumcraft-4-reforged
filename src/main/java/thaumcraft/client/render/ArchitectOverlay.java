@@ -17,11 +17,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -33,7 +34,6 @@ import thaumcraft.client.platform.VertexQuadSink;
 import thaumcraft.wand.focus.Architect;
 import thaumcraft.wand.focus.FocusItem;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ArchitectOverlay {
     private static final Identifier ARROWS = Thaumcraft.id("textures/misc/architect_arrows.png");
     private static final int LIGHT = 200;
@@ -48,8 +48,13 @@ public final class ArchitectOverlay {
     private ArchitectOverlay() {
     }
 
-    @SubscribeEvent
-    static void onExtractOutline(ExtractBlockOutlineRenderStateEvent event) {
+    public static void register() {
+        LevelExtractionEvents.AFTER_BLOCK_OUTLINE_EXTRACTION.register(ArchitectOverlay::onExtractOutline);
+        LevelRenderEvents.COLLECT_SUBMITS.register(ArchitectOverlay::onSubmit);
+    }
+
+    private static void onExtractOutline(LevelExtractionContext context, @Nullable HitResult result) {
+        if (!(result instanceof BlockHitResult hit)) return;
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
@@ -58,12 +63,12 @@ public final class ArchitectOverlay {
         if (!(stack.getItem() instanceof Architect architect) || stack.getItem() instanceof FocusItem) {
             return;
         }
-        BlockPos pos = event.getBlockPos();
-        Direction side = event.getHitResult().getDirection();
+        BlockPos pos = hit.getBlockPos();
+        Direction side = hit.getDirection();
         int hash = Objects.hash(pos, side, player.tickCount / 5);
         if (hash != lastHash) {
             lastHash = hash;
-            blocks = architect.getArchitectBlocks(stack, event.getLevel(), pos, side, player);
+            blocks = architect.getArchitectBlocks(stack, context.level(), pos, side, player);
         }
         if (blocks == null || blocks.isEmpty()) {
             return;
@@ -76,21 +81,20 @@ public final class ArchitectOverlay {
             architect.showAxis(stack, event.getLevel(), player, side, Direction.Axis.Z),
             player.tickCount
         );
-        event.setCanceled(true);
+        context.levelState().blockOutlineRenderState = null;
     }
 
-    @SubscribeEvent
-    static void onSubmit(SubmitCustomGeometryEvent event) {
+    private static void onSubmit(LevelSubmitContext event) {
         Frame current = frame;
         frame = null;
         if (current == null) {
             return;
         }
-        Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
-        PoseStack poseStack = event.getPoseStack();
+        Vec3 camera = event.levelState().cameraRenderState.pos;
+        PoseStack poseStack = event.poseStack();
         TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
         SeeThroughGeometry.submit(
-            event.getSubmitNodeCollector(),
+            event.submitNodeCollector(),
             poseStack,
             TcRenderTypes.additiveNoDepth(atlas.location()),
             (pose, buffer) -> {
