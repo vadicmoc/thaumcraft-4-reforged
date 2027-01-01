@@ -27,13 +27,17 @@
     ],
     "client": [
       "thaumcraft.client.ThaumcraftClient"
+    ],
+    "terrablender": [
+      "thaumcraft.world.biome.ThaumcraftRegions"
     ]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.4",
     "java": ">=25",
-    "fabric-api": ">=0.169.4+26.4"
+    "fabric-api": ">=0.169.4+26.4",
+    "terrablender": ">=26.3.0.0.10"
   },
   "suggests": {
     "jei": "*",
