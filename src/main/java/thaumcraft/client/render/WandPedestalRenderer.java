@@ -92,8 +92,7 @@ public class WandPedestalRenderer implements BlockEntityRenderer<WandPedestalBlo
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(WandPedestalBlockEntity entity) {
+        public AABB getRenderBoundingBox(WandPedestalBlockEntity entity) {
         AABB box = new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
         return entity.isDraining() ? box.minmax(new AABB(entity.getDrainPos())) : box;
     }
