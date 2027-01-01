@@ -1,9 +1,8 @@
 package thaumcraft.client.platform;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import thaumcraft.Thaumcraft;
 
 public final class WarpVignetteOverlay {
@@ -12,8 +11,7 @@ public final class WarpVignetteOverlay {
     private WarpVignetteOverlay() {
     }
 
-    public static void draw(RenderGuiLayerEvent.Post event, int strength) {
-        GuiGraphicsExtractor graphics = event.getGuiGraphics();
+    public static void draw(GuiGraphicsExtractor graphics, int strength) {
         int brightness = Math.clamp(strength, 0, 255);
         graphics.blit(
             RenderPipelines.VIGNETTE,
