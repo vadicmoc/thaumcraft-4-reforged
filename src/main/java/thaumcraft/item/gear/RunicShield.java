@@ -179,7 +179,7 @@ public final class RunicShield {
         if (state == null || !state.active || state.charge <= 0) {
             return amount;
         }
-        if (player.getInvulnerableTime() > 10 && !source.is(DamageTypeTags.BYPASSES_COOLDOWN) && amount <= player.lastHurt) {
+        if (player.getInvulnerableTime() > 10 && !source.is(DamageTypeTags.BYPASSES_COOLDOWN) && amount <= ((thaumcraft.mixin.LivingEntityAccessor) player).thaumcraft$getLastHurt()) {
             return amount;
         }
         int target = source.getEntity() != null ? source.getEntity().getId() : -1;
