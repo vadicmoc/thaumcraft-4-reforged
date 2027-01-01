@@ -18,7 +18,7 @@ public class MagicalLeavesBlock extends LeavesBlock {
     private final boolean sparkle;
 
     public MagicalLeavesBlock(Supplier<? extends Block> sapling, int saplingChance, boolean sparkle, Properties properties) {
-        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(AmbientLeavesBlockSoundPlayer, properties);
         this.sapling = sapling;
         this.saplingChance = saplingChance;
         this.sparkle = sparkle;
