@@ -3,6 +3,7 @@ package thaumcraft.registry;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import thaumcraft.Thaumcraft;
 import thaumcraft.platform.registry.FabricDeferredRegister;
 import thaumcraft.alchemy.AdvancedAlchemicalFurnaceBlockEntity;
@@ -61,7 +62,7 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<ManaPodBlockEntity>> MANA_POD = BLOCK_ENTITIES.register(
         "mana_pod",
-        () -> BlockEntityType.Builder.of(ManaPodBlockEntity::new, ModBlocks.MANA_POD.get()).build(null)
+        () -> FabricBlockEntityTypeBuilder.create(ManaPodBlockEntity::new, ModBlocks.MANA_POD.get()).build()
     );
     public static final Supplier<BlockEntityType<WardingStoneBlockEntity>> WARDING_STONE = BLOCK_ENTITIES.register(
         "warding_stone",
