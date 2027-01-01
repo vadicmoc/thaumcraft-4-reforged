@@ -58,7 +58,7 @@ public class MagicalSaplingBlock extends VegetationBlock implements Bonemealable
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!level.isAreaLoaded(pos, 1)) {
+        if (!level.hasChunksAt(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
             return;
         }
         if (level.getMaxLocalRawBrightness(pos.above()) >= 9 && random.nextInt(silverwood ? 50 : 25) == 0) {
