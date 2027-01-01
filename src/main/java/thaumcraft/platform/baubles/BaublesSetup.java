@@ -5,6 +5,7 @@ public final class BaublesSetup {
     }
 
     public static void register() {
+        BaubleAttachments.register();
         BaubleEvents.register();
         BaubleMenus.register();
         OpenBaublesPayload.register();
