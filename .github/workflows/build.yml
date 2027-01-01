@@ -52,8 +52,8 @@ jobs:
         timeout-minutes: 3
         run: |
           mkdir -p run/server
-          printf 'eula=true\\n' > run/server/eula.txt
-          printf 'online-mode=false\\nserver-port=25575\\n' > run/server/server.properties
+          printf 'eula=true\n' > run/server/eula.txt
+          printf 'online-mode=false\nserver-port=25575\n' > run/server/server.properties
           set +e
           timeout --signal=TERM --kill-after=10s 150s ./gradlew runServer --no-daemon > server-smoke.log 2>&1
           status=$?
