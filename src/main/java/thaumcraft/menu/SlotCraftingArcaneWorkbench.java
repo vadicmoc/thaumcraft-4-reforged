@@ -27,7 +27,7 @@ public class SlotCraftingArcaneWorkbench extends Slot {
     private int removeCount;
 
     public SlotCraftingArcaneWorkbench(Player player, Container craftMatrix, Container result, int slot, int x, int y) {
-        super(result, slot, x, y);
+        super(result, slot, x, y, Slot.Section.RESULT);
         this.player = player;
         this.craftMatrix = craftMatrix;
     }
