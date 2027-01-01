@@ -379,11 +379,13 @@ public class ResearchBrowserScreen extends Screen {
                 currentHighlight = item;
             }
         }
-        graphics.nextStratum();
-        for (Runnable icon : icons) {
-            icon.run();
+        if (!icons.isEmpty()) {
+            graphics.nextStratum();
+            for (Runnable icon : icons) {
+                icon.run();
+            }
+            graphics.nextStratum();
         }
-        graphics.nextStratum();
         graphics.disableScissor();
         graphics.nextStratum();
 
@@ -421,8 +423,24 @@ public class ResearchBrowserScreen extends Screen {
     }
 
     private void drawOverlays(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+        List<ResearchCategory> tabs = visibleTabs();
+        boolean hoveringTab = false;
+        for (int index = 0; index < tabs.size(); index++) {
+            boolean swop = index >= 9;
+            int count = index % 9;
+            int localX = mouseX - (left() - 24 + (swop ? 280 : 0));
+            int localY = mouseY - (top() + count * 24);
+            if (localX >= 0 && localX < 24 && localY >= 0 && localY < 24) {
+                hoveringTab = true;
+                break;
+            }
+        }
+        boolean showingPopup = popupTime > System.currentTimeMillis();
+        if (!showingPopup && !hoveringTab && currentHighlight == null) {
+            return;
+        }
         graphics.nextStratum();
-        if (popupTime > System.currentTimeMillis()) {
+        if (showingPopup) {
             int centerX = left() + 128;
             int centerY = top() + 128;
             Component message = Component.literal(popupMessage);
@@ -434,7 +452,6 @@ public class ResearchBrowserScreen extends Screen {
                 lineY += minecraft.font.lineHeight;
             }
         }
-        List<ResearchCategory> tabs = visibleTabs();
         for (int index = 0; index < tabs.size(); index++) {
             boolean swop = index >= 9;
             int count = index % 9;
