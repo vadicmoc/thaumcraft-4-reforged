@@ -47,6 +47,24 @@ jobs:
           chmod +x gradlew
           ./gradlew build
 
+      - name: Dedicated server smoke test
+        timeout-minutes: 3
+        run: |
+          mkdir -p run/server
+          printf 'eula=true\\n' > run/server/eula.txt
+          printf 'online-mode=false\\nserver-port=25575\\n' > run/server/server.properties
+          set +e
+          timeout --signal=TERM --kill-after=10s 150s ./gradlew runServer --no-daemon > server-smoke.log 2>&1
+          status=$?
+          set -e
+          cat server-smoke.log
+          if grep -q 'Done (' server-smoke.log; then
+            echo "Dedicated server reached the ready state."
+          else
+            echo "Dedicated server did not reach the ready state (exit $status)." >&2
+            exit 1
+          fi
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
