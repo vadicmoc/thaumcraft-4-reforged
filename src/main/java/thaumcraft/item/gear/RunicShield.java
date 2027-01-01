@@ -5,6 +5,8 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,13 +15,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import thaumcraft.Config;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
@@ -35,7 +33,6 @@ import thaumcraft.platform.ModNetwork;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.wand.WandManager;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class RunicShield {
     private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -125,11 +122,16 @@ public final class RunicShield {
         }
     }
 
-    @SubscribeEvent
-    static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                tick(player);
+            }
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> STATES.remove(handler.player.getUUID()));
+    }
+
+    private static void tick(ServerPlayer player) {
         State state = state(player);
         if (state.dirty || player.tickCount % 40 == 0) {
             recalculate(player, state);
@@ -169,18 +171,16 @@ public final class RunicShield {
         return true;
     }
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
-    static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || ignored(event.getSource())) {
-            return;
+    public static float onIncomingDamage(LivingEntity entity, DamageSource source, float amount) {
+        if (!(entity instanceof ServerPlayer player) || ignored(source)) {
+            return amount;
         }
         State state = STATES.get(player.getUUID());
         if (state == null || !state.active || state.charge <= 0) {
-            return;
+            return amount;
         }
-        DamageSource source = event.getSource();
-        if (player.getInvulnerableTime() > 10 && !source.is(DamageTypeTags.BYPASSES_COOLDOWN) && event.getAmount() <= player.lastHurt) {
-            return;
+        if (player.getInvulnerableTime() > 10 && !source.is(DamageTypeTags.BYPASSES_COOLDOWN) && amount <= player.lastHurt) {
+            return amount;
         }
         int target = source.getEntity() != null ? source.getEntity().getId() : -1;
         if (source.is(DamageTypeTags.IS_FALL)) {
@@ -193,12 +193,12 @@ public final class RunicShield {
         ModNetwork.sendToNear(level, null, player.getX(), player.getY(), player.getZ(), 64.0, new ShieldFxPayload(player.getId(), target));
         long time = System.currentTimeMillis();
         int charge = state.charge;
-        float amount = event.getAmount();
+        float adjusted = amount;
         if (charge > amount) {
             charge = (int) (charge - amount);
-            event.setAmount(0.0F);
+            adjusted = 0.0F;
         } else {
-            event.setAmount(amount - charge);
+            adjusted = amount - charge;
             charge = 0;
         }
         if (charge <= 0 && state.kinetic > 0 && ready(state, 2, time, 20000L)) {
@@ -218,10 +218,7 @@ public final class RunicShield {
         }
         state.charge = charge;
         send(player, charge, state.max);
+        return adjusted;
     }
 
-    @SubscribeEvent
-    static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        STATES.remove(event.getEntity().getUUID());
-    }
 }
