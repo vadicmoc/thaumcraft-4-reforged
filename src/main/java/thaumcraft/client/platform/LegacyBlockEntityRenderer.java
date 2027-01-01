@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityRenderState;
 
 public abstract class LegacyBlockEntityRenderer<T extends BlockEntity>
     implements BlockEntityRenderer<T, LegacyBlockEntityRenderer.State<T>> {
