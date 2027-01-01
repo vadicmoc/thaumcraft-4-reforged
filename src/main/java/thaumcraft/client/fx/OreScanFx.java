@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Thaumcraft;
@@ -73,7 +73,7 @@ public class OreScanFx extends WorldFx {
         if (state.getFluidState().is(FluidTags.WATER)) {
             return -5;
         }
-        if (!state.is(Tags.Blocks.ORES)) {
+        if (!state.is(ConventionalBlockTags.ORES)) {
             return -1;
         }
         ItemStack stack = new ItemStack(state.getBlock());
