@@ -26,7 +26,7 @@ public final class BaublesClientEvents {
         net.minecraft.core.Registry.register(
             net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
             Thaumcraft.id("baubles"),
-            (menu, inventory, title) -> new BaublesScreen((BaubleMenus.BaublesMenu) menu, inventory, title)
+            (menu, inventory, title) -> new BaublesScreen((thaumcraft.platform.baubles.BaublesMenu) menu, inventory, title)
         );
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (OPEN_KEY.consumeClick()) {
