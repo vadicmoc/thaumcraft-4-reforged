@@ -49,7 +49,6 @@ public class RunicMatrixRenderer implements BlockEntityRenderer<InfusionMatrixBl
         RunicMatrixRendering.submit(collector, poseStack, state.lightCoords, true, state.active, state.crafting, state.startUp, state.instability, state.craftCount, state.ticks);
     }
 
-    @Override
     public AABB getRenderBoundingBox(InfusionMatrixBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(2.0);
     }
