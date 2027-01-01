@@ -135,7 +135,7 @@ public class TaintBlock extends Block {
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (!level.isClientSide() && kind != Kind.FLESH && entity instanceof LivingEntity living && !(living instanceof TaintedMob)
-            && !living.getType().getTags().anyMatch(net.minecraft.tags.EntityTypeTags.UNDEAD::equals)) {
+            && !living.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) {
             int chance = living instanceof net.minecraft.world.entity.player.Player ? 100 : 20;
             if (level.getRandom().nextInt(chance) == 0) {
                 EffectHooks.applyTaintPoison(living, living instanceof net.minecraft.world.entity.player.Player ? 80 : 160, 0);
@@ -144,8 +144,4 @@ public class TaintBlock extends Block {
         super.stepOn(level, pos, state, entity);
     }
 
-    @Override
-    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 0;
-    }
 }
