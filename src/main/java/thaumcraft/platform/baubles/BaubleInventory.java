@@ -79,6 +79,7 @@ public final class BaubleInventory implements Container {
         if (stack.isEmpty()) {
             return ItemStack.EMPTY;
         }
+        unequipped(stack);
         stacks.set(slot, ItemStack.EMPTY);
         setChanged();
         return stack;
