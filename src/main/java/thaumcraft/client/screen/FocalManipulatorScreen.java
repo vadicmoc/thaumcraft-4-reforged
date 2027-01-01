@@ -78,7 +78,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         possibleUpgrades.clear();
         upgrades.clear();
         aspects = new AspectList();
-        ItemStack stack = table.getItem(0);
+        ItemStack stack = menu.getFocusStack();
         if (!(stack.getItem() instanceof FocusItem focus)) {
             return;
         }
@@ -131,7 +131,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
             return;
         }
         RandomSource random = minecraft.level.getRandom();
-        if (table.getItem(0).isEmpty() || table.getRank() < 0 || table.consumeReset()) {
+        if (menu.getFocusStack().isEmpty() || table.getRank() < 0 || table.consumeReset()) {
             rank = 0;
             selected = -1;
             possibleUpgrades.clear();
@@ -145,7 +145,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
                 }
             }
         }
-        if (rank > 0 && selected >= 0 && !table.getItem(0).isEmpty()) {
+        if (rank > 0 && selected >= 0 && !menu.getFocusStack().isEmpty()) {
             int xp = rank * FocalManipulatorBlockEntity.XP_MULT;
             if (table.getSize() == 0 && xp <= minecraft.player.experienceLevel) {
                 GuiBlit.blit(graphics, TEXTURE, k + 48, l + 88, 96, 8, 8, 240, 96, 8, 256, 256, 0xFFFFFFFF);
