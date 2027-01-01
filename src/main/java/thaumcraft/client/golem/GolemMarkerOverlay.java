@@ -15,6 +15,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.geom.QuadSink;
 import thaumcraft.client.platform.TcRenderTypes;
+import thaumcraft.client.platform.SeeThroughGeometry;
 import thaumcraft.client.platform.VertexQuadSink;
 import thaumcraft.entity.golem.GolemKeys;
 import thaumcraft.entity.golem.Marker;
