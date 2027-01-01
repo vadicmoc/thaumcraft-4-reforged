@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTab;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.registry.ModCreativeTabs;
@@ -74,7 +75,7 @@ public class BannerItem extends BlockItem {
             for (int color = 0; color < 16; color++) {
                 ItemStack banner = new ItemStack(ModBlocks.BANNER.get());
                 WardedKeys.BANNER_COLOR.set(banner, color);
-                entries.accept(banner);
+                entries.accept(banner, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             }
         });
     }
