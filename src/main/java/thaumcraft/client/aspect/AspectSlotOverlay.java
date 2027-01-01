@@ -31,7 +31,7 @@ public final class AspectSlotOverlay {
         if (Minecraft.getInstance().hasShiftDown() == ClientConfig.showTags()) {
             return;
         }
-        SlotWidget hovered = ((thaumcraft.mixin.AbstractContainerScreenAccessor) screen).thaumcraft$getHoveredSlot();
+        SlotWidget hovered = ((thaumcraft.mixin.client.AbstractContainerScreenAccessor) screen).thaumcraft$getHoveredSlot();
         if (hovered == null) {
             return;
         }
