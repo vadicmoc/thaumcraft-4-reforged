@@ -35,6 +35,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.color.ClientColorRegistration.register();
         thaumcraft.client.render.ItemRenderers.register();
         thaumcraft.client.render.WorldRenderers.register();
+        thaumcraft.client.render.armor.ArmorModels.register();
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
