@@ -35,7 +35,7 @@ public class HoverHarnessMenu extends AbstractContainerMenu {
         this.player = inventory.player;
         this.armor = inventory.getSelectedItem();
         this.blockSlot = inventory.getSelectedSlot() + 28;
-        addSlot(new Slot(input, INPUT_SLOT, 80, 32) {
+        addSlot(new Slot(input, INPUT_SLOT, 80, 32, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return Hover.isFuel(stack);
@@ -48,12 +48,12 @@ public class HoverHarnessMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
             int hotbarIndex = column;
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142) {
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142, Slot.Section.HOTBAR) {
                 @Override
                 public boolean mayPickup(Player picker) {
                     return hotbarIndex + 28 != blockSlot && super.mayPickup(picker);
