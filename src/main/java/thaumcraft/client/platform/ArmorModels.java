@@ -81,7 +81,7 @@ public final class ArmorModels {
                 return;
             }
             EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-            EquipmentClientInfo info = ((thaumcraft.mixin.EntityRenderDispatcherAccessor) dispatcher).thaumcraft$getEquipmentAssets().get(asset);
+            EquipmentClientInfo info = ((thaumcraft.mixin.client.EntityRenderDispatcherAccessor) dispatcher).thaumcraft$getEquipmentAssets().get(asset);
             EquipmentClientInfo.LayerType layerType = slot == EquipmentSlot.LEGS
                 ? EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS
                 : EquipmentClientInfo.LayerType.HUMANOID;
