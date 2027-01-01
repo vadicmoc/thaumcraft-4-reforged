@@ -207,7 +207,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     private void drawAspects(GuiGraphicsExtractor graphics) {
         AspectList pool = knowledge().aspects();
         AspectList bonus = bonus();
-        lastPage = (pool.size() - 20) / 5;
+        lastPage = Math.max(0, (pool.size() - 1) / 25);
         List<Aspect> visible = visibleAspects();
         for (int drawn = 0; drawn < visible.size(); drawn++) {
             Aspect aspect = visible.get(drawn);
