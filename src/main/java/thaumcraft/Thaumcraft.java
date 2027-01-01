@@ -58,6 +58,7 @@ public final class Thaumcraft implements ModInitializer {
         ChampionKeys.init();
         thaumcraft.device.MirrorKeys.init();
         Platform.register();
+        thaumcraft.item.tool.ToolAttackEvents.register();
         ModEffects.register();
         ModFluids.register();
         ModBlocks.register();
