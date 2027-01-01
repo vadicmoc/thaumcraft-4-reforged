@@ -21,10 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.block.LootBlock;
 import thaumcraft.network.BlockSparkleFxPayload;
@@ -33,7 +30,6 @@ import thaumcraft.registry.ModSounds;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.Wands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class BlockSwapper {
     private static final int SPARKLE_COLOR = 12632319;
     private static final Map<ResourceKey<Level>, ArrayDeque<Swap>> QUEUES = new HashMap<>();
@@ -52,14 +48,11 @@ public final class BlockSwapper {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WAND.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
     }
 
-    @SubscribeEvent
-    static void onLevelTick(LevelTickEvent.Post event) {
-        if (event.getLevel() instanceof ServerLevel level) {
+    public static void register() {
+        ServerTickEvents.END_WORLD_TICK.register(level -> {
             ArrayDeque<Swap> queue = QUEUES.get(level.dimension());
-            if (queue != null) {
-                tick(level, queue);
-            }
-        }
+            if (queue != null) tick(level, queue);
+        });
     }
 
     private static void tick(ServerLevel level, ArrayDeque<Swap> queue) {
@@ -94,9 +87,6 @@ public final class BlockSwapper {
             return false;
         }
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-        if (CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit).isCanceled()) {
-            return false;
-        }
         if (!wandItem.consumeAllVis(wand, player, focus.getVisCost(focusStack), false, false)) {
             return false;
         }
