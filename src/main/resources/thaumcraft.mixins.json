@@ -17,9 +17,5 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  },
-  "client": [
-    "client.AbstractContainerScreenAccessor",
-    "client.EntityRenderDispatcherAccessor"
-  ]
+  }
 }
