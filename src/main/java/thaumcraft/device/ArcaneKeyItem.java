@@ -38,7 +38,8 @@ public class ArcaneKeyItem extends Item {
     }
 
     @Override
-    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+    public InteractionResult useOn(UseOnContext context) {
+        ItemStack stack = context.getItemInHand();
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
@@ -107,16 +108,14 @@ public class ArcaneKeyItem extends Item {
         player.sendSystemMessage(Component.translatable(key).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+    public void appendKeyTooltip(ItemStack stack, java.util.List<Component> lines) {
         WardedKeys.KeyLink link = WardedKeys.KEY_LINK.get(stack);
         if (link != null) {
             BlockPos pos = link.pos();
-            builder.accept(styled(Component.translatable("tc.key9")));
+            lines.add(styled(Component.translatable("tc.key9")));
             builder.accept(styled(Component.translatable(link.type() == 0 ? "tc.key10" : "tc.key11")));
             builder.accept(styled(Component.literal("x " + pos.getX() + ", z " + pos.getZ() + ", y " + pos.getY())));
         }
-        super.appendHoverText(stack, context, display, builder, flag);
     }
 
     private static Component styled(Component component) {
