@@ -1,17 +1,14 @@
 package thaumcraft.device;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.item.ItemExpireEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.damage.ModDamageTypes;
@@ -21,14 +18,15 @@ import thaumcraft.registry.ModBlocks;
 import thaumcraft.registry.ModItems;
 import thaumcraft.research.ScanManager;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class FluidItemEvents {
     private FluidItemEvents() {
     }
 
-    @SubscribeEvent
-    static void onItemExpire(ItemExpireEvent event) {
-        ItemEntity itemEntity = event.getEntity();
+    public static void register() {
+        ServerLivingEntityEvents.AFTER_DEATH.register(FluidItemEvents::onLivingDeath);
+    }
+
+    public static void onItemExpire(ItemEntity itemEntity) {
         if (!(itemEntity.getItem().getItem() instanceof BathSaltsItem)) {
             return;
         }
@@ -39,12 +37,10 @@ public final class FluidItemEvents {
         }
     }
 
-    @SubscribeEvent
-    static void onLivingDrops(LivingDropsEvent event) {
-        if (!event.getSource().is(ModDamageTypes.DISSOLVE)) {
+    private static void onLivingDeath(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+        if (!source.is(ModDamageTypes.DISSOLVE) || !entity.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
             return;
         }
-        LivingEntity entity = event.getEntity();
         AspectList aspects = ScanManager.entityAspects(entity);
         if (aspects == null || aspects.isEmpty()) {
             return;
@@ -57,7 +53,7 @@ public final class FluidItemEvents {
             int amount = Math.max(1, (1 + entity.getRandom().nextInt(aspectAmount)) / 2);
             ItemStack essence = new ItemStack(ModItems.CRYSTALLIZED_ESSENCE.get(), amount);
             AspectTooltips.setSingle(essence, aspect, 1);
-            event.getDrops().add(new ItemEntity(entity.level(), entity.getX(), entity.getY() + entity.getEyeHeight(), entity.getZ(), essence));
+            entity.level().addFreshEntity(new ItemEntity(entity.level(), entity.getX(), entity.getY() + entity.getEyeHeight(), entity.getZ(), essence));
         }
     }
 }
