@@ -65,12 +65,12 @@ public class ResearchTableMenu extends AbstractContainerMenu {
     }
 
     public ResearchNote getNote() {
-        ItemStack stack = container.getItem(NOTE_SLOT);
+        ItemStack stack = container.getItem(ResearchTableBlockEntity.NOTE_SLOT);
         return stack.getItem() instanceof ResearchNotesItem ? ResearchNoteKeys.NOTE.get(stack) : null;
     }
 
     public boolean hasInk() {
-        ItemStack stack = container.getItem(SCRIBE_SLOT);
+        ItemStack stack = container.getItem(ResearchTableBlockEntity.SCRIBE_SLOT);
         return stack.getItem() instanceof ScribingToolsItem && stack.getDamageValue() < stack.getMaxDamage();
     }
 
