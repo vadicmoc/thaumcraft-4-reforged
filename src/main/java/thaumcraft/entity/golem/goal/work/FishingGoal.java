@@ -182,8 +182,8 @@ public final class FishingGoal extends Goal {
                 }
             }
         }
-        junkChance = Mth.clamp(junkChance, 0, 1);
-        rareChance = Mth.clamp(rareChance, 0, 1);
+        junkChance = Math.clamp(junkChance, 0, 1);
+        rareChance = Math.clamp(rareChance, 0, 1);
         float roll = golem.getRandom().nextFloat();
         if (roll < junkChance) return pick(server, JUNK);
         if ((roll -= junkChance) < rareChance) return pick(server, RARE);
