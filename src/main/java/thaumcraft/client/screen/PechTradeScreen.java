@@ -41,6 +41,7 @@ public class PechTradeScreen extends AbstractContainerScreen<PechTradeMenu> {
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
+        graphics.nextStratum();
         if (menu.canTrade()) {
             GuiBlit.blit(graphics, TEXTURE, leftPos + BUTTON_X, topPos + BUTTON_Y, 25, 25, 176, 0, 25, 25, 256, 256, 0xFFFFFFFF);
         }

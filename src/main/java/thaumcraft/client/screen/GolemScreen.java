@@ -104,6 +104,7 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         
         super.extractBackground(graphics);
         blit(graphics, 0, 0, 0, 0, imageWidth, imageHeight);
+        graphics.nextStratum();
         if (golem == null) {
             return;
         }
