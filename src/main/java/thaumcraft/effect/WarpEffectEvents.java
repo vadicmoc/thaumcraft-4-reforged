@@ -35,7 +35,7 @@ public final class WarpEffectEvents {
 
     public static void finishedUsingItem(LivingEntity entity, ItemStack consumed) {
         if (entity.level().isClientSide() || !(entity instanceof Player player) || !player.hasEffect(ModEffects.UNNATURAL_HUNGER)) return;
-        if (consumed.is(Items.ROTTEN_FLESH) || consumed.is(ModItems.ZOMBIE_BRAIN)) {
+        if (consumed.is(Items.ROTTEN_FLESH) || consumed.is(ModItems.ZOMBIE_BRAIN.get())) {
             reduceUnnaturalHunger(player);
             player.sendSystemMessage(Component.translatable("warp.text.hunger.2").withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC));
         } else if (consumed.has(DataComponents.FOOD)) {
