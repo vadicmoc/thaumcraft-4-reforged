@@ -109,7 +109,6 @@ public class ElementalSwordItem extends Item implements Repairable {
         }
     }
 
-    @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         if (sweeping || !entity.isAlive() || !(player.level() instanceof ServerLevel level)) {
             return false;
