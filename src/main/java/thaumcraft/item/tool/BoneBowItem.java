@@ -59,7 +59,6 @@ public class BoneBowItem extends BowItem implements Repairable {
         return true;
     }
 
-    @Override
     public AbstractArrow customArrow(AbstractArrow arrow, ItemStack projectileStack, ItemStack weaponStack) {
         arrow.setBaseDamage(2.5);
         return arrow;
