@@ -19,7 +19,7 @@ public final class ThaumcraftRegions implements terrablender.api.TerraBlenderApi
     private static final ResourceKey<Biome> MAGICAL_FOREST = key("magical_forest");
     private static final ResourceKey<Biome> TAINTED_LAND = key("tainted_land");
 
-    private ThaumcraftRegions() {
+    public ThaumcraftRegions() {
     }
 
     private static ResourceKey<Biome> key(String name) {
