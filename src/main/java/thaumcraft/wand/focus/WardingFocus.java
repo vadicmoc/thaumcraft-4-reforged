@@ -79,43 +79,68 @@ public class WardingFocus extends FocusItem implements Architect {
 
     @Override
     public InteractionResult onFocusRightClick(ItemStack wand, Level level, Player player, @Nullable HitResult hit) {
-        if (!(level instanceof ServerLevel serverLevel) || !(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) {
+            return InteractionResult.PASS;
+        }
+        if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
         BlockPos origin = blockHit.getBlockPos();
+        BlockEntity target = level.getBlockEntity(origin);
+        boolean warding = target == null && isSolid(level, origin);
+        boolean unwarding = target instanceof WardedBlockEntity warded && warded.isOwner(player.getUUID());
+        if (!warding && !unwarding) {
+            return InteractionResult.PASS;
+        }
+
         String key = origin.getX() + ":" + origin.getY() + ":" + origin.getZ() + ":" + level.dimension().identifier();
+        long now = System.currentTimeMillis();
         Long until = DELAY.get(key);
-        if (until != null && until > System.currentTimeMillis()) {
+        if (until != null && until > now) {
             return InteractionResult.SUCCESS;
         }
-        DELAY.put(key, System.currentTimeMillis() + 500L);
-        BlockEntity target = level.getBlockEntity(origin);
+        DELAY.put(key, now + 500L);
+
         WandItem wandItem = (WandItem) wand.getItem();
-        if (target == null && isSolid(level, origin)) {
+        boolean changed = false;
+        if (warding) {
             for (BlockPos pos : getArchitectBlocks(wand, level, origin, blockHit.getDirection(), player)) {
-                if (!wandItem.consumeAllVis(wand, player, getVisCost(wand), true, false)) {
+                if (level.getBlockEntity(pos) != null || !isSolid(level, pos)) {
+                    continue;
+                }
+                if (!wandItem.consumeAllVis(wand, player, getVisCost(wand), false, false)) {
                     break;
                 }
-                if (level.getBlockEntity(pos) == null && isSolid(level, pos)) {
-                    BlockState state = level.getBlockState(pos);
-                    int light = state.getLightEmission();
-                    level.setBlock(pos, ModBlocks.WARDED_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
-                    if (level.getBlockEntity(pos) instanceof WardedBlockEntity warded) {
-                        warded.ward(state, light, player.getUUID());
-                        ModNetwork.sendToNear(serverLevel, null, pos.getX(), pos.getY(), pos.getZ(), 32.0, new BlockSparkleFxPayload(pos, SPARKLE_COLOR));
+                BlockState state = level.getBlockState(pos);
+                int light = state.getLightEmission();
+                if (!level.setBlock(pos, ModBlocks.WARDED_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL)) {
+                    continue;
+                }
+                if (level.getBlockEntity(pos) instanceof WardedBlockEntity warded) {
+                    if (!wandItem.consumeAllVis(wand, player, getVisCost(wand), true, false)) {
+                        level.setBlock(pos, state, Block.UPDATE_ALL);
+                        break;
                     }
+                    warded.ward(state, light, player.getUUID());
+                    changed = true;
+                    ModNetwork.sendToNear(serverLevel, null, pos.getX(), pos.getY(), pos.getZ(), 32.0, new BlockSparkleFxPayload(pos, SPARKLE_COLOR));
+                } else {
+                    level.setBlock(pos, state, Block.UPDATE_ALL);
                 }
             }
-            level.playSound(null, origin, ModSounds.ZAP.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
-        } else if (target instanceof WardedBlockEntity warded && warded.isOwner(player.getUUID())) {
+        } else {
             for (BlockPos pos : getArchitectBlocks(wand, level, origin, blockHit.getDirection(), player)) {
-                if (level.getBlockEntity(pos) instanceof WardedBlockEntity other && other.isOwner(player.getUUID())) {
-                    level.setBlock(pos, other.getDisguise(), Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof WardedBlockEntity other && other.isOwner(player.getUUID())
+                    && level.setBlock(pos, other.getDisguise(), Block.UPDATE_ALL)) {
+                    changed = true;
                     ModNetwork.sendToNear(serverLevel, null, pos.getX(), pos.getY(), pos.getZ(), 32.0, new BlockSparkleFxPayload(pos, SPARKLE_COLOR));
                 }
             }
-            level.playSound(null, origin, ModSounds.ZAP.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
         }
+        if (!changed) {
+            return InteractionResult.PASS;
+        }
+        level.playSound(null, origin, ModSounds.ZAP.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
         return InteractionResult.SUCCESS;
     }
 
