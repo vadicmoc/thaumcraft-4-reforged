@@ -53,7 +53,7 @@ public final class WandKeyHandler {
         boolean canChangeFocus = Wands.isWand(held) && !Wands.isSceptre(held);
         boolean holdingBell = held.getItem() instanceof GolemBellItem;
         if (inGame && (canChangeFocus || holdingBell) && (CHANGE_FOCUS.isDown() || focusClicked)
-            && minecraft.options.keySwapOffhand.isActiveAndMatches(CHANGE_FOCUS.getKey())) {
+            && minecraft.options.keySwapOffhand.isActiveAndMatches(net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(CHANGE_FOCUS))) {
             while (minecraft.options.keySwapOffhand.consumeClick()) {
             }
         }
