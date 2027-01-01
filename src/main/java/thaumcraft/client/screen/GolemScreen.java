@@ -97,8 +97,12 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractBackground(graphics)
         blit(graphics, 0, 0, 0, 0, imageWidth, imageHeight);
         if (golem == null) {
             return;
