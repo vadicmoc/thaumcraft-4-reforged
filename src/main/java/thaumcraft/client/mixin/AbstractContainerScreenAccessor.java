@@ -9,4 +9,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface AbstractContainerScreenAccessor {
     @Invoker("getHoveredSlot")
     SlotWidget thaumcraft$getHoveredSlot();
+
+    @Invoker("updateSlotWidgets")
+    void thaumcraft$updateSlotWidgets();
 }
