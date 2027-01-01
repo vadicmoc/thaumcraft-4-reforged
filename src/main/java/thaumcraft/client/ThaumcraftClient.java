@@ -43,6 +43,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.aspect.AspectSlotOverlay.register();
         thaumcraft.client.render.AspectContainerOverlay.register();
         thaumcraft.client.render.device.NoteOverlay.register();
+        thaumcraft.client.render.ArchitectOverlay.register();
         thaumcraft.client.color.BlockTints.register();
         thaumcraft.client.render.ThaumometerEquip.register();
         thaumcraft.client.render.entity.ChampionFx.register();
