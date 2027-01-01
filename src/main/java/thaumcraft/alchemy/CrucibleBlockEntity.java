@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -22,8 +23,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.fluids.FluidStack;
+import thaumcraft.platform.FluidStack;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectContainer;
@@ -308,7 +308,9 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
             if (recipe != null && tank.getAmount() > 0) {
                 ItemStack output = recipe.result().create();
                 if (player != null) {
-                    EventHooks.firePlayerCraftingEvent(player, output, new SimpleContainer(item.copyWithCount(1)));
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        thaumcraft.research.WarpCraftingEvents.onItemCrafted(serverPlayer, output);
+                    }
                 }
                 aspects = CrucibleCrafting.removeMatching(recipe, aspects);
                 drainWater(50);
