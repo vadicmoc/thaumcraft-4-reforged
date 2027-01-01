@@ -106,7 +106,6 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox(DeconstructionTableBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
     }
