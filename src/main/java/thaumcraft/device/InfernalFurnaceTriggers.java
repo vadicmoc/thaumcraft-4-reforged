@@ -11,10 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.registry.ModBlocks;
@@ -23,7 +19,6 @@ import thaumcraft.research.ResearchGate;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandTriggers;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class InfernalFurnaceTriggers {
     private static final int OBSIDIAN = 1;
     private static final int BRICK = 2;
@@ -38,12 +33,11 @@ public final class InfernalFurnaceTriggers {
     private InfernalFurnaceTriggers() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> WandTriggers.register(
-            state -> state.is(Blocks.OBSIDIAN) || state.is(Blocks.NETHER_BRICKS) || state.is(Blocks.IRON_BARS),
-            InfernalFurnaceTriggers::create
-        ));
+    public static void register() {
+        WandTriggers.register(
+                    state -> state.is(Blocks.OBSIDIAN) || state.is(Blocks.NETHER_BRICKS) || state.is(Blocks.IRON_BARS),
+                    InfernalFurnaceTriggers::create
+                );
     }
 
     private static boolean create(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
