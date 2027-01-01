@@ -18,6 +18,7 @@ public class BaublesButton extends AbstractButton {
 
     @Override
     public void onPress(InputWithModifiers input) {
+        thaumcraft.Thaumcraft.LOGGER.info("Baubles GUI button pressed at ({}, {})", getX(), getY());
         action.run();
     }
 
