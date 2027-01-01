@@ -31,13 +31,8 @@ public final class NodeRenderTypes {
 
         Layer(boolean translucent, boolean depthIgnore) {
             Identifier id = Thaumcraft.id("node_" + name().toLowerCase(java.util.Locale.ROOT));
-            pipeline = RenderPipelines.particle(new ParticleParameters(ParticleRenderPipelineVariant.TRANSLUCENT, null)).toBuilder()
-                .withLocation(id.withPrefix("pipeline/"))
-                .withFragmentShader(Thaumcraft.id("core/node"))
-                .withCull(false)
-                .withColorTargetState(new ColorTargetState(translucent ? BlendFunction.TRANSLUCENT : BlendFunction.LIGHTNING))
-                .withDepthStencilState(new DepthStencilState(depthIgnore ? CompareOp.ALWAYS_PASS : CompareOp.GREATER_THAN_OR_EQUAL, false))
-                .build();
+            pipeline = RenderPipelines.particle(new ParticleParameters(
+                translucent ? ParticleRenderPipelineVariant.TRANSLUCENT : ParticleRenderPipelineVariant.OPAQUE, null));
         }
     }
 
