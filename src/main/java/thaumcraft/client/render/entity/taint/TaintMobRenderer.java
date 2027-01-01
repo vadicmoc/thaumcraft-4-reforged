@@ -74,7 +74,7 @@ public class TaintMobRenderer<T extends Mob> extends MobRenderer<T, TaintMobRend
         if (entity instanceof TaintedCreeper creeper) {
             state.swelling = creeper.getSwelling(partialTicks);
             float pulse = 1.0F + Mth.sin(state.swelling * 100.0F) * state.swelling * 0.01F;
-            float charge = Mth.clamp(state.swelling, 0.0F, 1.0F);
+            float charge = Math.clamp(state.swelling, 0.0F, 1.0F);
             charge *= charge;
             charge *= charge;
             state.scale = (1.0F + charge * 0.4F) * pulse;
@@ -123,7 +123,7 @@ public class TaintMobRenderer<T extends Mob> extends MobRenderer<T, TaintMobRend
         if (this.kind != TaintEntityModel.Kind.CREEPER || (int) (state.swelling * 10.0F) % 2 == 0) {
             return -1;
         }
-        int alpha = Mth.clamp((int) (Mth.clamp(state.swelling, 0.0F, 1.0F) * 0.2F * 255.0F), 0, 255);
+        int alpha = Math.clamp((int) (Math.clamp(state.swelling, 0.0F, 1.0F) * 0.2F * 255.0F), 0, 255);
         return alpha << 24 | 0x00FFFFFF;
     }
 
