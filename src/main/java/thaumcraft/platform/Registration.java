@@ -2,6 +2,7 @@ package thaumcraft.platform;
 
 import java.util.List;
 import java.util.Map;
+import java.util.stream.StreamSupport;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
