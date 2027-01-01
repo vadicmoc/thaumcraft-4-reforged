@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.Thaumcraft;
@@ -38,7 +39,7 @@ public final class ModCreativeTabs {
 
     public static final RegistryEntry<CreativeModeTab> THAUMCRAFT = new RegistryEntry<>(
         Thaumcraft.id("thaumcraft"),
-        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Thaumcraft.id("thaumcraft"), CreativeModeTab.builder()
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Thaumcraft.id("thaumcraft"), FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup.thaumcraft"))
             .icon(() -> new ItemStack(ModItems.THAUMIUM_INGOT.get()))
             .displayItems((parameters, output) -> {
