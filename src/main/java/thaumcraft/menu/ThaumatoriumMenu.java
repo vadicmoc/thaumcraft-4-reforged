@@ -28,7 +28,7 @@ public class ThaumatoriumMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.player = inventory.player;
         this.thaumatorium = player.level().getBlockEntity(pos) instanceof ThaumatoriumBlockEntity entity ? entity : null;
-        this.container = thaumatorium != null ? thaumatorium : new SimpleContainer(1);
+        this.container = thaumatorium != null && !player.level().isClientSide() ? thaumatorium : new SimpleContainer(1);
         if (thaumatorium != null) {
             thaumatorium.setListener(this);
         }
@@ -61,7 +61,7 @@ public class ThaumatoriumMenu extends AbstractContainerMenu {
         if (thaumatorium == null) {
             return;
         }
-        ItemStack input = thaumatorium.getInputStack();
+        ItemStack input = container.getItem(0);
         for (CrucibleRecipe recipe : TcRecipes.all(CrucibleRecipe.class)) {
             if (CrucibleCrafting.isResearched(player, recipe) && CrucibleCrafting.catalystMatches(recipe, input)) {
                 recipes.add(recipe);
