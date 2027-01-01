@@ -73,14 +73,21 @@ public class FireFocus extends FocusItem {
         WandItem item = (WandItem) wand.getItem();
         ItemStack focus = Wands.getFocusItem(wand);
         if (this.isUpgradedWith(focus, FIREBALL)) {
-            if (!item.consumeAllVis(wand, player, this.getVisCost(wand), !level.isClientSide(), false)) {
+            AspectList cost = this.getVisCost(wand);
+            if (!item.consumeAllVis(wand, player, cost, false, false)) {
                 return InteractionResult.PASS;
             }
             if (level instanceof ServerLevel serverLevel) {
                 ExplosiveOrb orb = ExplosiveOrb.create(serverLevel, player);
                 orb.strength += Wands.getFocusPotency(wand) * 0.4F;
                 orb.onFire = this.isUpgradedWith(focus, FocusUpgradeType.ALCHEMISTS_FIRE);
-                serverLevel.addFreshEntity(orb);
+                if (!serverLevel.addFreshEntity(orb)) {
+                    return InteractionResult.PASS;
+                }
+                if (!item.consumeAllVis(wand, player, cost, true, false)) {
+                    orb.discard();
+                    return InteractionResult.PASS;
+                }
                 serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
