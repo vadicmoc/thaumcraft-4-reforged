@@ -1,9 +1,9 @@
 package thaumcraft.client.platform;
 
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthTest;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import java.util.Optional;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -25,7 +25,7 @@ public final class ModRenderPipelines {
         .withLocation(Thaumcraft.id("pipeline/eldritch_portal"))
         .withCull(false)
         .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-        .withDepthStencilState(new DepthStencilState(DepthTest.GREATER_THAN_OR_EQUAL, true))
+        .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, true))
         .build();
 
     public static final RenderPipeline ELDRITCH_SURFACE = particleBase().toBuilder()
