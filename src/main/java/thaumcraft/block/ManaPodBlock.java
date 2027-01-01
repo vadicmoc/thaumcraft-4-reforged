@@ -23,7 +23,9 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectKeys;
@@ -32,6 +34,7 @@ import thaumcraft.blockentity.ManaPodBlockEntity;
 import thaumcraft.registry.ModBlocks;
 
 public class ManaPodBlock extends Block implements EntityBlock {
+    private static final TagKey<net.minecraft.world.level.biome.Biome> MAGICAL_BIOMES = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_magical"));
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     private static final int[] BOTTOM = {12, 10, 8, 6, 5, 4, 3, 2};
     private static final VoxelShape[] SHAPES = new VoxelShape[8];
@@ -48,7 +51,7 @@ public class ManaPodBlock extends Block implements EntityBlock {
     }
 
     public static boolean canHangFrom(LevelReader level, BlockPos logPos) {
-        return level.getBiome(logPos).is(Tags.Biomes.IS_MAGICAL) && level.getBlockState(logPos).is(BlockTags.LOGS);
+        return level.getBiome(logPos).is(MAGICAL_BIOMES) && level.getBlockState(logPos).is(BlockTags.LOGS);
     }
 
     @Override
