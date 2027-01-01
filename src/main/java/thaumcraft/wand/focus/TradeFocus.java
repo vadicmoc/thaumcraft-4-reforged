@@ -203,6 +203,7 @@ public class TradeFocus extends FocusItem implements Architect {
         }
         BlockState current = level.getBlockState(pos);
         if (current == state
+            && level.getBlockEntity(pos) == null
             && FocusUtils.isBlockExposed(level, pos)
             && !current.isAir()
             && current.getDestroySpeed(level, pos) >= 0.0F
