@@ -12,12 +12,13 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.blockentity.WardedBlockEntity;
 
-public class WardedBlockModel implements DynamicBlockStateModel {
+public class WardedBlockModel implements BlockStateModel, FabricBlockStateModel {
     private final BlockStateModel fallback;
 
     public WardedBlockModel(BlockStateModel fallback) {
@@ -25,7 +26,8 @@ public class WardedBlockModel implements DynamicBlockStateModel {
     }
 
     private @Nullable BlockState disguise(BlockAndTintGetter level, BlockPos pos) {
-        BlockState disguise = level.getModelData(pos).get(WardedBlockEntity.DISGUISE);
+        Object data = level.getBlockEntityRenderData(pos);
+        BlockState disguise = data instanceof BlockState blockState ? blockState : null;
         return disguise == null || disguise.getBlock() instanceof thaumcraft.block.WardedBlock ? null : disguise;
     }
 
@@ -39,9 +41,15 @@ public class WardedBlockModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
+    public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
+        fallback.collectParts(random, parts);
+    }
+
+    @Override
+    public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@Nullable net.minecraft.core.Direction> cullTest) {
         BlockState disguise = disguise(level, pos);
-        model(disguise).collectParts(level, pos, disguise == null ? state : disguise, random, parts);
+        BlockStateModel model = model(disguise);
+        ((FabricBlockStateModel) model).emitQuads(emitter, level, pos, disguise == null ? state : disguise, random, cullTest);
     }
 
     @Override
@@ -61,9 +69,9 @@ public class WardedBlockModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         BlockState disguise = disguise(level, pos);
-        return model(disguise).materialFlags(level, pos, disguise == null ? state : disguise);
+        return ((FabricBlockStateModel) model(disguise)).materialFlags(level, pos, disguise == null ? state : disguise, random);
     }
 
     public record Unbaked(BlockStateModel.Unbaked fallback) implements CustomUnbakedBlockStateModel {
