@@ -9,22 +9,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.wand.Wands;
 import thaumcraft.wand.WandTriggers;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ArcaneTriggers {
     private ArcaneTriggers() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> WandTriggers.register(state -> state.is(ModBlocks.TABLE.get()), ArcaneTriggers::createWorkbench));
+    public static void register() {
+        WandTriggers.register(state -> state.is(ModBlocks.TABLE.get()), ArcaneTriggers::createWorkbench);
     }
 
     private static boolean createWorkbench(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
