@@ -52,8 +52,8 @@ public final class ScanManager {
 
     public static void handleScan(ScanPayload payload, Player player) {
         if (!(player instanceof ServerPlayer serverPlayer)
-            || !serverPlayer.isUsingItem()
-            || !serverPlayer.getUseItem().is(ModItems.THAUMOMETER.get())) {
+            || (!serverPlayer.getMainHandItem().is(ModItems.THAUMOMETER.get())
+                && !serverPlayer.getOffhandItem().is(ModItems.THAUMOMETER.get()))) {
             return;
         }
         Target target = resolveChecked(serverPlayer, payload);
