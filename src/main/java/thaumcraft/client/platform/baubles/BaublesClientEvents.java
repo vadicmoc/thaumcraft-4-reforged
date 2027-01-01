@@ -30,7 +30,7 @@ public final class BaublesClientEvents {
         );
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (OPEN_KEY.consumeClick()) {
-                if (minecraft.player != null && minecraft.gui.screen() == null) {
+                if (minecraft.player != null && minecraft.screen == null) {
                     ClientNetwork.sendToServer(new OpenBaublesPayload());
                 }
             }
