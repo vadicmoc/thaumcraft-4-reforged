@@ -49,7 +49,7 @@ public final class BlockSwapper {
     }
 
     public static void register() {
-        ServerTickEvents.END_WORLD_TICK.register(level -> {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
             ArrayDeque<Swap> queue = QUEUES.get(level.dimension());
             if (queue != null) tick(level, queue);
         });
