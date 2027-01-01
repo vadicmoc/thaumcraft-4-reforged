@@ -610,7 +610,7 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
 
     private static Map<Item, Integer> valuedItems() {
         Map<Item, Integer> values = new java.util.IdentityHashMap<>();
-        values.put(ModBlocks.MANA_BEAN.asItem(), 1);
+        values.put(ModBlocks.MANA_BEAN.get().asItem(), 1);
         values.put(Items.GOLD_INGOT, 2);
         values.put(Items.GOLDEN_APPLE, 2);
         values.put(Items.ENDER_PEARL, 3);
