@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.fabricmc.fabric.api.blockgetter.v2.FabricBlockGetter;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import org.jspecify.annotations.Nullable;
@@ -26,7 +27,7 @@ public class WardedBlockModel implements BlockStateModel, FabricBlockStateModel 
     }
 
     private @Nullable BlockState disguise(BlockAndTintGetter level, BlockPos pos) {
-        Object data = level.getBlockEntityRenderData(pos);
+        Object data = ((FabricBlockGetter) level).getBlockEntityRenderData(pos);
         BlockState disguise = data instanceof BlockState blockState ? blockState : null;
         return disguise == null || disguise.getBlock() instanceof thaumcraft.block.WardedBlock ? null : disguise;
     }
@@ -60,7 +61,7 @@ public class WardedBlockModel implements BlockStateModel, FabricBlockStateModel 
     @Override
     public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         BlockState disguise = disguise(level, pos);
-        return model(disguise).particleMaterial(level, pos, disguise == null ? state : disguise);
+        return ((FabricBlockStateModel) model(disguise)).particleMaterial(level, pos, disguise == null ? state : disguise);
     }
 
     @Override
