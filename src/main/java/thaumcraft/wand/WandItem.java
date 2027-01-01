@@ -149,7 +149,6 @@ public class WandItem extends Item implements Architect {
         return Wands.isStaff(stack) ? STAFF_MODIFIERS : ItemAttributeModifiers.EMPTY;
     }
 
-    @Override
     public void inventoryTick(ItemStack stack, Level level, Entity owner, int slot, boolean selected) {
         if (owner instanceof Player player) {
             RodUpdate update = Wands.getRod(stack).onUpdate();
@@ -281,11 +280,10 @@ public class WandItem extends Item implements Architect {
         return !focusStack.isEmpty() && focusStack.getItem().isCorrectToolForDrops(focusStack, state);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder) {
+    public void appendWandTooltip(ItemStack stack, TooltipContext context, java.util.List<Component> lines) {
         ItemStack focusStack = Wands.getFocusItem(stack);
         if (!focusStack.isEmpty()) {
-            builder.accept(focusStack.getHoverName().copy().withStyle(ChatFormatting.BOLD, ChatFormatting.ITALIC, ChatFormatting.GREEN));
+            lines.add(focusStack.getHoverName().copy().withStyle(ChatFormatting.BOLD, ChatFormatting.ITALIC, ChatFormatting.GREEN));
         }
     }
 
