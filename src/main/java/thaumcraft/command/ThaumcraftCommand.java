@@ -18,7 +18,6 @@ import java.util.Random;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -199,7 +198,7 @@ public final class ThaumcraftCommand {
                                                 .executes(context -> warpAdd(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgumentType.word())
-                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(WARP_TYPES, builder))
+                                                        .suggests((context, builder) -> suggest(WARP_TYPES, builder))
                                                         .executes(context -> warpAdd(context, warpType(StringArgumentType.getString(context, "type"))))
                                                 )
                                         )
