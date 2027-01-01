@@ -16,8 +16,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.client.ClientConfig;
@@ -25,7 +27,7 @@ import thaumcraft.taint.TaintBlock;
 import thaumcraft.taint.TaintFibresBlock;
 import thaumcraft.client.platform.TcRenderTypes;
 
-public class TaintFibresModel implements DynamicBlockStateModel {
+public class TaintFibresModel implements BlockStateModel, FabricBlockStateModel {
     private static final int OVERLAY_LIGHT = 200;
     private static final int BLANK_OVERLAY = 0;
     private static final int OVERLAY_VARIANTS = 4;
@@ -68,11 +70,24 @@ public class TaintFibresModel implements DynamicBlockStateModel {
     }
 
     @Override
+    public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
+        this.faces.get(0).collectParts(random, parts);
+    }
+
+    @Override
+    public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@Nullable Direction> cullTest) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        collectParts(level, pos, state, random, parts);
+        for (BlockStateModelPart part : parts) {
+            ((FabricBlockStateModelPart) part).emitQuads(emitter, cullTest);
+        }
+    }
+
+    @Override
     public @Nullable Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         return null;
     }
 
-    @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
         TaintFibresBlock.Kind kind = ((TaintFibresBlock) state.getBlock()).getKind();
         if (kind == TaintFibresBlock.Kind.FIBRES) {
@@ -91,7 +106,7 @@ public class TaintFibresModel implements DynamicBlockStateModel {
             default -> throw new IllegalStateException("Unexpected taint fibre kind " + kind);
         };
         List<BlockStateModelPart> stageParts = new ArrayList<>();
-        stage.collectParts(level, pos, state, random, stageParts);
+        stage.collectParts(random, stageParts);
         float[] offset = kind == TaintFibresBlock.Kind.GRASS || kind == TaintFibresBlock.Kind.PLANT ? crossedOffset(pos) : new float[] { 0.0F, 0.0F };
         for (BlockStateModelPart part : stageParts) {
             parts.add(new OffsetPart(part, offset[0], offset[1]));
@@ -130,7 +145,7 @@ public class TaintFibresModel implements DynamicBlockStateModel {
 
     private static void collect(BlockStateModel model, BlockAndTintGetter level, BlockPos pos, BlockState state, Direction direction, List<BakedQuad> result) {
         List<BlockStateModelPart> modelParts = new ArrayList<>();
-        model.collectParts(level, pos, state, RandomSource.create(pos.asLong()), modelParts);
+        model.collectParts(RandomSource.create(pos.asLong()), modelParts);
         for (BlockStateModelPart part : modelParts) {
             result.addAll(part.getQuads(direction));
         }
@@ -200,7 +215,7 @@ public class TaintFibresModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         return this.flags;
     }
 
