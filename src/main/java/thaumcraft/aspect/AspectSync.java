@@ -43,6 +43,8 @@ public final class AspectSync {
         REGISTRARS.forEach(registrar -> registrar.accept(registry));
         modern.registerDerived();
         int items = registry.buildAll().size();
+        List<String> missingItems = registry.findItemsWithoutAspects();
+        List<String> missingEntities = registry.findEntitiesWithoutAspects();
         AspectRegistry.setActive(registry);
         Thaumcraft.LOGGER.info(
             "Aspect tags: {} items, {} entities ({} ms)",
@@ -50,5 +52,19 @@ public final class AspectSync {
             registry.exportEntities().size(),
             System.currentTimeMillis() - start
         );
+        if (!missingItems.isEmpty()) {
+            Thaumcraft.LOGGER.warn(
+                "Items without aspect values ({}): {}",
+                missingItems.size(),
+                missingItems
+            );
+        }
+        if (!missingEntities.isEmpty()) {
+            Thaumcraft.LOGGER.warn(
+                "Entities without aspect values ({}): {}",
+                missingEntities.size(),
+                missingEntities
+            );
+        }
     }
 }
