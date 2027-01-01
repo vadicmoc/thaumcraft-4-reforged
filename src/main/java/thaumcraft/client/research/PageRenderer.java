@@ -172,7 +172,7 @@ final class PageRenderer {
         if (tooltipStack.isEmpty()) {
             graphics.setTooltipForNextFrame(font, tooltip, Optional.empty(), mouseX, mouseY);
         } else {
-            graphics.setTooltipForNextFrame(font, tooltip, tooltipStack.getTooltipImage(), tooltipStack, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(font, tooltip, tooltipStack.getTooltipImage(), mouseX, mouseY);
         }
     }
 
