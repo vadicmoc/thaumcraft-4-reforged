@@ -69,7 +69,12 @@ public class GolemBellItem extends Item {
             ring(level, context.getClickedPos());
             return InteractionResult.SUCCESS;
         }
-        if (!(level.getEntity(selection.entity()) instanceof GolemBase golem)) { GolemKeys.BELL.remove(context.getItemInHand()); return InteractionResult.SUCCESS; }
+        if (!(level.getEntity(selection.entity()) instanceof GolemBase golem)) {
+            // The selected golem may simply be in an unloaded chunk or another dimension.
+            // Keep the selection so using the bell elsewhere does not permanently lose it.
+            ring(level, context.getClickedPos());
+            return InteractionResult.SUCCESS;
+        }
         GlobalPos pos = GlobalPos.of(level.dimension(), context.getClickedPos());
         if (context.getPlayer().isShiftKeyDown() && Transfer.hasItems(level, context.getClickedPos(), context.getClickedFace())) {
             golem.setHome(context.getClickedPos().relative(context.getClickedFace()), context.getClickedFace());
