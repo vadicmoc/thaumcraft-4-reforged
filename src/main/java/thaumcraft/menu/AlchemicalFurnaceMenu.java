@@ -31,20 +31,20 @@ public class AlchemicalFurnaceMenu extends AbstractContainerMenu {
         this.furnace = inventory.player.level().getBlockEntity(pos) instanceof AlchemicalFurnaceBlockEntity entity ? entity : null;
         this.container = furnace != null ? furnace : new SimpleContainer(FURNACE_SLOTS);
         this.data = furnace != null && !inventory.player.level().isClientSide() ? furnace.getData() : new SimpleContainerData(5);
-        addSlot(new Slot(container, AlchemicalFurnaceBlockEntity.INPUT_SLOT, 80, 8) {
+        addSlot(new Slot(container, AlchemicalFurnaceBlockEntity.INPUT_SLOT, 80, 8, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return CrucibleCrafting.hasDissolveTags(stack);
             }
         });
-        addSlot(new Slot(container, AlchemicalFurnaceBlockEntity.FUEL_SLOT, 80, 48));
+        addSlot(new Slot(container, AlchemicalFurnaceBlockEntity.FUEL_SLOT, 80, 48, Slot.Section.CONTAINER));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142, Slot.Section.HOTBAR));
         }
         addDataSlots(data);
     }
