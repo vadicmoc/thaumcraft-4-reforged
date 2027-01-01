@@ -35,7 +35,7 @@ public final class BaublesClientEvents {
             }
         });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-            int x = width / 2 - 22;
+            int x = width / 2 + 76;
             int y = height / 2 - 74;
             if (screen instanceof InventoryScreen) {
                 Screens.getWidgets(screen).add(new BaublesButton(
