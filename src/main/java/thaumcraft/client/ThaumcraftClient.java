@@ -62,7 +62,9 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.fx.EssentiaSourceTracker.register();
         thaumcraft.client.fx.EldritchFx.register();
         thaumcraft.client.fx.BoltRenderer.register();
-        thaumcraft.client.aspect.AspectSlotOverlay.register();
+        // Temporarily disabled to isolate container-screen rendering flicker.
+        // This is the only global per-container-screen extraction overlay.
+        // thaumcraft.client.aspect.AspectSlotOverlay.register();
         thaumcraft.client.render.AspectContainerOverlay.register();
         thaumcraft.client.render.device.NoteOverlay.register();
         thaumcraft.client.render.ArchitectOverlay.register();
