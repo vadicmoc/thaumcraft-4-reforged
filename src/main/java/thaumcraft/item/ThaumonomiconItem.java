@@ -39,6 +39,8 @@ public class ThaumonomiconItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        thaumcraft.Thaumcraft.LOGGER.info("Thaumonomicon use invoked: side={}, player={}, hand={}, cheat={}",
+            level.isClientSide() ? "client" : "server", player.getGameProfile().name(), hand, cheat);
         if (player instanceof ServerPlayer serverPlayer) {
             if (cheat) {
                 for (ResearchItem item : ResearchCategories.allResearch()) {
