@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.tags.BiomeTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -155,7 +156,7 @@ public final class ChampionModifier {
         var mobY = (int) Math.ceil(mob.getY());
         var mobZ = (int) Math.ceil(mob.getZ());
         var biome = level.getBiome(new net.minecraft.core.BlockPos(mobX, mobY, mobZ));
-        if (biome.is(BiomeTags.IS_NETHER) || biome.is(BiomeTags.IS_END)) {
+        if (biome.is(ConventionalBiomeTags.IS_SPOOKY) || biome.is(BiomeTags.IS_NETHER) || biome.is(BiomeTags.IS_END)) {
             roll -= champions ? 2 : 1;
         }
         if (champions || mob instanceof thaumcraft.entity.boss.ThaumcraftBoss) {
