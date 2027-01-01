@@ -165,13 +165,9 @@ public class EldritchWarden extends ThaumcraftBoss implements RangedAttackMob, t
         double oldY = this.getY();
         double oldZ = this.getZ();
         BlockPos home = this.getHomePosition();
-        net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderEntity event = net.neoforged.neoforge.event.EventHooks.onEnderTeleport(this, home.getX(), home.getY(), home.getZ());
-        if (event.isCanceled()) {
-            return false;
-        }
-        double targetX = event.getTargetX();
-        double targetY = event.getTargetY();
-        double targetZ = event.getTargetZ();
+        double targetX = home.getX();
+        double targetY = home.getY();
+        double targetZ = home.getZ();
         int baseX = net.minecraft.core.BlockPos.containing(targetX, targetY, targetZ).getX();
         int y = net.minecraft.core.BlockPos.containing(targetX, targetY, targetZ).getY();
         int baseZ = net.minecraft.core.BlockPos.containing(targetX, targetY, targetZ).getZ();
