@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -53,9 +54,13 @@ public abstract class BlockMixin {
         } else {
             return;
         }
-        List<ItemStack> drops = new ArrayList<>(callback.getReturnValue());
-        if (SpecialMining.replaceDrops(state, drops, 0.2F + fortune * 0.075F, level.getRandom())) {
-            callback.setReturnValue(drops);
+        List<ItemEntity> dropEntities = new ArrayList<>();
+        for (ItemStack stack : callback.getReturnValue()) {
+            dropEntities.add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack.copy()));
+        }
+        if (SpecialMining.replaceDrops(state, dropEntities, 0.2F + fortune * 0.075F, level.getRandom())) {
+            List<ItemStack> modified = dropEntities.stream().map(ItemEntity::getItem).toList();
+            callback.setReturnValue(modified);
             level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.2F, 0.7F + level.getRandom().nextFloat() * 0.2F);
         }
     }
