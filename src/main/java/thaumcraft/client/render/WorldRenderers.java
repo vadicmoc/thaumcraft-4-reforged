@@ -4,6 +4,7 @@ import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModBlockEntities;
+import thaumcraft.client.render.taint.EtherealBloomRenderer;
 
 public final class WorldRenderers {
     private WorldRenderers() {
