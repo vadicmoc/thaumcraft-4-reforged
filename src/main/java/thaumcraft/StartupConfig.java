@@ -15,4 +15,15 @@ public final class StartupConfig {
     private StartupConfig() {
     }
 
+    public static boolean genTaint() {
+        return GEN_TAINT.getAsBoolean();
+    }
 
+    public static int taintWeight() {
+        return BIOME_TAINT_WEIGHT.getAsInt();
+    }
+
+    public static int magicalForestWeight() {
+        return BIOME_MAGICAL_FOREST_WEIGHT.getAsInt();
+    }
+}
