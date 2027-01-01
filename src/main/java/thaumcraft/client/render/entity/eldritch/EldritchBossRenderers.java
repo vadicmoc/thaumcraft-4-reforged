@@ -20,7 +20,6 @@ public final class EldritchBossRenderers {
         thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.TAINTACLE_GIANT.getId(), TaintacleGiantRenderer::new);
         thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.CULTIST_PORTAL.getId(), CultistPortalRenderer::new);
 
-        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_BLOCK_ENTITY.getId(), EldritchBlockRenderer::new);
         thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_PORTAL_ENTITY.getId(), EldritchPortalBlockRenderer::new);
         thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_NOTHING_ENTITY.getId(), EldritchNothingRenderer::new);
 
