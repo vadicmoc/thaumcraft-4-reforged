@@ -64,7 +64,7 @@ public final class CultistPortalRenderer extends EntityRenderer<CultistPortal, C
         poseStack.pushPose();
         poseStack.translate(0.0F, 1.5F, 0.0F);
         poseStack.scale(1.0F, scaleY / 1.5F, 1.0F);
-        Billboards.submit(poseStack, collector, camera, TcRenderTypes.translucent(TEXTURE), u0, u1, 0.0F, 1.0F, Math.max(0.01F, scale), ARGB.color(Mth.clamp((int) (alpha * 255.0F), 0, 255), 255, 255, 255), 0xF000F0);
+        Billboards.submit(poseStack, collector, camera, TcRenderTypes.translucent(TEXTURE), u0, u1, 0.0F, 1.0F, Math.max(0.01F, scale), ARGB.color(Math.clamp((int) (alpha * 255.0F), 0, 255), 255, 255, 255), 0xF000F0);
         poseStack.popPose();
         super.submit(state, poseStack, collector, camera);
     }
