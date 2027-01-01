@@ -39,6 +39,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.screen.TravelingTrunkScreen.TrunkLifecycle.register();
         thaumcraft.client.fx.EssentiaSourceTracker.register();
         thaumcraft.client.fx.EldritchFx.register();
+        thaumcraft.client.fx.BoltRenderer.register();
         thaumcraft.client.platform.baubles.BaublesClientEvents.register();
         thaumcraft.client.render.entity.golem.GolemClientEvents.register();
         thaumcraft.client.render.device.DeviceMirrorClient.register();
