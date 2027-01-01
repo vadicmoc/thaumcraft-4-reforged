@@ -110,7 +110,6 @@ public class VisRelayRenderer implements BlockEntityRenderer<VisRelayBlockEntity
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox(VisRelayBlockEntity entity) {
         AABB box = new AABB(entity.getBlockPos()).inflate(1.0);
         BlockPos parent = entity.getParentPos();
