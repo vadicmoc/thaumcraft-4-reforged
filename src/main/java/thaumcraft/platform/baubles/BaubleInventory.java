@@ -125,7 +125,11 @@ public final class BaubleInventory implements Container {
     @Override
     public void clearContent() {
         for (int slot = 0; slot < stacks.size(); slot++) {
-            stacks.set(slot, ItemStack.EMPTY);
+            ItemStack stack = stacks.get(slot);
+            if (!stack.isEmpty()) {
+                unequipped(stack);
+                stacks.set(slot, ItemStack.EMPTY);
+            }
         }
         setChanged();
     }
@@ -136,6 +140,7 @@ public final class BaubleInventory implements Container {
             if (stack.isEmpty()) {
                 continue;
             }
+            unequipped(stack);
             ItemEntity entity = new ItemEntity(player.level(), player.getX(), player.getY() + player.getEyeHeight(), player.getZ(), stack.copy());
             entity.setPickUpDelay(40);
             float speed = player.getRandom().nextFloat() * 0.5F;
