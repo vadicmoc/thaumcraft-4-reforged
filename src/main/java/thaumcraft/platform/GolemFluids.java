@@ -44,7 +44,7 @@ public final class GolemFluids {
         for (DrainRule rule : DRAINABLE) if (rule.matches().test(state)) return rule.drainable().drain(level, pos, simulate);
         var fluid = state.getFluidState();
         if (!fluid.isSource() || !(state.getBlock() instanceof BucketPickup pickup)) return FluidStack.EMPTY;
-        FluidStack result = new FluidStack(fluid.getFluid(), 1000);
+        FluidStack result = new FluidStack(fluid.getType(), 1000);
         if (simulate) return result;
         return pickup.pickupBlock(null, level, pos, state).isEmpty() ? FluidStack.EMPTY : result;
     }
@@ -52,7 +52,7 @@ public final class GolemFluids {
     public static int place(Level level, BlockPos pos, FluidStack fluid, boolean simulate) {
         if (fluid.getAmount() < 1000 || !level.hasChunkAt(pos) || !level.getBlockState(pos).canBeReplaced() || !(fluid.getFluid() instanceof FlowingFluid flowing)) return 0;
         if (!simulate) {
-            if (fluid.getType().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.WATER) && level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, pos)) return 0;
+            if (fluid.getFluid().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.WATER) && level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, pos)) return 0;
             if (!level.setBlock(pos, flowing.getSource().createLegacyBlock(), 3)) return 0;
         }
         return 1000;
