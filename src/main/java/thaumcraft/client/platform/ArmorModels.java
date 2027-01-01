@@ -89,20 +89,25 @@ public final class ArmorModels {
             if (layers.isEmpty()) {
                 return;
             }
-            Identifier texture = layers.get(0).getTextureLocation(layerType);
-            ArmorRenderer.submitTransformCopyingModel(
-                contextModel,
-                state,
-                model,
-                state,
-                true,
-                (OrderedSubmitNodeCollector) collector,
-                poseStack,
-                RenderTypes.armorCutoutNoCull(texture),
-                light,
-                OverlayTexture.NO_OVERLAY,
-                state.outlineColor
-            );
+            // Equipment assets may contain a base layer and one or more
+            // overlays. Rendering only index 0 drops robe details and other
+            // layered armor textures.
+            for (EquipmentClientInfo.Layer layer : layers) {
+                Identifier texture = layer.getTextureLocation(layerType);
+                ArmorRenderer.submitTransformCopyingModel(
+                    contextModel,
+                    state,
+                    model,
+                    state,
+                    true,
+                    (OrderedSubmitNodeCollector) collector,
+                    poseStack,
+                    RenderTypes.armorCutoutNoCull(texture),
+                    light,
+                    OverlayTexture.NO_OVERLAY,
+                    state.outlineColor
+                );
+            }
         }, items);
     }
 
