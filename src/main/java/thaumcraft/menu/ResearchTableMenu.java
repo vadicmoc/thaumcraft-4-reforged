@@ -27,13 +27,13 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.table = inventory.player.level().getBlockEntity(pos) instanceof ResearchTableBlockEntity entity ? entity : null;
         this.container = table != null ? table : new SimpleContainer(TABLE_SLOTS);
-        addSlot(new Slot(container, ResearchTableBlockEntity.SCRIBE_SLOT, 14, 10) {
+        addSlot(new Slot(container, ResearchTableBlockEntity.SCRIBE_SLOT, 14, 10, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ScribingToolsItem;
             }
         });
-        addSlot(new Slot(container, ResearchTableBlockEntity.NOTE_SLOT, 70, 10) {
+        addSlot(new Slot(container, ResearchTableBlockEntity.NOTE_SLOT, 70, 10, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ResearchNotesItem;
@@ -46,11 +46,11 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 48 + column * 18, 175 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 48 + column * 18, 175 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 48 + column * 18, 233));
+            addSlot(new Slot(inventory, column, 48 + column * 18, 233, Slot.Section.HOTBAR));
         }
     }
 
