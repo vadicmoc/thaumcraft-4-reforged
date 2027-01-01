@@ -2,7 +2,7 @@ package thaumcraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -118,7 +118,7 @@ public final class ThaumcraftCommand {
                                     Commands.argument("target", EntityArgument.entity())
                                         .executes(context -> beam(context, DEFAULT_BEAM_COLOR))
                                         .then(
-                                            Commands.argument("color", IntegerArgumentType.integer())
+                                            Commands.argument("color", IntegerArgument.integer())
                                                 .executes(context -> beam(context, rangedInteger(context, "color", 0, 0xFFFFFF)))
                                         )
                                 )
@@ -624,7 +624,7 @@ public final class ThaumcraftCommand {
     }
 
     private static int rangedInteger(CommandContext<CommandSourceStack> context, String name, int minimum, int maximum) throws CommandSyntaxException {
-        int value = IntegerArgumentType.getInteger(context, name);
+        int value = IntegerArgument.getInteger(context, name);
         if (value < minimum || value > maximum) {
             throw new SimpleCommandExceptionType(Component.literal(name + " must be between " + minimum + " and " + maximum)).create();
         }
