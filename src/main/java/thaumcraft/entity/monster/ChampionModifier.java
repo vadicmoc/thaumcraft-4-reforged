@@ -207,41 +207,6 @@ public final class ChampionModifier {
         }
     }
 
-    static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        DamageSource source = event.getSource();
-        if (event.getAmount() <= 0.0F || !(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) {
-            return;
-        }
-        if (event.getEntity() instanceof Mob defender) {
-            int id = get(defender);
-            boolean absorptionBranch = (id == 5 || defender instanceof EldritchGuardian) && defender.getAbsorptionAmount() > 0.0F;
-            if (absorptionBranch && defender.level() instanceof ServerLevel serverLevel) {
-                int targetId = source.getEntity() == null ? -1 : source.getEntity().getId();
-                ModNetwork.sendToNear(serverLevel, null, defender.getX(), defender.getY(), defender.getZ(), 32.0, new ShieldFxPayload(defender.getId(), targetId));
-                serverLevel.playSound(null, defender.blockPosition(), ModSounds.RUNIC_SHIELD_EFFECT.get(), SoundSource.HOSTILE, 0.66F, 1.1F + serverLevel.getRandom().nextFloat() * 0.1F);
-            } else if (id == 1 && !source.is(DamageTypes.THORNS) && defender.level() instanceof ServerLevel serverLevel) {
-                attacker.hurtServer(serverLevel, defender.damageSources().thorns(defender), 1 + defender.getRandom().nextInt(3));
-            } else if (id == 2 && !source.is(DamageTypeTags.BYPASSES_ARMOR)) {
-                event.setAmount(event.getAmount() * 19.0F / 25.0F);
-            } else if (id == 12 && defender.level() instanceof ServerLevel serverLevel && serverLevel.getRandom().nextFloat() < 0.4F) {
-                var spider = ModEntities.TAINT_SPIDER.get().create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-                if (spider != null) {
-                    spider.snapTo(defender.getX(), defender.getY() + defender.getBbHeight() / 2.0, defender.getZ(), serverLevel.getRandom().nextFloat() * 360.0F, 0.0F);
-                    serverLevel.addFreshEntity(spider);
-                    serverLevel.playSound(null, defender.blockPosition(), ModSounds.GORE.get(), SoundSource.HOSTILE, 0.5F, 1.0F);
-                }
-            }
-        }
-        if (event.getAmount() <= 0.0F || !(attacker instanceof Mob mob)) {
-            return;
-        }
-        int id = get(mob);
-        if (id < 0 || TYPES[id] != 1 || !(event.getEntity() instanceof LivingEntity target) || !(mob.level() instanceof ServerLevel level)) {
-            return;
-        }
-        applyAttackEffect(id, mob, target, event.getAmount(), level.getRandom().nextFloat(), level.getRandom().nextInt(3));
-    }
-
     public static void applyAttackEffect(int id, Mob attacker, LivingEntity target, float damage, float chanceRoll, int roll) {
         switch (id) {
             case 4 -> { if (chanceRoll < 0.4F) target.addEffect(new MobEffectInstance(MobEffects.WITHER, 200)); }
@@ -252,15 +217,6 @@ public final class ChampionModifier {
             case 11 -> attacker.heal(Math.max(2.0F, damage / 2.0F));
             default -> { }
         }
-    }
-
-    static void onChampionDrops(LivingDropsEvent event) {
-        if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level) || get(mob) < 0 || mob instanceof thaumcraft.entity.boss.ThaumcraftBoss
-            || !event.isRecentlyHit() || event.getSource().getEntity() instanceof FakePlayer) return;
-        int looting = event.getSource().getEntity() instanceof LivingEntity killer
-            ? EnchantmentHelper.getEnchantmentLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), killer)
-            : 0;
-        awardChampionRewards(level, mob, event.getDrops(), looting, level.getRandom().nextInt(3), level.getRandom().nextInt(9));
     }
 
     public static void awardChampionRewards(ServerLevel level, Mob mob, java.util.Collection<ItemEntity> drops, int looting, int xpRoll, int bagRoll) {
