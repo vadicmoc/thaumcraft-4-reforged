@@ -28,6 +28,5 @@ public class HandMirrorScreen extends AbstractContainerScreen<HandMirrorMenu> {
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
-        graphics.nextStratum();
     }
 }

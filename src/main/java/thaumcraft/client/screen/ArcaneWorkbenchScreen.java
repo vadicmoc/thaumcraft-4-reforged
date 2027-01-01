@@ -39,7 +39,6 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
-        graphics.nextStratum();
         ItemStack wandStack = menu.getWand();
         WandItem wand = wandStack.getItem() instanceof WandItem wandItem ? wandItem : null;
         AspectList cost = menu.getMatchedAspects();

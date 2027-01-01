@@ -49,7 +49,6 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
         
         super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
-        graphics.nextStratum();
         ArcaneSpaBlockEntity spa = menu.spa();
         if (spa == null) {
             return;

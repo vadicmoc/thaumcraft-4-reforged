@@ -45,7 +45,6 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
-        graphics.nextStratum();
         if (menu.getBreakTime() > 0) {
             int scaled = menu.getBreakTimeScaled(46);
             GuiBlit.blit(graphics, TEXTURE, leftPos + 93, topPos + 15 + 46 - scaled, 9, scaled, 176, 46 - scaled, 9, scaled, 256, 256, 0xFFFFFFFF);

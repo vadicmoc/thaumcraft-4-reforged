@@ -87,7 +87,6 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
         
         super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
-        graphics.nextStratum();
         List<CrucibleRecipe> recipes = menu.recipes();
         if (index >= recipes.size()) {
             index = recipes.size() - 1;

@@ -182,7 +182,6 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         super.extractBackground(graphics);
         blitSheet(graphics, leftPos, topPos, 255, 167, 0, 0);
         blitSheet(graphics, leftPos + 40, topPos + 167, 184, 88, 0, 166);
-        graphics.nextStratum();
         if (page < lastPage) {
             blitSheet(graphics, leftPos + 51, topPos + 121, 24, 8, 208, 208);
         }

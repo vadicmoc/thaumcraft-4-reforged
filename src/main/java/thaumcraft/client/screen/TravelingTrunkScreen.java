@@ -43,7 +43,6 @@ public final class TravelingTrunkScreen extends AbstractContainerScreen<Travelin
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
-        graphics.nextStratum();
         if (trunk == null) {
             return;
         }

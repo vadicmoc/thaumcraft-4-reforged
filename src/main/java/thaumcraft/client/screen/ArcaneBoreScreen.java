@@ -34,7 +34,6 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
         
         super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
-        graphics.nextStratum();
         ArcaneBoreBlockEntity bore = menu.bore();
         if (bore == null) {
             return;
