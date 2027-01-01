@@ -76,7 +76,7 @@ public class BrainJarBlockEntity extends TcBlockEntity {
             );
             if (!orbs.isEmpty()) {
                 for (ExperienceOrb orb : orbs) {
-                    jar.xp += orb.getValue() * orb.count;
+                    jar.xp += orb.getValue() * orb.getCount();
                     level.playSound(
                         null,
                         orb,
