@@ -66,7 +66,6 @@ public class FocalManipulatorRenderer implements BlockEntityRenderer<FocalManipu
         poseStack.popPose();
     }
 
-    @Override
     public AABB getRenderBoundingBox(FocalManipulatorBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
     }
