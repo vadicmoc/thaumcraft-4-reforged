@@ -18,7 +18,7 @@ public class MagicalLeavesBlock extends LeavesBlock {
     private final boolean sparkle;
 
     public MagicalLeavesBlock(Supplier<? extends Block> sapling, int saplingChance, boolean sparkle, Properties properties) {
-        super(AmbientLeavesBlockSoundPlayer, properties);
+        super(properties.sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES));
         this.sapling = sapling;
         this.saplingChance = saplingChance;
         this.sparkle = sparkle;
