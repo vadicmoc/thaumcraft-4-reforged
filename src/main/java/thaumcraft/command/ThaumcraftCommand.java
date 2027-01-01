@@ -18,7 +18,6 @@ import java.util.Random;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -105,7 +104,7 @@ public final class ThaumcraftCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         LiteralCommandNode<CommandSourceStack> root = dispatcher.register(
             Commands.literal(Thaumcraft.MODID)
-                .requires(source -> source.hasPermission(2))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("help").executes(ThaumcraftCommand::help))
                 .then(
                     Commands.literal("fx")
@@ -165,7 +164,7 @@ public final class ThaumcraftCommand {
                             Commands.argument("targets", EntityArgument.players())
                                 .then(
                                     Commands.argument("aspect", StringArgumentType.word())
-                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                        .suggests((context, builder) -> suggest(
                                             Stream.concat(Stream.of("all"), Stream.of(Aspect.values()).map(Aspect::getTag)),
                                             builder
                                         ))
