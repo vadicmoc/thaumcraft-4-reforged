@@ -314,7 +314,7 @@ public final class AspectHelper {
 
     private static double attributeTotal(ItemStack stack, Holder<Attribute> attribute, EquipmentSlotGroup slot) {
         double[] total = {0};
-        stack.getAttributeModifiers().forEach(slot, (holder, modifier) -> {
+        stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY).forEach(slot, (holder, modifier) -> {
             if (holder.is(attribute)) {
                 total[0] += modifier.amount();
             }
