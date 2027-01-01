@@ -33,7 +33,6 @@ public class InfusionPillarRenderer implements BlockEntityRenderer<InfusionPilla
         return new State();
     }
 
-    @Override
     public AABB getRenderBoundingBox(InfusionPillarBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(0.1, 0.0, 0.1).expandTowards(0.0, 1.1, 0.0);
     }
