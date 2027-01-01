@@ -16,13 +16,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.IShearable;
+import net.minecraft.world.entity.Shearable;
 import net.minecraft.world.level.Level;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.taint.TaintBiomes;
 import java.util.EnumSet;
 
-public class TaintedSheep extends TaintedAnimalMonster implements IShearable {
+public class TaintedSheep extends TaintedAnimalMonster implements Shearable {
     private static final EntityDataAccessor<Byte> DATA_FLAGS = SynchedEntityData.defineId(TaintedSheep.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Integer> DATA_GRAZE_TICKS = SynchedEntityData.defineId(TaintedSheep.class, EntityDataSerializers.INT);
     private static final byte SHEARED_FLAG = 16;
@@ -126,15 +126,18 @@ public class TaintedSheep extends TaintedAnimalMonster implements IShearable {
     }
 
     @Override
-    public boolean isShearable(Player player, ItemStack item, Level level, BlockPos pos) {
+    public boolean readyForShearing() {
         return !this.isSheared();
     }
 
     @Override
-    public List<ItemStack> onSheared(Player player, ItemStack item, Level level, BlockPos pos) {
+    public void shear(ServerLevel level, net.minecraft.sounds.SoundSource soundSource, ItemStack tool) {
+        if (!this.readyForShearing()) {
+            return;
+        }
         this.setSheared(true);
         int count = 1 + this.random.nextInt(3);
-        return List.of(new ItemStack(Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.BLACK), count));
+        this.spawnAtLocation(level, new ItemStack(Blocks.WOOL.pick(net.minecraft.world.item.DyeColor.BLACK), count));
     }
 
     @Override
