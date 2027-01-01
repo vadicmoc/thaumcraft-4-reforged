@@ -47,8 +47,8 @@ public class LiquidDeathBlock extends LiquidBlock {
             return net.minecraft.world.level.material.Fluids.EMPTY.defaultFluidState();
         }
         return quanta == QUANTA_PER_BLOCK
-            ? ModFluids.LIQUID_DEATH.get().getSource(false)
-            : ModFluids.FLOWING_LIQUID_DEATH.get().getFlowing(quanta, false);
+            ? ModFluids.LIQUID_DEATH.get().getSource()
+            : ModFluids.LIQUID_DEATH.get().getFlowing(quanta);
     }
 
     @Override
