@@ -69,8 +69,7 @@ public class ArcanePedestalRenderer implements BlockEntityRenderer<PedestalBlock
         poseStack.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(PedestalBlockEntity entity) {
+        public AABB getRenderBoundingBox(PedestalBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
     }
 }
