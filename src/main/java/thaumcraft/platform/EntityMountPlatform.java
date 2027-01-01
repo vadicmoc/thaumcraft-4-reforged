@@ -4,7 +4,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.event.EventHooks;
 
 public final class EntityMountPlatform {
     private EntityMountPlatform() {
@@ -24,9 +23,6 @@ public final class EntityMountPlatform {
             if (current.getVehicle() == passenger) {
                 return false;
             }
-        }
-        if (!EventHooks.canMountEntity(passenger, vehicle, true)) {
-            return false;
         }
         if (passenger.isPassenger()) {
             passenger.stopRiding();
