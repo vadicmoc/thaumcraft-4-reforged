@@ -8,6 +8,9 @@ public final class ArmorSkinLayers {
     }
 
     public static void hideCoveredLayers(AvatarRenderState state) {
+        if (state.isBaby) {
+            return;
+        }
         if (ArmorModels.hasModel(state.headEquipment)) {
             state.showHat = false;
         }
