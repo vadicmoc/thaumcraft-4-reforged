@@ -19,9 +19,9 @@ public final class ModFeatures {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private static <F extends Feature<?>> RegistryEntry<MapCodec<F>> register(String name, MapCodec<F> codec) {
+    private static <F extends Feature> RegistryEntry<MapCodec<F>> register(String name, MapCodec<F> codec) {
         var id = Thaumcraft.id(name);
-        MapCodec<? extends Feature<?>> registered = Registry.register((Registry) BuiltInRegistries.FEATURE_TYPE, id, codec);
+        MapCodec<? extends Feature> registered = Registry.register((Registry) BuiltInRegistries.FEATURE_TYPE, id, codec);
         return new RegistryEntry<>(id, (MapCodec<F>) registered);
     }
 
