@@ -42,7 +42,7 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
         if (menu.getBreakTime() > 0) {
             int scaled = menu.getBreakTimeScaled(46);
@@ -60,7 +60,7 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractRenderState(graphics)
+        super.extractRenderState(graphics);
         Aspect aspect = menu.getAspect();
         if (aspect != null && overAspect(mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(font, List.of(Component.literal(aspect.getName()), aspect.getDescription()), Optional.empty(), mouseX, mouseY - 8);
