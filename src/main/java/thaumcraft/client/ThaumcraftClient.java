@@ -42,6 +42,9 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.fx.BoltRenderer.register();
         thaumcraft.client.aspect.AspectSlotOverlay.register();
         thaumcraft.client.render.AspectContainerOverlay.register();
+        thaumcraft.client.color.BlockTints.register();
+        thaumcraft.client.render.ThaumometerEquip.register();
+        thaumcraft.client.render.entity.ChampionFx.register();
         thaumcraft.client.platform.baubles.BaublesClientEvents.register();
         thaumcraft.client.render.entity.golem.GolemClientEvents.register();
         thaumcraft.client.render.device.DeviceMirrorClient.register();
