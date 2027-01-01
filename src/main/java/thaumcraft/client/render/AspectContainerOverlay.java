@@ -100,7 +100,7 @@ public final class AspectContainerOverlay {
                 Component label = Component.literal(Integer.toString(amount));
                 poseStack.translate(0, 0, -0.05F);
                 poseStack.scale(0.65F, 0.65F, 0.65F);
-                SeeThroughGeometry.submitText(event.getSubmitNodeCollector(), poseStack, 13 - font.width(label), 6, label.getVisualOrderText(), true, LIGHT, 0xFFFFFFFF);
+                SeeThroughGeometry.submitText(event.submitNodeCollector(), poseStack, 13 - font.width(label), 6, label.getVisualOrderText(), true, LIGHT, 0xFFFFFFFF);
             }
             poseStack.popPose();
         }
