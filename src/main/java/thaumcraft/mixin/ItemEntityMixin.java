@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.device.FluidItemEvents;
 import thaumcraft.item.tool.FollowingItems;
+import thaumcraft.item.BathSaltsItem;
 
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin {
@@ -17,5 +18,8 @@ public abstract class ItemEntityMixin {
             FluidItemEvents.onItemExpire(item);
         }
         FollowingItems.tick(item);
+        if (item.getItem().getItem() instanceof BathSaltsItem && item.getAge() >= 200) {
+            item.discard();
+        }
     }
 }
