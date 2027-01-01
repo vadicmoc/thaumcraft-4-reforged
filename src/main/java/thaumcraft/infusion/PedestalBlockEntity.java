@@ -72,7 +72,7 @@ public class PedestalBlockEntity extends TcBlockEntity implements WorldlyContain
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         super.preRemoveSideEffects(pos, state);
-        if (level != null && !stack.isEmpty()) {
+        if (level != null && !level.isClientSide() && !stack.isEmpty()) {
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack);
             stack = ItemStack.EMPTY;
         }
