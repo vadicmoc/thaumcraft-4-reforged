@@ -52,7 +52,7 @@ public final class GolemFluids {
     public static int place(Level level, BlockPos pos, FluidStack fluid, boolean simulate) {
         if (fluid.getAmount() < 1000 || !level.hasChunkAt(pos) || !level.getBlockState(pos).canBeReplaced() || !(fluid.getFluid() instanceof FlowingFluid flowing)) return 0;
         if (!simulate) {
-            if (fluid.is(net.minecraft.tags.FluidTags.WATER) && level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, pos)) return 0;
+            if (fluid.getType().builtInRegistryHolder().is(net.minecraft.tags.FluidTags.WATER) && level.environmentAttributes().getValue(net.minecraft.world.attribute.EnvironmentAttributes.WATER_EVAPORATES, pos)) return 0;
             if (!level.setBlock(pos, flowing.getSource().createLegacyBlock(), 3)) return 0;
         }
         return 1000;
