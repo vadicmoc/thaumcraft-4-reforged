@@ -76,7 +76,7 @@ public final class ArchitectOverlay {
         frame = new Frame(
             pos.immutable(),
             new HashSet<>(blocks),
-            architect.showAxis(stack, event.getLevel(), player, side, Direction.Axis.X),
+            architect.showAxis(stack, context.level(), player, side, Direction.Axis.X),
             architect.showAxis(stack, event.getLevel(), player, side, Direction.Axis.Y),
             architect.showAxis(stack, event.getLevel(), player, side, Direction.Axis.Z),
             player.tickCount
@@ -106,7 +106,7 @@ public final class ArchitectOverlay {
         );
         if (current.axisX() || current.axisY() || current.axisZ()) {
             SeeThroughGeometry.submit(
-                event.getSubmitNodeCollector(),
+                event.submitNodeCollector(),
                 poseStack,
                 TcRenderTypes.additiveNoDepth(ARROWS),
                 (pose, buffer) -> axis(new VertexQuadSink(pose, buffer), current, camera)
