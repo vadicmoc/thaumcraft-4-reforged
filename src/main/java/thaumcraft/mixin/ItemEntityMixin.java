@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import thaumcraft.device.FluidItemEvents;
+import thaumcraft.item.tool.FollowingItems;
 
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin {
@@ -15,5 +16,6 @@ public abstract class ItemEntityMixin {
         if (!item.level().isClientSide() && item.getAge() >= 5999) {
             FluidItemEvents.onItemExpire(item);
         }
+        FollowingItems.tick(item);
     }
 }
