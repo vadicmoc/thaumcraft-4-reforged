@@ -187,7 +187,7 @@ public class CultistPortal extends Monster {
     }
 
     @Override
-    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+    public boolean addEffect(net.minecraft.world.effect.MobEffectInstance effect, @org.jspecify.annotations.Nullable net.minecraft.world.entity.Entity source) {
         return false;
     }
 
