@@ -70,7 +70,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     private void gatherInfo(FocalManipulatorBlockEntity table) {
