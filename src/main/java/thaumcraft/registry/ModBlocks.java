@@ -100,7 +100,7 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<PurifyingFluidBlock> PURIFYING_FLUID = BLOCKS.registerBlock(
         "purifying_fluid",
         properties -> new PurifyingFluidBlock(ModFluids.PURIFYING_FLUID.get(), properties),
-        properties -> properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 10).noLootTable().liquid().sound(BlockSoundSets.EMPTY)
+        properties -> properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 10).noLootTable().liquid().noSound()
     );
     public static final PendingRegistryEntry<LiquidDeathBlock> LIQUID_DEATH = BLOCKS.registerBlock(
         "liquid_death",
