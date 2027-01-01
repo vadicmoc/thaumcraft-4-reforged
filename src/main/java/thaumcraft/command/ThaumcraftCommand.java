@@ -324,7 +324,7 @@ public final class ThaumcraftCommand {
 
     private static int aspectGive(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String name = StringArgumentType.getString(context, "aspect");
-        int amount = IntegerArgumentType.getInteger(context, "amount");
+        int amount = rangedInteger(context, "amount", 1, Integer.MAX_VALUE);
         List<Aspect> aspects = new ArrayList<>();
         if (name.equalsIgnoreCase("all")) {
             aspects.addAll(List.of(Aspect.values()));
@@ -373,7 +373,7 @@ public final class ThaumcraftCommand {
     }
 
     private static int warpSet(CommandContext<CommandSourceStack> context, WarpType type) throws CommandSyntaxException {
-        int amount = IntegerArgumentType.getInteger(context, "amount");
+        int amount = rangedInteger(context, "amount", 0, Integer.MAX_VALUE);
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
         Component sender = context.getSource().getDisplayName();
         for (ServerPlayer player : players) {
@@ -385,7 +385,7 @@ public final class ThaumcraftCommand {
     }
 
     private static int warpAdd(CommandContext<CommandSourceStack> context, WarpType type) throws CommandSyntaxException {
-        int amount = IntegerArgumentType.getInteger(context, "amount");
+        int amount = rangedInteger(context, "amount", -100, 100);
         Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
         Component sender = context.getSource().getDisplayName();
         for (ServerPlayer player : players) {
@@ -623,10 +623,15 @@ public final class ThaumcraftCommand {
         return aspects.size();
     }
 
-    private static int beam(CommandContext<CommandSourceStack> context, int color) throws CommandSyntaxException {
-        if (color > 0xFFFFFF) {
-            throw new SimpleCommandExceptionType(Component.literal("Color must be between 0 and 16777215")).create();
+    private static int rangedInteger(CommandContext<CommandSourceStack> context, String name, int minimum, int maximum) throws CommandSyntaxException {
+        int value = IntegerArgumentType.getInteger(context, name);
+        if (value < minimum || value > maximum) {
+            throw new SimpleCommandExceptionType(Component.literal(name + " must be between " + minimum + " and " + maximum)).create();
         }
+        return value;
+    }
+
+    private static int beam(CommandContext<CommandSourceStack> context, int color) throws CommandSyntaxException {
         Entity source = context.getSource().getEntityOrException();
         Entity target = EntityArgument.getEntity(context, "target");
         ModNetwork.sendToTrackingAndSelf(source, new BeamPulsePayload(source.getId(), target.getId(), color));
