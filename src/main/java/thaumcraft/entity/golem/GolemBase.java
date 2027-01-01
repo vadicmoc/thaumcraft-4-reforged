@@ -454,7 +454,7 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
         output.putInt("HomeFacing", getHomeFacing().ordinal());
         if (owner != null) output.store("Owner", UUIDUtil.CODEC, owner);
         output.store("Carried", ItemStack.OPTIONAL_CODEC, getCarried());
-        output.store("Fluid", FluidStack.CODEC, fluidCarried);
+        output.store("Fluid", FluidStack.OPTIONAL_CODEC, fluidCarried);
         if (essentia != null) output.putString("Essentia", essentia.getTag());
         output.putInt("EssentiaAmount", essentiaAmount);
     }
