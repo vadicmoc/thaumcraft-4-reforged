@@ -11,6 +11,8 @@ import java.util.function.BiConsumer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,17 +21,19 @@ import org.jspecify.annotations.Nullable;
 import thaumcraft.blockentity.WardedBlockEntity;
 
 public class WardedBlock extends Block implements EntityBlock {
+    public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 15);
     public WardedBlock(Properties properties) {
-        super(properties);
+        super(properties.lightLevel(state -> state.getValue(LIGHT_LEVEL)));
+        registerDefaultState(defaultBlockState().setValue(LIGHT_LEVEL, 0));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LIGHT_LEVEL);
     }
 
     public static BlockState getDisguise(BlockGetter level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof WardedBlockEntity warded ? warded.getDisguise() : Blocks.STONE.defaultBlockState();
-    }
-
-    @Override
-    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof WardedBlockEntity warded ? warded.getLight() : 0;
     }
 
     @Override
