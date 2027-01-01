@@ -15,18 +15,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.properties.Half;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.level.LevelEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import thaumcraft.platform.OuterLandsData;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.world.dim.OuterLands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class MazeHandler {
     private static final ConcurrentLinkedQueue<MazeRequest> REQUESTS = new ConcurrentLinkedQueue<>();
     private static final Map<ServerSeed, Set<CellLoc>> MAZE_CELLS = new ConcurrentHashMap<>();
@@ -452,13 +447,19 @@ public final class MazeHandler {
         }
     }
 
-    @SubscribeEvent
-    public static void placeQueuedCells(ServerTickEvent.Post event) {
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(MazeHandler::placeQueuedCells);
+        ServerLifecycleEvents.SERVER_STARTED.register(MazeHandler::onServerStarted);
+        ServerLevelEvents.LOAD.register((server, level) -> onLevelLoad(level));
+        ServerLifecycleEvents.SERVER_STOPPED.register(MazeHandler::onServerStopped);
+    }
+
+    private static void placeQueuedCells(MinecraftServer server) {
         for (MazeRequest request : REQUESTS) {
-            if (request.server() != event.getServer()) {
+            if (request.server() != server) {
                 continue;
             }
-            for (ServerLevel candidate : event.getServer().getAllLevels()) {
+            for (ServerLevel candidate : server.getAllLevels()) {
                 if (candidate.dimension().equals(OuterLands.OUTER_LANDS) && candidate.getSeed() == request.worldSeed()) {
                     synchronized (NATURAL_RING_LOCK) {
                         requestMaze(candidate, request.originChunkX(), request.originChunkZ(), request.width(), request.height(), request.seed(), false);
@@ -468,79 +469,26 @@ public final class MazeHandler {
                 }
             }
         }
-        for (ServerLevel level : event.getServer().getAllLevels()) {
-            if (!level.dimension().equals(OuterLands.OUTER_LANDS)) {
-                continue;
-            }
-            OuterLandsData data = level.getDataStorage().get(OuterLandsData.TYPE);
-            if (data == null) {
-                continue;
-            }
-            List<CellLoc> players = level.players().stream()
-                .map(player -> new CellLoc(player.getBlockX() >> 4, player.getBlockZ() >> 4))
-                .toList();
-            String pendingId = null;
-            OuterLandsData.CellData pending = null;
-            long pendingDistance = Long.MAX_VALUE;
-            for (Map.Entry<String, OuterLandsData.MazeState> entry : data.mazes().entrySet()) {
-                OuterLandsData.MazeState maze = entry.getValue();
-                if (!maze.generationStarted()) {
-                    continue;
-                }
-                Set<CellLoc> completed = new HashSet<>(maze.placed());
-                for (OuterLandsData.CellData cell : maze.cells()) {
-                    if (completed.contains(cell.location())) {
-                        continue;
-                    }
-                    long distance = distanceToPlayers(cell.location(), players);
-                    if (distance < pendingDistance) {
-                        pendingId = entry.getKey();
-                        pending = cell;
-                        pendingDistance = distance;
-                    }
-                }
-                if (pending != null && players.isEmpty()) {
-                    break;
-                }
-            }
-            if (pending != null) {
-                placeCell(level, data, pendingId, data.maze(pendingId), pending);
-                return;
-            }
-        }
     }
 
-    private static long distanceToPlayers(CellLoc cell, List<CellLoc> players) {
-        long nearest = players.isEmpty() ? 0L : Long.MAX_VALUE - 1;
-        for (CellLoc player : players) {
-            long dx = cell.x() - (long) player.x();
-            long dz = cell.z() - (long) player.z();
-            nearest = Math.min(nearest, dx * dx + dz * dz);
-        }
-        return nearest;
-    }
-
-    @SubscribeEvent
-    public static void onServerStarted(ServerStartedEvent event) {
-        for (ServerLevel level : event.getServer().getAllLevels()) {
+    private static void onServerStarted(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
             if (level.dimension().equals(OuterLands.OUTER_LANDS)) {
                 publishSnapshot(level);
             }
         }
     }
 
-    @SubscribeEvent
-    public static void onLevelLoad(LevelEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel level && level.dimension().equals(OuterLands.OUTER_LANDS)) {
+    private static void onLevelLoad(ServerLevel level) {
+        if (level.dimension().equals(OuterLands.OUTER_LANDS)) {
             publishSnapshot(level);
         }
     }
 
-    @SubscribeEvent
-    public static void onServerStopped(ServerStoppedEvent event) {
+    private static void onServerStopped(MinecraftServer server) {
         synchronized (NATURAL_RING_LOCK) {
-            REQUESTS.removeIf(request -> request.server() == event.getServer());
-            MAZE_CELLS.keySet().removeIf(key -> key.server() == event.getServer());
+            REQUESTS.removeIf(request -> request.server() == server);
+            MAZE_CELLS.keySet().removeIf(key -> key.server() == server);
         }
     }
 
