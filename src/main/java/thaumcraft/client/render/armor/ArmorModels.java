@@ -5,25 +5,30 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.core.Registry;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import thaumcraft.Thaumcraft;
+import thaumcraft.client.render.armor.ArmorKind;
 import thaumcraft.item.armor.ArmorSupport;
 import thaumcraft.registry.ModItems;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ArmorModels {
     private static final Map<ArmorKind, Map<EquipmentSlot, TcArmorModel>> MODELS = new EnumMap<>(ArmorKind.class);
     private static final Set<Item> MODELED = new HashSet<>();
@@ -31,17 +36,78 @@ public final class ArmorModels {
     private ArmorModels() {
     }
 
-    @SubscribeEvent
-    static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    public static void register() {
         for (ArmorKind kind : ArmorKind.values()) {
-            event.registerLayerDefinition(kind.outer(), kind::createOuter);
-            event.registerLayerDefinition(kind.inner(), kind::createInner);
+            ModelLayerRegistry.registerModelLayer(kind.outer(), kind::createOuter);
+            ModelLayerRegistry.registerModelLayer(kind.inner(), kind::createInner);
         }
+
+        register(ArmorKind.FORTRESS, ModItems.FORTRESS_HELMET.get(), ModItems.FORTRESS_CHESTPLATE.get(), ModItems.FORTRESS_LEGGINGS.get());
+        register(
+            ArmorKind.ROBE,
+            ModItems.CRIMSON_CULT_HOOD.get(),
+            ModItems.CRIMSON_CULT_ROBE.get(),
+            ModItems.CRIMSON_CULT_LEGGINGS.get(),
+            ModItems.VOID_ROBE_HELMET.get(),
+            ModItems.VOID_ROBE_CHESTPLATE.get(),
+            ModItems.VOID_ROBE_LEGGINGS.get()
+        );
+        register(ArmorKind.KNIGHT, ModItems.CRIMSON_CULT_HELM.get(), ModItems.CRIMSON_CULT_CHESTPLATE.get(), ModItems.CRIMSON_CULT_GREAVES.get());
+        register(
+            ArmorKind.LEADER,
+            ModItems.CRIMSON_PRAETOR_HELM.get(),
+            ModItems.CRIMSON_PRAETOR_CHESTPLATE.get(),
+            ModItems.CRIMSON_PRAETOR_GREAVES.get()
+        );
     }
 
-    @SubscribeEvent
-    static void addLayers(EntityRenderersEvent.AddLayers event) {
-        bake(event.getEntityModels());
+    private static void register(ArmorKind kind, Item... items) {
+        MODELED.addAll(List.of(items));
+        ArmorRenderer.register((poseStack, collector, stack, state, slot, light, contextModel) -> {
+            TcArmorModel model = get(kind, stack);
+            if (model == null) {
+                return;
+            }
+            var equippable = stack.get(DataComponents.EQUIPPABLE);
+            if (equippable == null) {
+                return;
+            }
+            ResourceKey<EquipmentAsset> asset = equippable.assetId().orElse(null);
+            if (asset == null) {
+                return;
+            }
+            EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+            EquipmentClientInfo info = dispatcher.equipmentAssets.get(asset);
+            EquipmentClientInfo.LayerType layerType = slot == EquipmentSlot.LEGS
+                ? EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS
+                : EquipmentClientInfo.LayerType.HUMANOID;
+            List<EquipmentClientInfo.Layer> layers = info.getLayers(layerType);
+            if (layers.isEmpty()) {
+                return;
+            }
+            Identifier texture = layers.get(0).getTextureLocation(layerType);
+            ArmorRenderer.submitTransformCopyingModel(
+                contextModel,
+                state,
+                model,
+                state,
+                true,
+                (OrderedSubmitNodeCollector) collector,
+                poseStack,
+                RenderTypes.armorCutoutNoCull(texture),
+                light,
+                OverlayTexture.NO_OVERLAY,
+                state.outlineColor
+            );
+        }, items);
+    }
+
+    private static @Nullable TcArmorModel get(ArmorKind kind, ItemStack stack) {
+        if (MODELS.isEmpty()) {
+            bake(Minecraft.getInstance().getEntityModels());
+        }
+        EquipmentSlot slot = ArmorSupport.slotOf(stack);
+        return slot == null ? null : MODELS.get(kind).get(slot);
     }
 
     private static void bake(EntityModelSet models) {
@@ -53,55 +119,6 @@ public final class ArmorModels {
             bySlot.put(EquipmentSlot.LEGS, new TcArmorModel(models.bakeLayer(kind.inner()), kind, EquipmentSlot.LEGS));
             MODELS.put(kind, bySlot);
         }
-    }
-
-    private static @Nullable TcArmorModel get(ArmorKind kind, ItemStack stack) {
-        if (MODELS.isEmpty()) {
-            bake(Minecraft.getInstance().getEntityModels());
-        }
-        EquipmentSlot slot = ArmorSupport.slotOf(stack);
-        return slot == null ? null : MODELS.get(kind).get(slot);
-    }
-
-    private static IClientItemExtensions extensions(ArmorKind kind) {
-        return new IClientItemExtensions() {
-            @Override
-            public Model getHumanoidArmorModel(ItemStack stack, EquipmentClientInfo.LayerType layerType, Model original) {
-                if (layerType == EquipmentClientInfo.LayerType.HUMANOID_BABY) {
-                    return original;
-                }
-                TcArmorModel model = get(kind, stack);
-                return model == null ? original : model;
-            }
-        };
-    }
-
-    @SubscribeEvent
-    static void registerExtensions(RegisterClientExtensionsEvent event) {
-        register(event, ArmorKind.FORTRESS, ModItems.FORTRESS_HELMET.get(), ModItems.FORTRESS_CHESTPLATE.get(), ModItems.FORTRESS_LEGGINGS.get());
-        register(
-            event,
-            ArmorKind.ROBE,
-            ModItems.CRIMSON_CULT_HOOD.get(),
-            ModItems.CRIMSON_CULT_ROBE.get(),
-            ModItems.CRIMSON_CULT_LEGGINGS.get(),
-            ModItems.VOID_ROBE_HELMET.get(),
-            ModItems.VOID_ROBE_CHESTPLATE.get(),
-            ModItems.VOID_ROBE_LEGGINGS.get()
-        );
-        register(event, ArmorKind.KNIGHT, ModItems.CRIMSON_CULT_HELM.get(), ModItems.CRIMSON_CULT_CHESTPLATE.get(), ModItems.CRIMSON_CULT_GREAVES.get());
-        register(
-            event,
-            ArmorKind.LEADER,
-            ModItems.CRIMSON_PRAETOR_HELM.get(),
-            ModItems.CRIMSON_PRAETOR_CHESTPLATE.get(),
-            ModItems.CRIMSON_PRAETOR_GREAVES.get()
-        );
-    }
-
-    private static void register(RegisterClientExtensionsEvent event, ArmorKind kind, Item... items) {
-        event.registerItem(extensions(kind), items);
-        MODELED.addAll(List.of(items));
     }
 
     public static boolean hasModel(ItemStack stack) {
