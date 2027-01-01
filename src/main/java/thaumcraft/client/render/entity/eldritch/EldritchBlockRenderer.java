@@ -19,10 +19,10 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.EldritchSurfaces;
@@ -32,7 +32,6 @@ import thaumcraft.eldritch.EldritchBlockEntity;
 import thaumcraft.registry.EldritchContent;
 import thaumcraft.world.dim.OuterLands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class EldritchBlockRenderer implements BlockEntityRenderer<EldritchBlockEntity, EldritchBlockRenderer.State> {
     private final ItemModelResolver itemModelResolver;
     private final net.minecraft.client.model.geom.ModelPart cube;
@@ -59,9 +58,10 @@ public final class EldritchBlockRenderer implements BlockEntityRenderer<Eldritch
         this.vent = thaumcraft.client.render.model.ObjModel.get(Thaumcraft.id("models/obj/crabvent.obj"));
     }
 
-    @SubscribeEvent
-    static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(EldritchCubeModel.LAYER, EldritchCubeModel::createLayer);
+    public static void register() {
+        ModelLayerRegistry.registerModelLayer(EldritchCubeModel.LAYER, EldritchCubeModel::createLayer);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Thaumcraft.id("eldritch_block"),
+            (BlockEntityRendererProvider<EldritchBlockEntity, State>) EldritchBlockRenderer::new);
     }
 
     @Override
