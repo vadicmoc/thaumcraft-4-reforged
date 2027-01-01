@@ -1,8 +1,6 @@
 package thaumcraft.item.tool;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.event.player.PlayerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.PlayerTickEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.wand.WandItem;
