@@ -20,9 +20,9 @@ public class TravelingTrunkMenu extends AbstractContainerMenu {
         trunk = inventory.player.level().getEntity(entityId) instanceof TravelingTrunk entity ? entity : null;
         rows = trunk == null ? 3 : trunk.getRows();
         contents = trunk == null ? new SimpleContainer(rows * 9) : trunk.inventory();
-        for (int row = 0; row < rows; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(contents, col + row * 9, 8 + col * 18, 15 + row * 23));
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 118 + row * 18));
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 176));
+        for (int row = 0; row < rows; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(contents, col + row * 9, 8 + col * 18, 15 + row * 23, Slot.Section.CONTAINER));
+        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 118 + row * 18, Slot.Section.INVENTORY));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 176, Slot.Section.HOTBAR));
         if (trunk != null && !inventory.player.level().isClientSide()) { trunk.setOpen(true); trunk.playSound(SoundEvents.CHEST_OPEN, 0.5F, 0.9F + trunk.getRandom().nextFloat() * 0.1F); }
     }
     public @Nullable TravelingTrunk trunk() { return trunk; }
