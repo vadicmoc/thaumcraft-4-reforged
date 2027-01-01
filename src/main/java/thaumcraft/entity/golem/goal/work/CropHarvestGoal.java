@@ -82,10 +82,9 @@ public final class CropHarvestGoal extends Goal {
         delay--;
         if (delay > 0 && delay % step == 0 && golem.getNavigation().isDone()) {
             golem.startActionTimer();
-            var sound = targetState.getSoundType(golem.level(), target, golem).getBreakSound();
-            float volume = targetState.getSoundType(golem.level(), target, golem).getVolume();
-            float pitch = targetState.getSoundType(golem.level(), target, golem).getPitch();
-            golem.level().playSound(null, target, sound, SoundSource.BLOCKS, (volume + 0.7F) / 8.0F, pitch * 0.5F);
+            var soundSet = targetState.getSoundType();
+            var sound = soundSet.breakSound().orElseThrow().value();
+            golem.level().playSound(null, target, sound, SoundSource.BLOCKS, (soundSet.volume() + 0.7F) / 8.0F, soundSet.pitch() * 0.5F);
             if (golem.level() instanceof ServerLevel server) server.destroyBlockProgress(golem.getId(), target, (int) (9.0F * (1.0F - (float) delay / maxDelay)));
         }
         if (delay == 0) {
