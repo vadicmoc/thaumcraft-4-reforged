@@ -173,8 +173,12 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractBackground(graphics)
         blitSheet(graphics, leftPos, topPos, 255, 167, 0, 0);
         blitSheet(graphics, leftPos + 40, topPos + 167, 184, 88, 0, 166);
         if (page < lastPage) {
@@ -314,8 +318,12 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractRenderState(graphics)
         ResearchHud.renderNotifications(graphics, ResearchNotifications.now());
         ResearchNote note = note();
         if (canDuplicate(note) && inside(mouseX, mouseY, leftPos + 37, topPos + 5, 24, 24)) {
