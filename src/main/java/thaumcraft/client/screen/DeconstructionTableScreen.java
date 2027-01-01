@@ -37,8 +37,12 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractBackground(graphics)
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
         if (menu.getBreakTime() > 0) {
             int scaled = menu.getBreakTimeScaled(46);
@@ -51,8 +55,12 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractRenderState(graphics)
         Aspect aspect = menu.getAspect();
         if (aspect != null && overAspect(mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(font, List.of(Component.literal(aspect.getName()), aspect.getDescription()), Optional.empty(), mouseX, mouseY - 8);
