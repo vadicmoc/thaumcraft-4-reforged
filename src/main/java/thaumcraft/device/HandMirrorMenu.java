@@ -37,7 +37,7 @@ public class HandMirrorMenu extends AbstractContainerMenu {
         this.mirror = mirror;
         this.player = inventory.player;
         this.blockedSlot = HOTBAR_START + inventory.getSelectedSlot();
-        addSlot(new Slot(input, 0, 80, 24) {
+        addSlot(new Slot(input, 0, 80, 24, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return !(stack.getItem() instanceof HandMirrorItem);
@@ -45,11 +45,11 @@ public class HandMirrorMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
