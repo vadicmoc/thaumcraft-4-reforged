@@ -75,8 +75,8 @@ public final class BiomeEdit {
         int quartX = QuartPos.fromBlock(pos.getX());
         int quartZ = QuartPos.fromBlock(pos.getZ());
         boolean changed = false;
-        int minY = QuartPos.fromBlock(chunk.getMinBuildHeight());
-        int maxY = QuartPos.fromBlock(chunk.getMinBuildHeight() + chunk.getHeight());
+        int minY = QuartPos.fromBlock(chunk.getMinY());
+        int maxY = QuartPos.fromBlock(chunk.getMinY() + chunk.getHeight());
         for (int y = minY; y < maxY; y++) {
             Holder<Biome> current = chunk.getBiome(quartX, y, quartZ);
             for (Holder<Biome> biome : biomes) {
