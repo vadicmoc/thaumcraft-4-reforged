@@ -41,15 +41,6 @@ public class WardedGlassBlock extends TransparentBlock implements EntityBlock, W
     }
 
     @Override
-    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
-        return false;
-    }
-
-    @Override
-    public void onBlockExploded(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion) {
-    }
-
-    @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
         OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
         if (Config.wardedStone() && (owned == null || !owned.isOwner(player.getUUID()))) {
