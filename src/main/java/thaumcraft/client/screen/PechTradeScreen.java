@@ -29,7 +29,7 @@ public class PechTradeScreen extends AbstractContainerScreen<PechTradeMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     @Override
