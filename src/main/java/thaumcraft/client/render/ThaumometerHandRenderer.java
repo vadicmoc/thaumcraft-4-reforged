@@ -83,6 +83,13 @@ public final class ThaumometerHandRenderer {
         poseStack.popPose();
     }
 
+    static void applyEquipTransform(PoseStack poseStack, float swing, float hidden, boolean usingItem) {
+        // Keep the lens projection and the rendered thaumometer on the same
+        // transform path. The equip animation is intentionally suppressed for
+        // this two-handed item, so hidden is not applied to its resting pose.
+        applyEquipTransform(poseStack, swing, usingItem);
+    }
+
     static void applyEquipTransform(PoseStack poseStack, float swing, boolean usingItem) {
         float swingSqrt = Mth.sin(Mth.sqrt(swing) * Mth.PI);
         if (!usingItem) {
