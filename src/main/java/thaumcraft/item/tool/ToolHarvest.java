@@ -13,18 +13,25 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.world.InteractionResult;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ToolHarvest {
     private static final Map<UUID, Direction> FACES = new HashMap<>();
     private static boolean harvesting;
 
     private ToolHarvest() {
+    }
+
+    public static void register() {
+        AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
+            if (!level.isClientSide() && direction != null) {
+                FACES.put(player.getUUID(), direction);
+            }
+            return InteractionResult.PASS;
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> FACES.remove(handler.player.getUUID()));
     }
 
     public static boolean isHarvesting() {
@@ -114,15 +121,5 @@ public final class ToolHarvest {
         return false;
     }
 
-    @SubscribeEvent
-    static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-        if (!event.getLevel().isClientSide() && event.getFace() != null) {
-            FACES.put(event.getEntity().getUUID(), event.getFace());
-        }
-    }
 
-    @SubscribeEvent
-    static void onLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-        FACES.remove(event.getEntity().getUUID());
-    }
 }
