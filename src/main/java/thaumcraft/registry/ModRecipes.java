@@ -22,6 +22,8 @@ public final class ModRecipes {
     }
 
     public static void register() {
-        // Entries are registered eagerly when this class is initialized.
+        net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization.synchronizeRecipeSerializer(ROBE_ARMOR_DYE.get());
+        net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization.synchronizeRecipeSerializer(VOID_ROBE_ARMOR_DYE.get());
+        net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization.synchronizeRecipeSerializer(JAR_LABEL.get());
     }
 }
