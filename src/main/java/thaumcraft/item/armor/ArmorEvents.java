@@ -1,5 +1,8 @@
 package thaumcraft.item.armor;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,29 +12,40 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModEnchantments;
 import thaumcraft.registry.ModItems;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ArmorEvents {
-    private static final AttributeModifier TRAVELLER_STEP = new AttributeModifier(Thaumcraft.id("traveller_step"), 0.4, AttributeModifier.Operation.ADD_VALUE);
+    private static final net.minecraft.world.entity.ai.attributes.AttributeModifier TRAVELLER_STEP =
+        new net.minecraft.world.entity.ai.attributes.AttributeModifier(Thaumcraft.id("traveller_step"), 0.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
     private static final EquipmentSlot[] SET_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS};
 
     private ArmorEvents() {
+    }
+
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.player != null) {
+                tickPlayer(client.player);
+            }
+        });
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                tickPlayer(player);
+            }
+        });
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Hover.clear(handler.player));
+    }
+
+    private static void tickPlayer(Player player) {
+        Hover.tick(player);
+        tickBoots(player);
     }
 
     private static boolean movingForward(Player player) {
@@ -45,19 +59,12 @@ public final class ArmorEvents {
         player.moveRelative((float) bonus, new Vec3(0.0, 0.0, 1.0));
     }
 
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Pre event) {
-        Player player = event.getEntity();
-        Hover.tick(player);
-        tickBoots(player);
-    }
-
     private static void tickBoots(Player player) {
         ItemStack boots = player.getItemBySlot(EquipmentSlot.FEET);
         boolean traveller = boots.is(ModItems.BOOTS_TRAVELLER.get());
         boolean flying = player.getAbilities().flying || player.isFallFlying();
         boolean forward = movingForward(player);
-        AttributeInstance step = player.getAttribute(Attributes.STEP_HEIGHT);
+        var step = player.getAttribute(Attributes.STEP_HEIGHT);
         if (step != null) {
             boolean active = step.hasModifier(TRAVELLER_STEP.id());
             if (traveller && !flying && forward && !player.isShiftKeyDown()) {
@@ -97,45 +104,36 @@ public final class ArmorEvents {
         }
     }
 
-    @SubscribeEvent
-    public static void onJump(LivingEvent.LivingJumpEvent event) {
-        LivingEntity entity = event.getEntity();
+    public static void onJump(LivingEntity entity) {
         if (entity instanceof Player && entity.getItemBySlot(EquipmentSlot.FEET).is(ModItems.BOOTS_TRAVELLER.get())) {
             Vec3 motion = entity.getDeltaMovement();
             entity.setDeltaMovement(motion.x, motion.y + 0.275F, motion.z);
         }
     }
 
-    @SubscribeEvent
-    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        Player player = event.getEntity();
-        if (!player.onGround() && Hover.isHovering(Hover.getHarness(player))) {
-            event.setNewSpeed(event.getOriginalSpeed() * 5.0F);
-        }
+    public static float onBreakSpeed(Player player, BlockState state, float speed) {
+        return !player.onGround() && Hover.isHovering(Hover.getHarness(player)) ? speed * 5.0F : speed;
     }
 
-    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGH)
-    public static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        DamageSource source = event.getSource();
-        float amount = event.getAmount();
+    public static float onIncomingDamage(LivingEntity entity, DamageSource source, float amount) {
         Entity attacker = source.getDirectEntity();
         if (attacker instanceof Player player && FortressArmorItem.getMask(player) == 2 && player.getRandom().nextFloat() < amount / 12.0F) {
             player.heal(1.0F);
         }
-        if (event.getEntity() instanceof Player victim && FortressArmorItem.getMask(victim) == 1) {
+        if (entity instanceof Player victim && FortressArmorItem.getMask(victim) == 1) {
             if (source.getDirectEntity() instanceof LivingEntity direct && victim.getRandom().nextFloat() < amount / 10.0F) {
                 direct.addEffect(new MobEffectInstance(MobEffects.WITHER, 80));
             }
         }
+        return amount;
     }
 
-    @SubscribeEvent
-    public static void onDamage(LivingDamageEvent.Pre event) {
-        LivingEntity entity = event.getEntity();
-        double extra = extraReduction(entity, event.getSource());
+    public static float onDamage(LivingEntity entity, DamageSource source, float amount) {
+        double extra = extraReduction(entity, source);
         if (extra > 0.0) {
-            event.setNewDamage((float) (event.getNewDamage() * (1.0 - Math.min(0.8, extra))));
+            return (float) (amount * (1.0 - Math.min(0.8, extra)));
         }
+        return amount;
     }
 
     public static double fortressSet(LivingEntity entity) {
