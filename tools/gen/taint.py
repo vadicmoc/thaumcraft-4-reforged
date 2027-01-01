@@ -55,7 +55,7 @@ def taint_fibres_model(ctx):
         for _ in range(6)
     ]
     blockstate = {"variants": {"": {
-        "type": f"{NS}:taint_fibres",
+        "fabric:type": f"{NS}:taint_fibres",
         "faces": [model("taint_fibres_face") for _ in range(6)],
         "overlays": overlays,
         "grass": model("taint_fibres_grass"),
