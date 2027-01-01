@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
+import thaumcraft.platform.FluidStack;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.blockentity.TcBlockEntity;
 import thaumcraft.platform.Transfer;
@@ -251,7 +251,7 @@ public class ArcaneSpaBlockEntity extends TcBlockEntity implements WorldlyContai
         items.clear();
         ContainerHelper.loadAllItems(input, items);
         mix = input.getBooleanOr("mix", true);
-        tank.setFluid(input.read("Fluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY));
+        tank.setFluid(input.read("Fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY));
     }
 
     @Override
@@ -259,6 +259,6 @@ public class ArcaneSpaBlockEntity extends TcBlockEntity implements WorldlyContai
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
         output.putBoolean("mix", mix);
-        output.store("Fluid", FluidStack.OPTIONAL_CODEC, tank.getFluid());
+        output.store("Fluid", FluidStack.CODEC, tank.getFluid());
     }
 }
