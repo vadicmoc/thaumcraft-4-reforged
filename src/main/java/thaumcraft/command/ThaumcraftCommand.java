@@ -118,8 +118,8 @@ public final class ThaumcraftCommand {
                                     Commands.argument("target", EntityArgument.entity())
                                         .executes(context -> beam(context, DEFAULT_BEAM_COLOR))
                                         .then(
-                                            Commands.argument("color", IntegerArgumentType.integer(0))
-                                                .executes(context -> beam(context, IntegerArgumentType.getInteger(context, "color")))
+                                            Commands.argument("color", IntegerArgumentType.integer())
+                                                .executes(context -> beam(context, rangedInteger(context, "color", 0, 0xFFFFFF)))
                                         )
                                 )
                         )
@@ -173,7 +173,7 @@ public final class ThaumcraftCommand {
                                             builder
                                         ))
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer(1))
+                                            Commands.argument("amount", IntegerArgumentType.integer())
                                                 .executes(ThaumcraftCommand::aspectGive)
                                         )
                                 )
@@ -186,7 +186,7 @@ public final class ThaumcraftCommand {
                                 .then(
                                     Commands.literal("set")
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer(0))
+                                            Commands.argument("amount", IntegerArgumentType.integer())
                                                 .executes(context -> warpSet(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgumentType.word())
@@ -198,7 +198,7 @@ public final class ThaumcraftCommand {
                                 .then(
                                     Commands.literal("add")
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer(-100, 100))
+                                            Commands.argument("amount", IntegerArgumentType.integer())
                                                 .executes(context -> warpAdd(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgumentType.word())
