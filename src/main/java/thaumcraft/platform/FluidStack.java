@@ -17,6 +17,7 @@ public final class FluidStack {
         Codec.INT.fieldOf("amount").forGetter(FluidStack::getAmount),
         DataComponentPatch.CODEC.optionalFieldOf("components", DataComponentPatch.EMPTY).forGetter(FluidStack::getComponentsPatch)
     ).apply(instance, FluidStack::new));
+    public static final Codec<FluidStack> OPTIONAL_CODEC = Codec.optional(CODEC).xmap(value -> value.orElse(EMPTY), value -> value == null || value.isEmpty() ? java.util.Optional.empty() : java.util.Optional.of(value));
     public static final StreamCodec<RegistryFriendlyByteBuf, FluidStack> STREAM_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC);
 
     private final Fluid fluid;
