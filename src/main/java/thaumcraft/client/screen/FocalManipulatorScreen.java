@@ -120,7 +120,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         time = System.currentTimeMillis();
         int k = leftPos;
         int l = topPos;
@@ -203,7 +203,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractRenderState(graphics)
+        super.extractRenderState(graphics);
         Iterator<Sparkle> iterator = sparkles.iterator();
         while (iterator.hasNext()) {
             Sparkle sparkle = iterator.next();
