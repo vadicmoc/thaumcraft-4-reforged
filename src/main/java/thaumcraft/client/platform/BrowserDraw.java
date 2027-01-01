@@ -12,9 +12,9 @@ public final class BrowserDraw {
     }
 
     public static void full(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int width, int height, int argb) {
-        var gpuTexture = Minecraft.getInstance().getTextureManager().getTexture(texture).getTexture();
-        int textureWidth = gpuTexture.getWidth(0);
-        int textureHeight = gpuTexture.getHeight(0);
+        var textureView = Minecraft.getInstance().getTextureManager().getTexture(texture).textureView();
+        int textureWidth = textureView.getWidth(0);
+        int textureHeight = textureView.getHeight(0);
         graphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0.0F, 0.0F, width, height, textureWidth, textureHeight, textureWidth, textureHeight, argb);
     }
 
