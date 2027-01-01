@@ -177,7 +177,17 @@ public class ThaumatoriumBlockEntity extends TcBlockEntity implements AspectCont
             thaumatorium.getUpgrades();
         }
         thaumatorium.counter++;
-        if (!thaumatorium.heated || thaumatorium.gettingPower() || thaumatorium.counter % 5 != 0 || thaumatorium.recipeKeys.isEmpty()) {
+        if (!thaumatorium.heated || thaumatorium.gettingPower()) {
+            thaumatorium.currentSuction = null;
+            return;
+        }
+        if (thaumatorium.counter % 5 != 0) {
+            return;
+        }
+        if (thaumatorium.recipeKeys.isEmpty()) {
+            thaumatorium.currentCraft = -1;
+            thaumatorium.currentRecipe = null;
+            thaumatorium.currentSuction = null;
             return;
         }
         ItemStack stack = thaumatorium.input.get(0);
@@ -189,6 +199,9 @@ public class ThaumatoriumBlockEntity extends TcBlockEntity implements AspectCont
             || thaumatorium.currentCraft >= thaumatorium.recipeKeys.size()
             || thaumatorium.currentRecipe == null
             || !CrucibleCrafting.catalystMatches(thaumatorium.currentRecipe, stack)) {
+            thaumatorium.currentCraft = -1;
+            thaumatorium.currentRecipe = null;
+            thaumatorium.currentSuction = null;
             for (int index = 0; index < thaumatorium.recipeKeys.size(); index++) {
                 CrucibleRecipe recipe = thaumatorium.recipeAt(index);
                 if (recipe != null && CrucibleCrafting.catalystMatches(recipe, stack)) {
@@ -198,7 +211,10 @@ public class ThaumatoriumBlockEntity extends TcBlockEntity implements AspectCont
                 }
             }
         }
-        if (thaumatorium.currentCraft < 0 || thaumatorium.currentCraft >= thaumatorium.recipeKeys.size()) {
+        if (thaumatorium.currentCraft < 0
+            || thaumatorium.currentCraft >= thaumatorium.recipeKeys.size()
+            || thaumatorium.currentRecipe == null) {
+            thaumatorium.currentSuction = null;
             return;
         }
         Direction facing = thaumatorium.getFacing();
