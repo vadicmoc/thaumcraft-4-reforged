@@ -93,9 +93,8 @@ public class ThaumometerItemRenderer implements NoDataSpecialModelRenderer {
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
-        if (view == LegacyItemView.FIRST_PERSON) {
-            return;
-        }
+        // The main-hand view is rendered by FirstPersonHandsAndItemsRendererMixin.
+        // Keep the special renderer active for the offhand, which is not handled by that mixin.
         poseStack.pushPose();
         transform(poseStack);
         submitModel(collector, poseStack, lightCoords);
