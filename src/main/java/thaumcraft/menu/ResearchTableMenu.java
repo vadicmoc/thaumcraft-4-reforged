@@ -12,6 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import thaumcraft.blockentity.ResearchTableBlockEntity;
 import thaumcraft.item.ResearchNotesItem;
 import thaumcraft.item.ScribingToolsItem;
+import thaumcraft.research.ResearchNote;
+import thaumcraft.research.ResearchNoteKeys;
+import thaumcraft.item.ScribingToolsItem;
 import thaumcraft.registry.ModMenus;
 
 public class ResearchTableMenu extends AbstractContainerMenu {
@@ -26,7 +29,7 @@ public class ResearchTableMenu extends AbstractContainerMenu {
         super(ModMenus.RESEARCH_TABLE.get(), containerId);
         this.pos = pos;
         this.table = inventory.player.level().getBlockEntity(pos) instanceof ResearchTableBlockEntity entity ? entity : null;
-        this.container = table != null ? table : new SimpleContainer(TABLE_SLOTS);
+        this.container = table != null && !inventory.player.level().isClientSide() ? table : new SimpleContainer(TABLE_SLOTS);
         addSlot(new Slot(container, ResearchTableBlockEntity.SCRIBE_SLOT, 14, 10, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -60,6 +63,16 @@ public class ResearchTableMenu extends AbstractContainerMenu {
 
     public ResearchTableBlockEntity table() {
         return table;
+    }
+
+    public ResearchNote getNote() {
+        ItemStack stack = container.getItem(NOTE_SLOT);
+        return stack.getItem() instanceof ResearchNotesItem ? ResearchNoteKeys.NOTE.get(stack) : null;
+    }
+
+    public boolean hasInk() {
+        ItemStack stack = container.getItem(SCRIBE_SLOT);
+        return stack.getItem() instanceof ScribingToolsItem && stack.getDamageValue() < stack.getMaxDamage();
     }
 
     @Override
