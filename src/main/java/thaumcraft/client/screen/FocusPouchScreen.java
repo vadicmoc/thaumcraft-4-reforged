@@ -36,7 +36,7 @@ public class FocusPouchScreen extends AbstractContainerScreen<FocusPouchMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
     }
 
@@ -46,7 +46,7 @@ public class FocusPouchScreen extends AbstractContainerScreen<FocusPouchMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractRenderState(graphics)
+        super.extractRenderState(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos + 8 + blockSlot * 18, topPos + 209, 16, 16, 240, 0, 16, 16, 256, 256, 0xFFFFFFFF);
     }
 }
