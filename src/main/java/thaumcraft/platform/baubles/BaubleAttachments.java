@@ -27,6 +27,13 @@ public final class BaubleAttachments {
     private BaubleAttachments() {
     }
 
+    /** Forces attachment type registration before player data is decoded. */
+    public static void register() {
+        // Accessing BAUBLES initializes the attachment type. The field is registered
+        // when this class is initialized, before player data is loaded.
+        BAUBLES.toString();
+    }
+
     private static NonNullList<ItemStack> toNonNullList(java.util.List<ItemStack> stacks) {
         NonNullList<ItemStack> result = NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY);
         for (int slot = 0; slot < Math.min(result.size(), stacks.size()); slot++) {
