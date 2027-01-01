@@ -1,69 +1,56 @@
 package thaumcraft.client.render;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
-import thaumcraft.client.platform.ModRenderPipelines;
 import thaumcraft.registry.ModBlockEntities;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WorldRenderers {
     private WorldRenderers() {
     }
 
-    @SubscribeEvent
-    static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ModRenderPipelines.ADDITIVE_NO_DEPTH);
-        event.registerPipeline(ModRenderPipelines.TRANSLUCENT_NO_DEPTH);
-        event.registerPipeline(ModRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH);
+    public static void register() {
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.NODE.getId(), AuraNodeBlockRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.HOLE.getId(), FocusBlockRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.WARDED.getId(), FocusBlockRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ENERGIZED_NODE.getId(), EnergizedNodeRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.NODE_JAR.getId(), JarNodeRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.NODE_STABILIZER.getId(), NodeStabilizerRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.NODE_TRANSDUCER.getId(), NodeTransducerRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.VIS_RELAY.getId(), VisRelayRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.WAND_PEDESTAL.getId(), WandPedestalRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.RESEARCH_TABLE.getId(), ResearchTableRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.JAR.getId(), EssentiaJarRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.VOID_JAR.getId(), EssentiaJarRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.VALVE_TUBE.getId(), TubeValveRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ONEWAY_TUBE.getId(), TubeOnewayRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ESSENTIA_BUFFER.getId(), TubeBufferRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.FILTER_TUBE.getId(), TubeFilterRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.CENTRIFUGE.getId(), CentrifugeRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ESSENTIA_CRYSTALLIZER.getId(), EssentiaCrystallizerRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ESSENTIA_RESERVOIR.getId(), EssentiaReservoirRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.CRUCIBLE.getId(), CrucibleRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ALEMBIC.getId(), AlembicRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE.getId(), AdvancedFurnaceRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.THAUMATORIUM.getId(), ThaumatoriumRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BELLOWS.getId(), BellowsRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.FLUX_SCRUBBER.getId(), FluxScrubberRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ARCANE_WORKBENCH.getId(), ArcaneWorkbenchRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.FOCAL_MANIPULATOR.getId(), FocalManipulatorRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.VIS_CHARGE_RELAY.getId(), ChargeRelayRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.DECONSTRUCTION_TABLE.getId(), DeconstructionTableRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.PEDESTAL.getId(), ArcanePedestalRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.INFUSION_PILLAR.getId(), InfusionPillarRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.INFUSION_MATRIX.getId(), RunicMatrixRenderer::new);
+
+        registerSpecial(Thaumcraft.id("node_stabilizer"), NodeDeviceSpecialRenderers.Stabilizer.Unbaked.MAP_CODEC);
+        registerSpecial(Thaumcraft.id("node_transducer"), NodeDeviceSpecialRenderers.Transducer.Unbaked.MAP_CODEC);
+        registerSpecial(Thaumcraft.id("vis_relay"), NodeDeviceSpecialRenderers.Relay.Unbaked.MAP_CODEC);
+        registerSpecial(Thaumcraft.id("runic_matrix"), ArcaneSpecialRenderers.RunicMatrix.Unbaked.MAP_CODEC);
+        registerSpecial(Thaumcraft.id("vis_charge_relay"), ArcaneSpecialRenderers.ChargeRelay.Unbaked.MAP_CODEC);
     }
 
-    @SubscribeEvent
-    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.NODE.get(), AuraNodeBlockRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.HOLE.get(), FocusBlockRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.WARDED.get(), FocusBlockRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ENERGIZED_NODE.get(), EnergizedNodeRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.NODE_JAR.get(), JarNodeRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.NODE_STABILIZER.get(), NodeStabilizerRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.NODE_TRANSDUCER.get(), NodeTransducerRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.VIS_RELAY.get(), VisRelayRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.WAND_PEDESTAL.get(), WandPedestalRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.RESEARCH_TABLE.get(), ResearchTableRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.JAR.get(), EssentiaJarRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.VOID_JAR.get(), EssentiaJarRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.VALVE_TUBE.get(), TubeValveRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ONEWAY_TUBE.get(), TubeOnewayRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ESSENTIA_BUFFER.get(), TubeBufferRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.FILTER_TUBE.get(), TubeFilterRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.CENTRIFUGE.get(), CentrifugeRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ESSENTIA_CRYSTALLIZER.get(), EssentiaCrystallizerRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ESSENTIA_RESERVOIR.get(), EssentiaReservoirRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ALEMBIC.get(), AlembicRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE.get(), AdvancedFurnaceRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.THAUMATORIUM.get(), ThaumatoriumRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.FLUX_SCRUBBER.get(), FluxScrubberRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH.get(), ArcaneWorkbenchRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.FOCAL_MANIPULATOR.get(), FocalManipulatorRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.VIS_CHARGE_RELAY.get(), ChargeRelayRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.DECONSTRUCTION_TABLE.get(), DeconstructionTableRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.PEDESTAL.get(), ArcanePedestalRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.INFUSION_PILLAR.get(), InfusionPillarRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.INFUSION_MATRIX.get(), RunicMatrixRenderer::new);
-    }
-
-    @SubscribeEvent
-    static void registerSpecialRenderers(RegisterSpecialModelRendererEvent event) {
-        event.register(Thaumcraft.id("node_stabilizer"), NodeDeviceSpecialRenderers.Stabilizer.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("node_transducer"), NodeDeviceSpecialRenderers.Transducer.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("vis_relay"), NodeDeviceSpecialRenderers.Relay.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("runic_matrix"), ArcaneSpecialRenderers.RunicMatrix.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("vis_charge_relay"), ArcaneSpecialRenderers.ChargeRelay.Unbaked.MAP_CODEC);
+    private static void registerSpecial(net.minecraft.resources.Identifier id, com.mojang.serialization.MapCodec<?> codec) {
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, id, codec);
     }
 }
