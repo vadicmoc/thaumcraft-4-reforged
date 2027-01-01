@@ -116,12 +116,13 @@ public class ElementalSwordItem extends Item implements Repairable {
         }
         List<Entity> targets = level.getEntities(player, entity.getBoundingBox().inflate(SWEEP_HORIZONTAL, SWEEP_VERTICAL, SWEEP_HORIZONTAL));
         int count = 0;
-        int ticker = player.attackStrengthTicker;
+        var attackTicker = (thaumcraft.mixin.LivingEntityAccessor) player;
+        int ticker = attackTicker.thaumcraft$getAttackStrengthTicker();
         sweeping = true;
         try {
             for (Entity target : targets) {
                 if (target instanceof Mob && target != entity && target.isAlive() && !isOwnedBy(target, player)) {
-                    player.attackStrengthTicker = ticker;
+                    attackTicker.thaumcraft$setAttackStrengthTicker(ticker);
                     player.attack(target);
                     count++;
                 }
