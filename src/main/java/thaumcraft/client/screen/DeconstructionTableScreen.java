@@ -71,7 +71,7 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && menu.getAspect() != null && overAspect(event.x(), event.y())) {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, DeconstructionTableMenu.BUTTON_COLLECT);
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.HHOFF.get(), 1.0F + minecraft.level.getRandom().nextFloat() * 0.1F, 0.2F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.HHOFF.get()), 1.0F + minecraft.level.getRandom().nextFloat() * 0.1F, 0.2F));
         }
         return super.mouseClicked(event, doubleClick);
     }
