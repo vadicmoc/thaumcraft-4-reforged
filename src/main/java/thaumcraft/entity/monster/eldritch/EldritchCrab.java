@@ -179,8 +179,8 @@ public class EldritchCrab extends Monster {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effect) {
-        return !effect.is(MobEffects.POISON) && super.canBeAffected(effect);
+    public boolean addEffect(MobEffectInstance effect, @Nullable Entity source) {
+        return !effect.is(MobEffects.POISON) && super.addEffect(effect, source);
     }
 
     @Override
