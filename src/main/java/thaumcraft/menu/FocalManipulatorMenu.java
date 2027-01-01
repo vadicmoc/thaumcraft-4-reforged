@@ -24,7 +24,7 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.table = inventory.player.level().getBlockEntity(pos) instanceof FocalManipulatorBlockEntity entity ? entity : null;
         Container container = table != null ? table : new SimpleContainer(1);
-        addSlot(new Slot(container, 0, 88, 60) {
+        addSlot(new Slot(container, 0, 88, 60, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof FocusItem;
@@ -37,11 +37,11 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 16 + column * 18, 151 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 16 + column * 18, 151 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 16 + column * 18, 209));
+            addSlot(new Slot(inventory, column, 16 + column * 18, 209, Slot.Section.HOTBAR));
         }
     }
 
