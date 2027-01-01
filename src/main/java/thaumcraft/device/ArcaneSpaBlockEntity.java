@@ -251,7 +251,7 @@ public class ArcaneSpaBlockEntity extends TcBlockEntity implements WorldlyContai
         items.clear();
         ContainerHelper.loadAllItems(input, items);
         mix = input.getBooleanOr("mix", true);
-        tank.setFluid(input.read("Fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY));
+        tank.setFluid(input.read("Fluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY));
     }
 
     @Override
