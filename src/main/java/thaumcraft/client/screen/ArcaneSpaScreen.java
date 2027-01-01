@@ -54,12 +54,12 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
             sheet(graphics, leftPos + 89, topPos + 35, 8, 8, 208, 32);
         }
         FluidStack fluid = spa.getTank().getFluid();
-        if (spa.getTank().getAmount() > 0 && !fluid.isEmpty()) {
+        if (spa.getTank().getAmountMillibuckets() > 0 && !fluid.isEmpty()) {
             FluidModel model = minecraft.getModelManager().getFluidStateModelSet().get(fluid.getFluid().defaultFluidState());
             TextureAtlasSprite sprite = model.stillMaterial().sprite();
             int tint = FluidVariantRendering.getColor(FluidVariant.of(fluid.getFluid(), fluid.getComponentsPatch()));
             int color = ARGB.opaque(tint);
-            float bar = (float) spa.getTank().getAmount() / spa.getTank().getCapacity();
+            float bar = (float) spa.getTank().getAmountMillibuckets() / spa.getTank().getCapacityMillibuckets();
             for (int cell = 0; cell < 6; cell++) {
                 GuiSprites.blit(graphics, sprite, leftPos + 107, topPos + 15 + cell * 8, 8, 8, color);
             }
