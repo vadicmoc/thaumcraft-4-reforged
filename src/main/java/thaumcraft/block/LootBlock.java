@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.BlockGetter;
