@@ -13,12 +13,9 @@ import net.minecraft.world.level.levelgen.structure.pools.LegacySinglePoolElemen
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import thaumcraft.Thaumcraft;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class VillageStructures {
     private static final Map<String, Integer> HOUSES = Map.of("wizard_tower", 1, "banker_home", 1);
     private static final Map<String, String> BIOMES = Map.of(
@@ -32,14 +29,15 @@ public final class VillageStructures {
     private VillageStructures() {
     }
 
-    @SubscribeEvent
-    static void onServerAboutToStart(ServerAboutToStartEvent event) {
-        Registry<StructureTemplatePool> pools = event.getServer().registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
-        Registry<StructureProcessorList> processorLists = event.getServer().registryAccess().lookupOrThrow(Registries.PROCESSOR_LIST);
+    public static void register() {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+        Registry<StructureTemplatePool> pools = server.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        Registry<StructureProcessorList> processorLists = server.registryAccess().lookupOrThrow(Registries.PROCESSOR_LIST);
         BIOMES.forEach((biome, processorName) -> {
             StructureTemplatePool pool = pools.getValueOrThrow(ResourceKey.create(Registries.TEMPLATE_POOL, Identifier.withDefaultNamespace("village/" + biome + "/houses")));
             Holder<StructureProcessorList> processors = processorLists.getOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, Identifier.withDefaultNamespace(processorName)));
             HOUSES.forEach((house, weight) -> inject(pool, Thaumcraft.MODID + ":village/" + biome + "/" + house, processors, weight));
+        });
         });
     }
 
