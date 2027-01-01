@@ -126,6 +126,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         int k = leftPos;
         int l = topPos;
         GuiBlit.blit(graphics, TEXTURE, k, l, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
+        graphics.nextStratum();
         FocalManipulatorBlockEntity table = menu.table();
         if (table == null) {
             return;
@@ -205,6 +206,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         float partialTick = graphics.partialTicks();
         
         super.extractRenderState(graphics);
+        graphics.nextStratum();
         Iterator<Sparkle> iterator = sparkles.iterator();
         while (iterator.hasNext()) {
             Sparkle sparkle = iterator.next();

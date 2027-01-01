@@ -38,6 +38,7 @@ public class FocusPouchScreen extends AbstractContainerScreen<FocusPouchMenu> {
         
         super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
+        graphics.nextStratum();
     }
 
     @Override
@@ -47,6 +48,7 @@ public class FocusPouchScreen extends AbstractContainerScreen<FocusPouchMenu> {
         float partialTick = graphics.partialTicks();
         
         super.extractRenderState(graphics);
+        graphics.nextStratum();
         GuiBlit.blit(graphics, TEXTURE, leftPos + 8 + blockSlot * 18, topPos + 209, 16, 16, 240, 0, 16, 16, 256, 256, 0xFFFFFFFF);
     }
 }
