@@ -58,9 +58,9 @@ public class BoreSparkleFx extends ParticleFx {
                 motionY += dy * pull;
                 motionZ += dz * pull;
             }
-            motionX = Mth.clamp((float) motionX, -0.35F, 0.35F);
-            motionY = Mth.clamp((float) motionY, -0.35F, 0.35F);
-            motionZ = Mth.clamp((float) motionZ, -0.35F, 0.35F);
+            motionX = Math.clamp((float) motionX, -0.35F, 0.35F);
+            motionY = Math.clamp((float) motionY, -0.35F, 0.35F);
+            motionZ = Math.clamp((float) motionZ, -0.35F, 0.35F);
         } else {
             dead = true;
         }
