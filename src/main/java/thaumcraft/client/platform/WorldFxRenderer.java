@@ -58,19 +58,24 @@ public final class WorldFxRenderer {
     }
 
     private static void render(LevelSubmitContext context) {
-        if (EFFECTS.isEmpty()) return;
+        if (EFFECTS.isEmpty()) {
+            return;
+        }
         var cameraState = context.levelState().cameraRenderState;
         Vec3 camera = cameraState.pos;
         float yaw = cameraState.yRot;
         float pitch = cameraState.xRot;
-        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
-        var collector = context.submitNodeCollector();
-        var poseStack = context.poseStack();
+        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
         for (WorldFx fx : List.copyOf(EFFECTS)) {
-            var renderType = TcRenderTypes.byBlend(fx.texture(), fx.blendMode(), fx.depthTest());
-            collector.submitCustomGeometry(poseStack, renderType, (pose, buffer) ->
-                fx.render(new VertexQuadSink(pose, buffer), partialTick, camera, yaw, pitch)
+            RenderType renderType = TcRenderTypes.byBlend(fx.texture(), fx.blendMode(), fx.depthTest());
+            SeeThroughGeometry.submit(
+                context.submitNodeCollector(),
+                context.poseStack(),
+                renderType,
+                fx.depthTest(),
+                (pose, buffer) -> fx.render(new VertexQuadSink(pose, buffer), partialTick, camera, yaw, pitch)
             );
         }
     }
+
 }
