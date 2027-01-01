@@ -17,7 +17,6 @@ public final class BaubleAttachments {
         builder -> builder
             .initializer(() -> NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY))
             .persistent(ItemStack.OPTIONAL_CODEC.listOf().xmap(BaubleAttachments::toNonNullList, ArrayList::new))
-            .copyOnDeath()
             .syncWith(
                 ItemStack.OPTIONAL_LIST_STREAM_CODEC.map(BaubleAttachments::toNonNullList, ArrayList::new),
                 AttachmentSyncPredicate.all()
@@ -38,6 +37,19 @@ public final class BaubleAttachments {
             result.set(slot, stacks.get(slot));
         }
         return result;
+    }
+
+    public static void copyToRespawnedPlayer(Player oldPlayer, Player newPlayer) {
+        NonNullList<ItemStack> source = oldPlayer.getAttachedOrCreate(
+            BAUBLES,
+            () -> NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY)
+        );
+        NonNullList<ItemStack> copy = NonNullList.withSize(Baubles.slotCount(), ItemStack.EMPTY);
+        for (int slot = 0; slot < Math.min(copy.size(), source.size()); slot++) {
+            ItemStack stack = source.get(slot);
+            copy.set(slot, stack.isEmpty() ? ItemStack.EMPTY : stack.copy());
+        }
+        newPlayer.setAttached(BAUBLES, copy);
     }
 
     public static BaubleInventory inventory(Player player) {
