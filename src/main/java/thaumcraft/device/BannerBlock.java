@@ -72,7 +72,7 @@ public class BannerBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return level.getBlockEntity(pos) instanceof BannerBlockEntity banner ? createDrop(this, banner) : new ItemStack(this);
     }
 
@@ -117,7 +117,7 @@ public class BannerBlock extends Block implements EntityBlock {
         if (!level.isClientSide() && player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof BannerBlockEntity banner && banner.getColor() >= 0) {
             banner.setAspect(null);
             banner.sync();
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.WOOL.getStepSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.BLOCK_WOOL_STEP, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
