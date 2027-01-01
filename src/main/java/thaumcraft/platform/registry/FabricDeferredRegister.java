@@ -21,8 +21,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
  */
 public class FabricDeferredRegister<T> {
     private final Registry<T> registry;
-    private final String namespace;
-    private final List<Runnable> pending = new ArrayList<>();
+    protected final String namespace;
+    protected final List<Runnable> pending = new ArrayList<>();
     private boolean registered;
 
     protected FabricDeferredRegister(Registry<T> registry, String namespace) {
@@ -140,11 +140,11 @@ public class FabricDeferredRegister<T> {
         }
     }
 
-    private final String namespaceValue() {
+    protected final String namespaceValue() {
         return this.namespace;
     }
 
-    private void addPending(Runnable action) {
+    protected final void addPending(Runnable action) {
         this.pending.add(action);
     }
 }
