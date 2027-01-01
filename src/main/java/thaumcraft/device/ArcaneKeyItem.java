@@ -49,7 +49,7 @@ public class ArcaneKeyItem extends Item {
         BlockState state = level.getBlockState(pos);
         boolean door = state.is(ModBlocks.ARCANE_DOOR.get());
         if (!door && !state.is(ModBlocks.ARCANE_PRESSURE_PLATE.get())) {
-            return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
         }
         int type = door ? 0 : 1;
         int below = door && state.getValue(ArcaneDoorBlock.HALF) == DoubleBlockHalf.UPPER ? -1 : 0;
