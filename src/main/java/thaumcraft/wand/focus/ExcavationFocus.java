@@ -218,7 +218,7 @@ public class ExcavationFocus extends FocusItem {
         for (ItemStack drop : drops) {
             Block.popResource(serverLevel, pos, drop);
         }
-        blockState.spawnAfterBreak(serverLevel, pos, tool, true);
+        blockState.spawnAfterBreak(serverLevel, pos, tool, true, null);
         serverLevel.destroyBlock(pos, false, serverPlayer);
         return true;
     }
