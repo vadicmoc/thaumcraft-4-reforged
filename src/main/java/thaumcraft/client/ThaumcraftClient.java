@@ -30,6 +30,8 @@ public final class ThaumcraftClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientConfig.load();
         ClientPayloadHandlers.register();
+        thaumcraft.client.platform.baubles.BaublesClientEvents.register();
+        thaumcraft.client.render.entity.golem.GolemClientEvents.register();
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
