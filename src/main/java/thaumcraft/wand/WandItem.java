@@ -211,10 +211,13 @@ public class WandItem extends Item implements Architect {
         if (focus != null && !WandManager.isOnCooldown(player)) {
             WandManager.setCooldown(player, focus.getActivationCooldown(Wands.getFocusItem(stack)));
             InteractionResult result = focus.onFocusRightClick(stack, level, player, blockHit ? hit : null);
-            if (result == InteractionResult.CONSUME) {
-                player.startUsingItem(hand);
-            }
-            if (result != InteractionResult.PASS) {
+            if (result == InteractionResult.PASS) {
+                // A focus that declines this click must not leave the wand on cooldown.
+                WandManager.setCooldown(player, 0);
+            } else {
+                if (result == InteractionResult.CONSUME) {
+                    player.startUsingItem(hand);
+                }
                 return result;
             }
         }
