@@ -57,7 +57,6 @@ public class GolemBellItem extends Item {
     private static void ring(Level level, BlockPos pos) {
         level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.7F, 1.0F + level.getRandom().nextFloat() * 0.1F);
     }
-    @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         return useOn(context);
     }
@@ -92,7 +91,6 @@ public class GolemBellItem extends Item {
         ring(level, context.getClickedPos());
         return InteractionResult.SUCCESS;
     }
-    @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         if (entity instanceof thaumcraft.entity.golem.TravelingTrunk trunk) {
             if (trunk.getUpgrade() == 3 && !player.getUUID().equals(trunk.getOwnerUUID())) return true;
