@@ -41,7 +41,7 @@ public final class TravelingTrunkScreen extends AbstractContainerScreen<Travelin
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         if (trunk == null) {
             return;
