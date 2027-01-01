@@ -80,11 +80,13 @@ public final class AlchemyRendering {
 
     public static void crucibleWater(SubmitNodeCollector collector, PoseStack poseStack, float height, int argb, int light) {
         TextureAtlasSprite sprite = EssentiaRendering.blockSprite(Identifier.withDefaultNamespace("block/water_still"));
-        ItemGeometry.solid(collector, poseStack, TextureAtlas.LOCATION_BLOCKS, true, sink -> {
-            sink.vertex(0.0F, height, 0.0F, sprite.getU0(), sprite.getV0(), argb, light);
-            sink.vertex(0.0F, height, 1.0F, sprite.getU0(), sprite.getV1(), argb, light);
-            sink.vertex(1.0F, height, 1.0F, sprite.getU1(), sprite.getV1(), argb, light);
-            sink.vertex(1.0F, height, 0.0F, sprite.getU1(), sprite.getV0(), argb, light);
+        ItemGeometry.solid(collector.order(1), poseStack, TextureAtlas.LOCATION_BLOCKS, true, sink -> {
+            float min = 0.125F;
+            float max = 0.875F;
+            sink.vertex(min, height, min, sprite.getU0(), sprite.getV0(), argb, light);
+            sink.vertex(min, height, max, sprite.getU0(), sprite.getV1(), argb, light);
+            sink.vertex(max, height, max, sprite.getU1(), sprite.getV1(), argb, light);
+            sink.vertex(max, height, min, sprite.getU1(), sprite.getV0(), argb, light);
         });
     }
 
