@@ -97,6 +97,12 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.effect.WarpEffectEvents.register();
         thaumcraft.device.FluidItemEvents.register();
         thaumcraft.device.NoteEvents.register();
+        thaumcraft.arcane.ArcaneTriggers.register();
+        thaumcraft.alchemy.AlchemyTriggers.register();
+        thaumcraft.blockentity.NodeJarTrigger.register();
+        thaumcraft.infusion.InfusionTriggers.register();
+        thaumcraft.wand.ThaumonomiconTrigger.register();
+        thaumcraft.device.InfernalFurnaceTriggers.register();
     }
 
     public static Identifier id(String path) {
