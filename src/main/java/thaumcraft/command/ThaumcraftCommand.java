@@ -6,6 +6,7 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -17,6 +18,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandBuildContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -116,7 +118,7 @@ public final class ThaumcraftCommand {
                                     Commands.argument("target", EntityArgument.entity())
                                         .executes(context -> beam(context, DEFAULT_BEAM_COLOR))
                                         .then(
-                                            Commands.argument("color", IntegerArgumentType.integer(0, 0xFFFFFF))
+                                            Commands.argument("color", IntegerArgumentType.integer(0))
                                                 .executes(context -> beam(context, IntegerArgumentType.getInteger(context, "color")))
                                         )
                                 )
@@ -622,6 +624,9 @@ public final class ThaumcraftCommand {
     }
 
     private static int beam(CommandContext<CommandSourceStack> context, int color) throws CommandSyntaxException {
+        if (color > 0xFFFFFF) {
+            throw new SimpleCommandExceptionType(Component.literal("Color must be between 0 and 16777215")).create();
+        }
         Entity source = context.getSource().getEntityOrException();
         Entity target = EntityArgument.getEntity(context, "target");
         ModNetwork.sendToTrackingAndSelf(source, new BeamPulsePayload(source.getId(), target.getId(), color));
