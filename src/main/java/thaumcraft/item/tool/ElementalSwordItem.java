@@ -102,7 +102,7 @@ public class ElementalSwordItem extends Item implements Repairable {
             target.needsSync = true;
         }
         if (ticks == 0 || ticks % 20 == 0) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WIND.value(), SoundSource.PLAYERS, 0.5F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WIND.get(), SoundSource.PLAYERS, 0.5F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         }
         if (ticks % 20 == 0) {
             stack.hurtAndBreak(1, player, player.getUsedItemHand().asEquipmentSlot());
@@ -129,10 +129,10 @@ public class ElementalSwordItem extends Item implements Repairable {
             }
         } finally {
             sweeping = false;
-            player.attackStrengthTicker = ticker;
+            attackTicker.thaumcraft$setAttackStrengthTicker(ticker);
         }
         if (count > 0) {
-            level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.SWING.value(), SoundSource.PLAYERS, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+            level.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ModSounds.SWING.get(), SoundSource.PLAYERS, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         }
         return false;
     }
