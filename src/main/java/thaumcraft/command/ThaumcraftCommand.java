@@ -1,9 +1,7 @@
 package thaumcraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.minecraft.commands.arguments.IntegerArgument;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
@@ -21,6 +19,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.commands.CommandBuildContext;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
@@ -153,7 +154,7 @@ public final class ThaumcraftCommand {
                                 .then(Commands.literal("all").executes(ThaumcraftCommand::researchAll))
                                 .then(Commands.literal("reset").executes(ThaumcraftCommand::researchReset))
                                 .then(
-                                    Commands.argument("key", StringArgumentType.word())
+                                    Commands.argument("key", StringArgument.word())
                                         .suggests((context, builder) -> suggest(
                                             ResearchCategories.allResearch().stream().map(ResearchItem::key),
                                             builder
@@ -167,13 +168,13 @@ public final class ThaumcraftCommand {
                         .then(
                             Commands.argument("targets", EntityArgument.players())
                                 .then(
-                                    Commands.argument("aspect", StringArgumentType.word())
+                                    Commands.argument("aspect", StringArgument.word())
                                         .suggests((context, builder) -> suggest(
                                             Stream.concat(Stream.of("all"), Stream.of(Aspect.values()).map(Aspect::getTag)),
                                             builder
                                         ))
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer())
+                                            Commands.argument("amount", IntegerArgument.integer())
                                                 .executes(ThaumcraftCommand::aspectGive)
                                         )
                                 )
@@ -186,24 +187,24 @@ public final class ThaumcraftCommand {
                                 .then(
                                     Commands.literal("set")
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer())
+                                            Commands.argument("amount", IntegerArgument.integer())
                                                 .executes(context -> warpSet(context, WarpType.STICKY))
                                                 .then(
-                                                    Commands.argument("type", StringArgumentType.word())
+                                                    Commands.argument("type", StringArgument.word())
                                                         .suggests((context, builder) -> suggest(WARP_TYPES, builder))
-                                                        .executes(context -> warpSet(context, warpType(StringArgumentType.getString(context, "type"))))
+                                                        .executes(context -> warpSet(context, warpType(StringArgument.getString(context, "type"))))
                                                 )
                                         )
                                 )
                                 .then(
                                     Commands.literal("add")
                                         .then(
-                                            Commands.argument("amount", IntegerArgumentType.integer())
+                                            Commands.argument("amount", IntegerArgument.integer())
                                                 .executes(context -> warpAdd(context, WarpType.STICKY))
                                                 .then(
-                                                    Commands.argument("type", StringArgumentType.word())
+                                                    Commands.argument("type", StringArgument.word())
                                                         .suggests((context, builder) -> suggest(WARP_TYPES, builder))
-                                                        .executes(context -> warpAdd(context, warpType(StringArgumentType.getString(context, "type"))))
+                                                        .executes(context -> warpAdd(context, warpType(StringArgument.getString(context, "type"))))
                                                 )
                                         )
                                 )
@@ -217,16 +218,16 @@ public final class ThaumcraftCommand {
                                     Commands.argument("pos", BlockPosArgument.blockPos())
                                         .executes(context -> nodePlace(context, null, null))
                                         .then(
-                                            Commands.argument("type", StringArgumentType.word())
+                                            Commands.argument("type", StringArgument.word())
                                                 .suggests((context, builder) -> suggest(nodeTypeNames(), builder))
-                                                .executes(context -> nodePlace(context, StringArgumentType.getString(context, "type"), null))
+                                                .executes(context -> nodePlace(context, StringArgument.getString(context, "type"), null))
                                                 .then(
-                                                    Commands.argument("modifier", StringArgumentType.word())
+                                                    Commands.argument("modifier", StringArgument.word())
                                                         .suggests((context, builder) -> suggest(nodeModifierNames(), builder))
                                                         .executes(context -> nodePlace(
                                                             context,
-                                                            StringArgumentType.getString(context, "type"),
-                                                            StringArgumentType.getString(context, "modifier")
+                                                            StringArgument.getString(context, "type"),
+                                                            StringArgument.getString(context, "modifier")
                                                         ))
                                                 )
                                         )
@@ -252,21 +253,21 @@ public final class ThaumcraftCommand {
                                 .then(
                                     Commands.argument("targets", EntityArgument.players())
                                         .then(
-                                            Commands.argument("cap", StringArgumentType.word())
+                                            Commands.argument("cap", StringArgument.word())
                                                 .suggests((context, builder) -> suggest(
                                                     WandRegistry.caps().stream().map(WandCap::tag),
                                                     builder
                                                 ))
                                                 .then(
-                                                    Commands.argument("rod", StringArgumentType.word())
+                                                    Commands.argument("rod", StringArgument.word())
                                                         .suggests((context, builder) -> suggest(
                                                             WandRegistry.rods().stream().map(WandRod::tag),
                                                             builder
                                                         ))
                                                         .executes(context -> wandGive(context, false))
                                                         .then(
-                                                            Commands.argument("sceptre", BoolArgumentType.bool())
-                                                                .executes(context -> wandGive(context, BoolArgumentType.getBool(context, "sceptre")))
+                                                            Commands.argument("sceptre", BooleanArgument.bool())
+                                                                .executes(context -> wandGive(context, BooleanArgument.getBool(context, "sceptre")))
                                                         )
                                                 )
                                         )
@@ -308,7 +309,7 @@ public final class ThaumcraftCommand {
     }
 
     private static int researchGive(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        String key = StringArgumentType.getString(context, "key");
+        String key = StringArgument.getString(context, "key");
         if (ResearchCategories.getResearch(key) == null) {
             context.getSource().sendFailure(Component.literal("Research does not exist."));
             return 0;
@@ -323,7 +324,7 @@ public final class ThaumcraftCommand {
     }
 
     private static int aspectGive(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
-        String name = StringArgumentType.getString(context, "aspect");
+        String name = StringArgument.getString(context, "aspect");
         int amount = rangedInteger(context, "amount", 1, Integer.MAX_VALUE);
         List<Aspect> aspects = new ArrayList<>();
         if (name.equalsIgnoreCase("all")) {
@@ -513,8 +514,8 @@ public final class ThaumcraftCommand {
     }
 
     private static int wandGive(CommandContext<CommandSourceStack> context, boolean sceptre) throws CommandSyntaxException {
-        String capName = StringArgumentType.getString(context, "cap");
-        String rodName = StringArgumentType.getString(context, "rod");
+        String capName = StringArgument.getString(context, "cap");
+        String rodName = StringArgument.getString(context, "rod");
         WandCap cap = WandRegistry.findCap(capName);
         WandRod rod = WandRegistry.findRod(rodName);
         if (cap == null || rod == null) {
