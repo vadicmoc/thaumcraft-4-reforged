@@ -1,17 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:registered",
-      "value": "thaumcraft:lead_nugget"
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:ingots/lead"
-      }
-    }
-  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
@@ -20,5 +7,14 @@
   "result": {
     "id": "thaumcraft:lead_nugget",
     "count": 9
-  }
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:ingots/lead"
+      ]
+    }
+  ]
 }
