@@ -45,7 +45,6 @@ public final class ThaumometerClient implements ScanClientHooks.Scanner {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             Player player = client.player;
             if (player == null) {
-                scanner.stopUsing(Minecraft.getInstance().player == null ? new net.minecraft.world.entity.player.Player(null, null) : Minecraft.getInstance().player);
                 return;
             }
 
