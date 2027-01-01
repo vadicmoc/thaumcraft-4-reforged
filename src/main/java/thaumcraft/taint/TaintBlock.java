@@ -10,7 +10,10 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import thaumcraft.Thaumcraft;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -31,16 +34,13 @@ public class TaintBlock extends Block {
         FLESH
     }
 
+    public static final ResourceKey<BlockSoundSet> GORE_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Thaumcraft.id("gore"));
+
     private final Kind kind;
 
     public TaintBlock(Kind kind, Properties properties) {
-        super(properties);
+        super(properties.sound(GORE_SOUND));
         this.kind = kind;
-    }
-
-    @Override
-    protected SoundType getSoundType(BlockState state) {
-        return new SoundType(0.5F, 0.8F, ModSounds.GORE.get(), ModSounds.GORE.get(), ModSounds.GORE.get(), ModSounds.GORE.get(), ModSounds.GORE.get());
     }
 
     @Override
