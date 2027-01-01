@@ -64,6 +64,9 @@ public final class ArmorModels {
     private static void register(ArmorKind kind, Item... items) {
         MODELED.addAll(List.of(items));
         ArmorRenderer.register((poseStack, collector, stack, state, slot, light, contextModel) -> {
+            if (state.isBaby) {
+                return;
+            }
             TcArmorModel model = get(kind, stack);
             if (model == null) {
                 return;
