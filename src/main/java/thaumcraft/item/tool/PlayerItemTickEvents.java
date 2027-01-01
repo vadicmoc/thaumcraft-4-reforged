@@ -1,7 +1,6 @@
 package thaumcraft.item.tool;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,12 +14,9 @@ public final class PlayerItemTickEvents {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) tick(player);
         });
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player != null) tick(client.player);
-        });
     }
 
-    private static void tick(Player player) {
+    public static void tick(Player player) {
         var inventory = player.getInventory();
         int selected = inventory.getSelectedSlot();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
