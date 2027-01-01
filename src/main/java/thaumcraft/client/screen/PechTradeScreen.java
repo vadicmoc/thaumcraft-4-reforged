@@ -61,7 +61,7 @@ public class PechTradeScreen extends AbstractContainerScreen<PechTradeMenu> {
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && menu.canTrade() && overTradeButton(event.x(), event.y())) {
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0);
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.PECH_TRADE.get(), 0.95F + minecraft.level.getRandom().nextFloat() * 0.1F, 0.5F));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.PECH_TRADE.get()), 0.95F + minecraft.level.getRandom().nextFloat() * 0.1F, 0.5F));
             return true;
         }
         return super.mouseClicked(event, doubleClick);
