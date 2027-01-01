@@ -648,7 +648,7 @@ public class InfusionMatrixBlockEntity extends TcBlockEntity implements WandInte
             if (level.hasChunkAt(mirror)) {
                 Block mirrored = level.getBlockState(mirror).getBlock();
                 if (mirrored instanceof AbstractSkullBlock
-                    || mirrored instanceof InfusionStabiliser stabiliser && stabiliser.canStabiliseInfusion(level, stabiliserPos)) {
+                    || mirrored instanceof InfusionStabiliser stabiliser && stabiliser.canStabiliseInfusion(level, mirror)) {
                     stabiliserSymmetry -= 0.2F;
                 }
             }
