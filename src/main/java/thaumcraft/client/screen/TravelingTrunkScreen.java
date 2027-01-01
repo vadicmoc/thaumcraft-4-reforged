@@ -23,7 +23,7 @@ public final class TravelingTrunkScreen extends AbstractContainerScreen<Travelin
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         if (trunk == null) {
             return;
         }
