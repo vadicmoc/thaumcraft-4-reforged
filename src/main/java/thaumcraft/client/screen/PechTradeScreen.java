@@ -38,7 +38,7 @@ public class PechTradeScreen extends AbstractContainerScreen<PechTradeMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         GuiBlit.blit(graphics, TEXTURE, leftPos, topPos, imageWidth, imageHeight, 0, 0, imageWidth, imageHeight, 256, 256, 0xFFFFFFFF);
         if (menu.canTrade()) {
             GuiBlit.blit(graphics, TEXTURE, leftPos + BUTTON_X, topPos + BUTTON_Y, 25, 25, 176, 0, 25, 25, 256, 256, 0xFFFFFFFF);
@@ -51,7 +51,7 @@ public class PechTradeScreen extends AbstractContainerScreen<PechTradeMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractRenderState(graphics)
+        super.extractRenderState(graphics);
         if (menu.canTrade() && overTradeButton(mouseX, mouseY)) {
             graphics.setTooltipForNextFrame(font, Component.translatable("gui.thaumcraft.pech.trade"), mouseX, mouseY - 8, null);
         }
