@@ -1,9 +1,6 @@
 package thaumcraft.client.render.entity;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import thaumcraft.Thaumcraft;
@@ -15,13 +12,20 @@ import thaumcraft.client.platform.WorldFxRenderer;
 import thaumcraft.entity.monster.ChampionModifier;
 import net.minecraft.world.entity.Mob;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ChampionFx {
     private ChampionFx() {}
 
-    @SubscribeEvent
-    static void onEntityTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Mob mob) || !mob.level().isClientSide()) return;
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.level == null) return;
+            for (var entity : client.level.entitiesForRendering()) {
+                if (entity instanceof Mob mob) onEntityTick(mob);
+            }
+        });
+    }
+
+    private static void onEntityTick(Mob mob) {
+        if (!mob.level().isClientSide()) return;
         int id = ChampionModifier.get(mob);
         if (id < 0 || id >= ChampionModifier.count()) return;
         var random = mob.getRandom();
