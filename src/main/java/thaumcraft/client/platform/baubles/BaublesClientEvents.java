@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
@@ -39,21 +38,21 @@ public final class BaublesClientEvents {
             int x = width / 2 - 22;
             int y = height / 2 - 74;
             if (screen instanceof InventoryScreen) {
-                Screens.getWidgets(screen).add(Button.builder(
-                    Component.translatable("button.thaumcraft.baubles"),
-                    button -> ClientNetwork.sendToServer(new OpenBaublesPayload())
-                ).bounds(x, y, 20, 20).build());
+                Screens.getWidgets(screen).add(new BaublesButton(
+                    x, y, Component.translatable("button.thaumcraft.baubles"),
+                    () -> ClientNetwork.sendToServer(new OpenBaublesPayload())
+                ));
             } else if (screen instanceof BaublesScreen baubles) {
-                Screens.getWidgets(screen).add(Button.builder(
-                    Component.translatable("button.thaumcraft.normal"),
-                    button -> {
+                Screens.getWidgets(screen).add(new BaublesButton(
+                    x, y, Component.translatable("button.thaumcraft.normal"),
+                    () -> {
                         if (client.player == null) {
                             return;
                         }
                         client.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
                         client.setScreenAndShow(new InventoryScreen(client.player));
                     }
-                ).bounds(x, y, 20, 20).build());
+                ));
             }
         });
     }
