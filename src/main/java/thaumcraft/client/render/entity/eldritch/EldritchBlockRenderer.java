@@ -48,6 +48,7 @@ public final class EldritchBlockRenderer implements BlockEntityRenderer<Eldritch
         float time;
         boolean nearby;
         boolean outer;
+        boolean upperPart;
         BlockPos pos = BlockPos.ZERO;
     }
 
@@ -73,6 +74,7 @@ public final class EldritchBlockRenderer implements BlockEntityRenderer<Eldritch
     public void extractRenderState(EldritchBlockEntity entity, State state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(entity, state, partialTicks, cameraPosition, breakProgress);
         state.kind = ((EldritchBlock) entity.getBlockState().getBlock()).kind();
+        state.upperPart = state.kind == 1 && entity.getBlockState().getValue(EldritchBlock.PART) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER;
         state.eyeCount = entity.eyeCount();
         state.phase = entity.triggered() ? entity.timer() : -1;
         state.facing = entity.getBlockState().hasProperty(EldritchBlock.FACING) ? entity.getBlockState().getValue(EldritchBlock.FACING) : Direction.NORTH;
@@ -98,6 +100,9 @@ public final class EldritchBlockRenderer implements BlockEntityRenderer<Eldritch
 
     @Override
     public void submit(State state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera) {
+        if (state.upperPart) {
+            return;
+        }
         if (state.kind == 0) {
             this.submitEyes(state, poseStack, collector);
         } else if (state.kind == 1) {
