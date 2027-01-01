@@ -5,27 +5,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import thaumcraft.crafting.CraftingRecipeRef;
 import thaumcraft.crafting.TcRecipes;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class RecipeSync {
     private RecipeSync() {
     }
 
-    @SubscribeEvent
-    public static void onDatapackSync(OnDatapackSyncEvent event) {
-        event.sendRecipes(RecipeType.CRAFTING);
-    }
-
-    @SubscribeEvent
-    public static void onServerStarted(ServerStartedEvent event) {
-        validate(event.getServer());
+    public static void register() {
+        ServerLifecycleEvents.SERVER_STARTED.register(RecipeSync::validate);
     }
 
     public static int validate(MinecraftServer server) {
