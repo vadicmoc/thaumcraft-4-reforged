@@ -38,6 +38,7 @@ public final class BaublesClientEvents {
             int x = width / 2 + 76;
             int y = height / 2 - 74;
             if (screen instanceof InventoryScreen) {
+                Thaumcraft.LOGGER.info("Registering Baubles icon on inventory screen at ({}, {}) with size {}x{}", x, y, width, height);
                 ((ScreenAccessor) screen).thaumcraft$addRenderableWidget(new BaublesButton(
                     x, y, Component.translatable("button.thaumcraft.baubles"),
                     () -> ClientNetwork.sendToServer(new OpenBaublesPayload())
