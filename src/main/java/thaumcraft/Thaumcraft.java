@@ -83,6 +83,7 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.essentia.EssentiaEvents.register();
         thaumcraft.entity.golem.GolemEvents.register();
         thaumcraft.entity.AspectOrbEvents.register();
+        thaumcraft.entity.LegacyDrops.register();
         thaumcraft.device.WardedPearlEvents.register();
         thaumcraft.effect.TaintPoisonEvents.register();
         thaumcraft.vis.VisNetEvents.register();
