@@ -160,6 +160,28 @@ public final class AspectRegistry {
         return exportTags();
     }
 
+    public List<String> findItemsWithoutAspects() {
+        List<String> missing = new ArrayList<>();
+        for (Item item : BuiltInRegistries.ITEM) {
+            if (item != Items.AIR && !hasAspects(item)) {
+                missing.add(BuiltInRegistries.ITEM.getKey(item).toString());
+            }
+        }
+        missing.sort(String::compareTo);
+        return List.copyOf(missing);
+    }
+
+    public List<String> findEntitiesWithoutAspects() {
+        List<String> missing = new ArrayList<>();
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            if (!entities.containsKey(type)) {
+                missing.add(BuiltInRegistries.ENTITY_TYPE.getKey(type).toString());
+            }
+        }
+        missing.sort(String::compareTo);
+        return List.copyOf(missing);
+    }
+
     public Map<Item, AspectList> exportTags() {
         Map<Item, AspectList> result = new LinkedHashMap<>();
         tags.forEach((item, aspects) -> {
