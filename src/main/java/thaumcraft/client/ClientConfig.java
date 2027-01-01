@@ -1,46 +1,31 @@
 package thaumcraft.client;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import thaumcraft.platform.config.FabricConfig;
 
 public final class ClientConfig {
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final FabricConfig CONFIG = new FabricConfig("thaumcraft-client.properties");
+    public static final FabricConfig.BooleanValue COLOR_BLIND = CONFIG.bool("general.color_blind", false);
+    public static final FabricConfig.BooleanValue SHADERS = CONFIG.bool("general.shaders", true);
+    public static final FabricConfig.BooleanValue CROOKED = CONFIG.bool("general.crooked", true);
+    public static final FabricConfig.BooleanValue SHOW_TAGS = CONFIG.bool("general.display_aspects", false);
+    public static final FabricConfig.BooleanValue DIAL_BOTTOM = CONFIG.bool("general.wand_dial_bottom", false);
+    public static final FabricConfig.IntValue NOTIFICATION_DELAY = CONFIG.integer("general.notification_delay", 5000, 500, 60000);
+    public static final FabricConfig.IntValue NOTIFICATION_MAX = CONFIG.integer("general.notification_max", 15, 1, 50);
+    public static final FabricConfig.BooleanValue GLOWY_TAINT = CONFIG.bool("general.glowing_taint", true);
 
-    public static final ModConfigSpec.BooleanValue COLOR_BLIND = BUILDER
-        .translation("thaumcraft.configuration.color_blind")
-        .define("general.color_blind", false);
-    public static final ModConfigSpec.BooleanValue SHADERS = BUILDER
-        .translation("thaumcraft.configuration.shaders")
-        .define("general.shaders", true);
-    public static final ModConfigSpec.BooleanValue CROOKED = BUILDER
-        .translation("thaumcraft.configuration.crooked")
-        .define("general.crooked", true);
-    public static final ModConfigSpec.BooleanValue SHOW_TAGS = BUILDER
-        .translation("thaumcraft.configuration.display_aspects")
-        .define("general.display_aspects", false);
-    public static final ModConfigSpec.BooleanValue DIAL_BOTTOM = BUILDER
-        .translation("thaumcraft.configuration.wand_dial_bottom")
-        .define("general.wand_dial_bottom", false);
-    public static final ModConfigSpec.IntValue NOTIFICATION_DELAY = BUILDER
-        .translation("thaumcraft.configuration.notification_delay")
-        .defineInRange("general.notification_delay", 5000, 500, 60000);
-    public static final ModConfigSpec.IntValue NOTIFICATION_MAX = BUILDER
-        .translation("thaumcraft.configuration.notification_max")
-        .defineInRange("general.notification_max", 15, 1, 50);
-    public static final ModConfigSpec.BooleanValue GLOWY_TAINT = BUILDER
-        .translation("thaumcraft.configuration.glowing_taint")
-        .define("general.glowing_taint", true);
-
-    public static final ModConfigSpec SPEC = BUILDER.build();
+    public static void load() {
+        CONFIG.load();
+    }
 
     private ClientConfig() {
     }
 
-    private static boolean flag(ModConfigSpec.BooleanValue value) {
-        return SPEC.isLoaded() ? value.getAsBoolean() : value.getDefault();
+    private static boolean flag(FabricConfig.BooleanValue value) {
+        return value.getAsBoolean();
     }
 
-    private static int number(ModConfigSpec.IntValue value) {
-        return SPEC.isLoaded() ? value.getAsInt() : value.getDefault();
+    private static int number(FabricConfig.IntValue value) {
+        return value.getAsInt();
     }
 
     public static boolean colorBlind() {
