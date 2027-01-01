@@ -247,6 +247,10 @@ def candles(ctx):
 
 
 def generate(ctx):
+    for name in ("static_field", "sapping_field", "impassable_field"):
+        ctx.block_model(name, {"parent": "minecraft:block/cube_all", "textures": {"all": ctx.ref("blank", "block")}})
+        ctx.simple_state(name)
+        ctx.write_loot(name, [])
     world_blocks(ctx)
     wood(ctx)
     plants(ctx)
