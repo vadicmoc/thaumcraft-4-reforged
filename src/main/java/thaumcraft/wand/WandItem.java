@@ -283,7 +283,7 @@ public class WandItem extends Item implements Architect {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder) {
         ItemStack focusStack = Wands.getFocusItem(stack);
         if (!focusStack.isEmpty()) {
             builder.accept(focusStack.getHoverName().copy().withStyle(ChatFormatting.BOLD, ChatFormatting.ITALIC, ChatFormatting.GREEN));
