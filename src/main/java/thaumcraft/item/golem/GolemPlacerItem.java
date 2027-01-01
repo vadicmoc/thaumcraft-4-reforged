@@ -16,11 +16,9 @@ import thaumcraft.registry.ModEntities;
 public class GolemPlacerItem extends Item {
     private final GolemType type;
     public GolemPlacerItem(Properties properties, GolemType type) { super(properties.stacksTo(1)); this.type = type; }
-    @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player) {
         return true;
     }
-    @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         return useOn(context);
     }
