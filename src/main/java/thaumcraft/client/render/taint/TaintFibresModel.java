@@ -261,7 +261,7 @@ public class TaintFibresModel implements BlockStateModel, FabricBlockStateModel 
                     new Vector3f(quad.position1()).add(this.x, 0.0F, this.z),
                     new Vector3f(quad.position2()).add(this.x, 0.0F, this.z),
                     new Vector3f(quad.position3()).add(this.x, 0.0F, this.z),
-                    quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), quad.materialInfo(), quad.bakedNormals(), quad.bakedColors()
+                    quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(), quad.direction(), quad.materialInfo()
                 ));
             }
             return shifted;
