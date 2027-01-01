@@ -214,7 +214,7 @@ public final class ThaumcraftCommand {
                                         .executes(context -> nodePlace(context, null, null))
                                         .then(
                                             Commands.argument("type", StringArgumentType.word())
-                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(nodeTypeNames(), builder))
+                                                .suggests((context, builder) -> suggest(nodeTypeNames(), builder))
                                                 .executes(context -> nodePlace(context, StringArgumentType.getString(context, "type"), null))
                                                 .then(
                                                     Commands.argument("modifier", StringArgumentType.word())
