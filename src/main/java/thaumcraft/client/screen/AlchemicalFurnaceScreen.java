@@ -32,7 +32,7 @@ public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalF
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
         if (menu.getBurnTime() > 0) {
             int burn = menu.getBurnTimeRemainingScaled(20);
