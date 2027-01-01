@@ -260,6 +260,6 @@ public class ResearchPageScreen extends Screen {
     }
 
     private void playPage() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.PAGE.get(), 1.0F, 0.66F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.PAGE.get()), 1.0F, 0.66F));
     }
 }
