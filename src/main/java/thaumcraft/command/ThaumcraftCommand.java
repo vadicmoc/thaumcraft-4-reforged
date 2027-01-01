@@ -249,7 +249,7 @@ public final class ThaumcraftCommand {
                                     Commands.argument("targets", EntityArgument.players())
                                         .then(
                                             Commands.argument("cap", StringArgumentType.word())
-                                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                .suggests((context, builder) -> suggest(
                                                     WandRegistry.caps().stream().map(WandCap::tag),
                                                     builder
                                                 ))
@@ -270,7 +270,7 @@ public final class ThaumcraftCommand {
                         )
                 )
         );
-        dispatcher.register(Commands.literal("tc").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).redirect(root));
+        dispatcher.register(Commands.literal("tc").requires(source -> source.hasPermission(2)).redirect(root));
     }
 
     private static int researchList(CommandContext<CommandSourceStack> context) {
