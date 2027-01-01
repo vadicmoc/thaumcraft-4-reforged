@@ -1,16 +1,18 @@
 package thaumcraft.client.platform;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.CompareOp;
-import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.CompareOp;
+import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines.ParticleParameters;
+import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -29,7 +31,7 @@ public final class NodeRenderTypes {
 
         Layer(boolean translucent, boolean depthIgnore) {
             Identifier id = Thaumcraft.id("node_" + name().toLowerCase(java.util.Locale.ROOT));
-            pipeline = RenderPipeline.builder(RenderPipelines.PARTICLE_SNIPPET)
+            pipeline = RenderPipelines.particle(new ParticleParameters(ParticleRenderPipelineVariant.TRANSLUCENT, null)).toBuilder()
                 .withLocation(id.withPrefix("pipeline/"))
                 .withFragmentShader(Thaumcraft.id("core/node"))
                 .withCull(false)
