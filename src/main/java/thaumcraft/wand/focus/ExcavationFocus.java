@@ -133,7 +133,7 @@ public class ExcavationFocus extends FocusItem {
             targetZ = hit.getLocation().z;
             impact = 5;
             if (!level.isClientSide() && state.soundDelay < System.currentTimeMillis()) {
-                level.playSound(null, targetX, targetY, targetZ, ModSounds.RUMBLE.value(), SoundSource.PLAYERS, 0.3F, 1.0F);
+                level.playSound(null, targetX, targetY, targetZ, ModSounds.RUMBLE.get(), SoundSource.PLAYERS, 0.3F, 1.0F);
                 state.soundDelay = System.currentTimeMillis() + 1200L;
             }
         } else {
