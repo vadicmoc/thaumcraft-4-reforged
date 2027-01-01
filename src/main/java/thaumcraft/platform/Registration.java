@@ -83,7 +83,9 @@ public final class Registration {
     }
 
     private static HolderSet<Block> blockTag(TagKey<Block> tag) {
-        return HolderSet.direct(java.util.stream.StreamSupport.stream(BuiltInRegistries.BLOCK.getTagOrEmpty(tag).spliterator(), false).toList());
+        // Item components are created before datapack tags are bound. Keep a named
+        // tag reference instead of resolving the tag during static registration.
+        return HolderSet.emptyNamed(BuiltInRegistries.BLOCK, tag);
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
