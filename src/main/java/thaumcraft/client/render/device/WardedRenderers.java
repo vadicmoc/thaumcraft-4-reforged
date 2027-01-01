@@ -1,35 +1,20 @@
 package thaumcraft.client.render.device;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModBlockEntities;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WardedRenderers {
     private WardedRenderers() {
     }
 
-    @SubscribeEvent
-    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlockEntities.HUNGRY_CHEST.get(), HungryChestRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.BRAIN_JAR.get(), BrainJarRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.BANNER.get(), BannerRenderer::new);
-    }
-
-    @SubscribeEvent
-    static void registerSpecialRenderers(RegisterSpecialModelRendererEvent event) {
-        event.register(Thaumcraft.id("hungry_chest"), WardedSpecialRenderers.HungryChest.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("brain_jar"), WardedSpecialRenderers.BrainJar.Unbaked.MAP_CODEC);
-        event.register(Thaumcraft.id("banner"), WardedSpecialRenderers.Banner.Unbaked.MAP_CODEC);
-    }
-
-    @SubscribeEvent
-    static void registerModels(RegisterBlockStateModels event) {
-        event.registerModel(Thaumcraft.id("warded_glass"), WardedGlassModel.Unbaked.MAP_CODEC);
+    public static void register() {
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.HUNGRY_CHEST.getId(), HungryChestRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BRAIN_JAR.getId(), BrainJarRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.BANNER.getId(), BannerRenderer::new);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("hungry_chest"), WardedSpecialRenderers.HungryChest.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("brain_jar"), WardedSpecialRenderers.BrainJar.Unbaked.MAP_CODEC);
+        Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("banner"), WardedSpecialRenderers.Banner.Unbaked.MAP_CODEC);
     }
 }
