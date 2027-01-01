@@ -10,8 +10,8 @@ BLOCKS = {
     "ancient_locking_mechanism": "deco_2",
     "crusted_opening": "crust",
     "runed_stone": "es_5",
-    "eldritch_portal": "item/blank",
-    "eldritch_nothing": "item/blank",
+    "eldritch_portal": "block/blank",
+    "eldritch_nothing": "block/blank",
 }
 
 ITEMS = {
