@@ -6,7 +6,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 public class BaublesButton extends AbstractButton {
@@ -28,10 +28,10 @@ public class BaublesButton extends AbstractButton {
     protected void extractContents(GuiGraphicsExtractor graphics) {
         setPosition(screen.getLeftPos() + 66, screen.getTopPos() + 9);
         if (isHovered()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BaublesScreen.TEXTURE, getX(), getY(), 210.0F, 48.0F, 10, 10, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BaublesScreen.TEXTURE, getX(), getY(), 210.0F, 48.0F, 10, 10, 256, 256);
             graphics.centeredText(Minecraft.getInstance().font, getMessage(), getX() + 5, getY() + getHeight(), -1);
         } else {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, BaublesScreen.TEXTURE, getX(), getY(), 200.0F, 48.0F, 10, 10, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, BaublesScreen.TEXTURE, getX(), getY(), 200.0F, 48.0F, 10, 10, 256, 256);
         }
     }
 
