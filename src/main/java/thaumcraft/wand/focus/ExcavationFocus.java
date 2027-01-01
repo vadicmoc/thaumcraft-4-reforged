@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.CommonHooks;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
@@ -195,7 +195,7 @@ public class ExcavationFocus extends FocusItem {
         if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
             return false;
         }
-        if (CommonHooks.fireBlockBreak(serverLevel, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos, blockState).isCanceled()) {
+        if (!PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(serverLevel, serverPlayer, pos, blockState, serverLevel.getBlockEntity(pos))) {
             return false;
         }
         ItemStack focusStack = Wands.getFocusItem(wandStack);
