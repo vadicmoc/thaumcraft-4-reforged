@@ -10,7 +10,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.geom.QuadSink;
 import thaumcraft.client.platform.TcRenderTypes;
@@ -31,13 +32,13 @@ public final class GolemMarkerOverlay {
     }
 
     public static void register() {
-        WorldRenderEvents.AFTER_ENTITIES.register(GolemMarkerOverlay::render);
+        LevelRenderEvents.COLLECT_SUBMITS.register(GolemMarkerOverlay::render);
     }
 
-    private static void render(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
+    private static void render(LevelSubmitContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.level == null || context.consumers() == null || context.matrixStack() == null) {
+        if (player == null || minecraft.level == null || context.submitNodeCollector() == null || context.poseStack() == null) {
             return;
         }
         ItemStack stack = player.getMainHandItem();
@@ -48,7 +49,7 @@ public final class GolemMarkerOverlay {
         if (selection == null) {
             return;
         }
-        Vec3 camera = context.camera().getPosition();
+        Vec3 camera = context.levelState().cameraRenderState.pos;
         List<Overlay> overlays = new ArrayList<>();
         if (selection.home().dimension().equals(minecraft.level.dimension()) && camera.distanceToSqr(Vec3.atCenterOf(selection.home().pos())) < 4096.0) {
             Marker home = selection.homeMarker();
@@ -62,23 +63,20 @@ public final class GolemMarkerOverlay {
         if (overlays.isEmpty()) {
             return;
         }
-        PoseStack.Pose pose = context.matrixStack().last();
+        PoseStack pose = context.poseStack();
+        var collector = context.submitNodeCollector();
         long ticks = System.nanoTime() / 30_000_000L;
         if (overlays.stream().anyMatch(overlay -> !overlay.home())) {
-            QuadSink sink = new VertexQuadSink(pose, context.consumers().getBuffer(TcRenderTypes.additive(MARKER)));
-            for (Overlay overlay : overlays) {
-                if (!overlay.home()) {
-                    draw(sink, overlay, camera, ticks, 0.2F);
-                }
-            }
+            collector.submitCustomGeometry(pose, TcRenderTypes.additive(MARKER), (matrix, buffer) -> {
+                QuadSink sink = new VertexQuadSink(matrix, buffer);
+                for (Overlay overlay : overlays) if (!overlay.home()) draw(sink, overlay, camera, ticks, 0.2F);
+            });
         }
         if (overlays.stream().anyMatch(Overlay::home)) {
-            QuadSink sink = new VertexQuadSink(pose, context.consumers().getBuffer(TcRenderTypes.additive(HOME)));
-            for (Overlay overlay : overlays) {
-                if (overlay.home()) {
-                    draw(sink, overlay, camera, ticks, 0.325F);
-                }
-            }
+            collector.submitCustomGeometry(pose, TcRenderTypes.additive(HOME), (matrix, buffer) -> {
+                QuadSink sink = new VertexQuadSink(matrix, buffer);
+                for (Overlay overlay : overlays) if (overlay.home()) draw(sink, overlay, camera, ticks, 0.325F);
+            });
         }
     }
 
