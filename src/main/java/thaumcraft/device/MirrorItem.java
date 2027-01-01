@@ -29,8 +29,11 @@ public class MirrorItem extends BlockItem {
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
         BlockState state = level.getBlockState(pos);
-        if (player == null || level.isClientSide() || state.getBlock() != getBlock()) {
+        if (player == null || state.getBlock() != getBlock()) {
             return InteractionResult.PASS;
+        }
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
         }
         if (level.getBlockEntity(pos) instanceof LinkedMirrorBlockEntity mirror) {
             if (!mirror.isLinkValid(true)) {
@@ -48,7 +51,7 @@ public class MirrorItem extends BlockItem {
                 player.sendSystemMessage(MirrorLinks.ALREADY_LINKED);
             }
         }
-        return InteractionResult.PASS;
+        return InteractionResult.SUCCESS;
     }
 
     public void appendMirrorTooltip(ItemStack stack, TooltipContext context, java.util.List<Component> lines) {
