@@ -26,6 +26,10 @@ public final class PendingRegistryEntry<T> implements Supplier<T> {
         this.value = value;
     }
 
+    public T getOrNull() {
+        return this.value;
+    }
+
     @Override
     public T get() {
         if (this.value == null) {
