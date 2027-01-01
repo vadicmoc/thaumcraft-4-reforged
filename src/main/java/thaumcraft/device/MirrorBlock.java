@@ -20,7 +20,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,27 +50,16 @@ public class MirrorBlock extends Block implements EntityBlock {
         Direction.EAST, Block.box(0, 0, 0, 1, 16, 16)
     );
 
-    private static @Nullable SoundType sounds;
-
     private final boolean essentia;
 
     public MirrorBlock(boolean essentia, Properties properties) {
-        super(properties);
+        super(properties.sound(DeviceProperties.MIRROR_SOUND));
         this.essentia = essentia;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
     public boolean isEssentia() {
         return essentia;
-    }
-
-    @Override
-    protected SoundType getSoundType(BlockState state) {
-        if (sounds == null) {
-            SoundEvent jar = ModSounds.JAR.get();
-            sounds = new SoundType(0.5F, 2.0F, jar, jar, jar, jar, jar);
-        }
-        return sounds;
     }
 
     @Override
