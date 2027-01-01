@@ -55,7 +55,7 @@ public final class ThaumometerClient implements ScanClientHooks.Scanner {
                 : player.getOffhandItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get())
                     ? player.getOffhandItem()
                     : ItemStack.EMPTY;
-            boolean rightClickFallback = client.screen == null
+            boolean rightClickFallback = client.gui.screen() == null
                 && client.options.keyUse.isDown()
                 && !heldThaumometer.isEmpty();
 
