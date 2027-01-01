@@ -6,7 +6,8 @@
   "mixins": [
     "LivingEntityMixin",
     "ItemEntityMixin",
-    "NoteBlockMixin"
+    "NoteBlockMixin",
+    "BlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
