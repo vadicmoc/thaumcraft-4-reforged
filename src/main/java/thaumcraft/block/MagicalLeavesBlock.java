@@ -1,6 +1,7 @@
 package thaumcraft.block;
 
 import java.util.function.Supplier;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +18,7 @@ public class MagicalLeavesBlock extends LeavesBlock {
     private final boolean sparkle;
 
     public MagicalLeavesBlock(Supplier<? extends Block> sapling, int saplingChance, boolean sparkle, Properties properties) {
-        super(properties.sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES));
+        super(Optional.empty(), properties.sound(net.minecraft.world.level.block.sounds.BlockSoundSets.AZALEA_LEAVES));
         this.sapling = sapling;
         this.saplingChance = saplingChance;
         this.sparkle = sparkle;
