@@ -8,6 +8,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import thaumcraft.client.platform.SeeThroughGeometry;
 import net.minecraft.world.phys.Vec3;
 
 public final class WorldFxRenderer {
@@ -65,7 +67,7 @@ public final class WorldFxRenderer {
         Vec3 camera = cameraState.pos;
         float yaw = cameraState.yRot;
         float pitch = cameraState.xRot;
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         for (WorldFx fx : List.copyOf(EFFECTS)) {
             RenderType renderType = TcRenderTypes.byBlend(fx.texture(), fx.blendMode(), fx.depthTest());
             SeeThroughGeometry.submit(
