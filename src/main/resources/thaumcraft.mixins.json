@@ -9,7 +9,8 @@
     "NoteBlockMixin",
     "BlockMixin",
     "BowItemMixin",
-    "ResultSlotMixin"
+    "ResultSlotMixin",
+    "MobMixin"
   ],
   "injectors": {
     "defaultRequire": 1
