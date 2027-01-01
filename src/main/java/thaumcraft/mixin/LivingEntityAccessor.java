@@ -11,4 +11,10 @@ public interface LivingEntityAccessor {
 
     @Accessor("attackStrengthTicker")
     void thaumcraft$setAttackStrengthTicker(int value);
+
+    @Accessor("lastHurt")
+    float thaumcraft$getLastHurt();
+
+    @Accessor("lastHurt")
+    void thaumcraft$setLastHurt(float value);
 }
