@@ -52,8 +52,7 @@ public final class EldritchNothingRenderer implements BlockEntityRenderer<Eldrit
         EldritchSurfaces.submitPortalFaces(collector, poseStack, state.exposed, state.nearby, state.time);
     }
 
-    @Override
-    public net.minecraft.world.phys.AABB getRenderBoundingBox(EldritchNothingBlockEntity entity) {
+        public net.minecraft.world.phys.AABB getRenderBoundingBox(EldritchNothingBlockEntity entity) {
         return new net.minecraft.world.phys.AABB(entity.getBlockPos()).inflate(0.1);
     }
 }
