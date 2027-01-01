@@ -104,7 +104,7 @@ public final class ThaumcraftCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         LiteralCommandNode<CommandSourceStack> root = dispatcher.register(
             Commands.literal(Thaumcraft.MODID)
-                .requires(source -> source.hasPermission(2))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("help").executes(ThaumcraftCommand::help))
                 .then(
                     Commands.literal("fx")
@@ -255,7 +255,7 @@ public final class ThaumcraftCommand {
                                                 ))
                                                 .then(
                                                     Commands.argument("rod", StringArgumentType.word())
-                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                                        .suggests((context, builder) -> suggest(
                                                             WandRegistry.rods().stream().map(WandRod::tag),
                                                             builder
                                                         ))
