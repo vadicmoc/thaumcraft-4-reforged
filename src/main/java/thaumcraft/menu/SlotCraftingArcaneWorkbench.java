@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -15,8 +16,6 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.event.EventHooks;
 import thaumcraft.arcane.ArcaneWorkbenchBlockEntity;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.crafting.ArcaneCrafting;
@@ -68,7 +67,9 @@ public class SlotCraftingArcaneWorkbench extends Slot {
     protected void checkTakeAchievements(ItemStack carried) {
         if (removeCount > 0) {
             carried.onCraftedBy(player, removeCount);
-            EventHooks.firePlayerCraftingEvent(player, carried, craftMatrix);
+            if (player instanceof ServerPlayer serverPlayer) {
+                thaumcraft.research.WarpCraftingEvents.onItemCrafted(serverPlayer, carried);
+            }
         }
         if (container instanceof RecipeCraftingHolder holder) {
             holder.awardUsedRecipes(player, gridStacks());
@@ -105,12 +106,7 @@ public class SlotCraftingArcaneWorkbench extends Slot {
         if (player.level() instanceof ServerLevel serverLevel) {
             Optional<RecipeHolder<CraftingRecipe>> vanilla = serverLevel.recipeAccess().getRecipeFor(RecipeType.CRAFTING, positioned.input(), serverLevel);
             if (vanilla.isPresent()) {
-                CommonHooks.setCraftingPlayer(player);
-                try {
-                    remaining = vanilla.get().value().getRemainingItems(input);
-                } finally {
-                    CommonHooks.setCraftingPlayer(null);
-                }
+                remaining = vanilla.get().value().getRemainingItems(input);
             }
         }
         if (arcane != null && arcane.result().is(thaumcraft.registry.ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get().asItem()) && grid.get(4).is(thaumcraft.registry.EldritchContent.PRIMORDIAL_PEARL.get())) {
@@ -139,8 +135,5 @@ public class SlotCraftingArcaneWorkbench extends Slot {
         }
     }
 
-    @Override
-    public boolean isFake() {
-        return true;
-    }
+
 }
