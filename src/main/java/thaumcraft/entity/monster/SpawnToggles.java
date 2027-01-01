@@ -2,16 +2,25 @@ package thaumcraft.entity.monster;
 
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityEvents;
+
+
 import thaumcraft.Config;
-import thaumcraft.Thaumcraft;
+
 import thaumcraft.registry.ModEntities;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class SpawnToggles {
     private SpawnToggles() {
+    }
+
+    public static void register() {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof net.minecraft.world.entity.Mob mob
+                && (mob.getSpawnType() == EntitySpawnReason.NATURAL || mob.getSpawnType() == EntitySpawnReason.CHUNK_GENERATION)
+                && !isEnabled(entity.getType())) {
+                entity.discard();
+            }
+        });
     }
 
     public static boolean isEnabled(EntityType<?> type) {
@@ -34,13 +43,5 @@ public final class SpawnToggles {
             return Config.spawnElder();
         }
         return true;
-    }
-
-    @SubscribeEvent
-    static void onPositionCheck(MobSpawnEvent.PositionCheck event) {
-        EntitySpawnReason reason = event.getSpawnType();
-        if ((reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION) && !isEnabled(event.getEntity().getType())) {
-            event.setResult(MobSpawnEvent.PositionCheck.Result.FAIL);
-        }
     }
 }
