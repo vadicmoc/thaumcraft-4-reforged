@@ -1,14 +1,11 @@
 package thaumcraft.client;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.fx.ClientFx;
-import thaumcraft.client.platform.IrisCompat;
 import thaumcraft.client.platform.ModRenderPipelines;
 import thaumcraft.client.platform.NodeRenderTypes;
 import thaumcraft.client.research.ResearchBrowserScreen;
@@ -29,7 +26,6 @@ import thaumcraft.device.MachineFx;
 import thaumcraft.fx.Fx;
 import thaumcraft.registry.ModMenus;
 import thaumcraft.research.ResearchClientHooks;
-import thaumcraft.client.platform.ClientNetwork;
 
 public final class ThaumcraftClient implements ClientModInitializer {
     @Override
@@ -57,9 +53,6 @@ public final class ThaumcraftClient implements ClientModInitializer {
         MenuScreens.register(screens, ModMenus.PECH_TRADE.get(), PechTradeScreen::new);
 
         registerPipelines();
-        if (FabricLoader.getInstance().isModLoaded("iris")) {
-            IrisCompat.register();
-        }
     }
 
     private static void registerPipelines() {
