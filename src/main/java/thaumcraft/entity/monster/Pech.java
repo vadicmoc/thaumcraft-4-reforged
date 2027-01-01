@@ -352,13 +352,13 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
         float factor = 0.0F;
         boolean hard = level.getDifficulty() == Difficulty.HARD;
         if (level.hasChunkAt(pos)) {
-            factor += Mth.clamp((float) level.getChunkAt(pos).getInhabitedTime() / 3600000.0F, 0.0F, 1.0F) * (hard ? 1.0F : 0.75F);
+            factor += Math.clamp((float) level.getChunkAt(pos).getInhabitedTime() / 3600000.0F, 0.0F, 1.0F) * (hard ? 1.0F : 0.75F);
             factor += level.getMoonBrightness(pos) * 0.25F;
         }
         if (level.getDifficulty() == Difficulty.EASY || level.getDifficulty() == Difficulty.PEACEFUL) {
             factor *= level.getDifficulty().getId() / 2.0F;
         }
-        return Mth.clamp(factor, 0.0F, hard ? 1.5F : 1.0F);
+        return Math.clamp(factor, 0.0F, hard ? 1.5F : 1.0F);
     }
 
     private void addRandomEquipment() {
