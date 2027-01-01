@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -105,7 +105,7 @@ public class BannerBlock extends Block implements EntityBlock {
                     stack.shrink(1);
                 }
                 banner.sync();
-                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundType.WOOL.getStepSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOOL_STEP, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }
