@@ -27,7 +27,7 @@ public class TaintedChicken extends TaintedAnimalMonster {
         this.oldFlap = this.flap;
         this.oldFlapSpeed = this.flapSpeed;
         this.flapSpeed += (this.onGround() ? -1.0F : 4.0F) * 0.3F;
-        this.flapSpeed = net.minecraft.util.Mth.clamp(this.flapSpeed, 0.0F, 1.0F);
+        this.flapSpeed = Math.clamp(this.flapSpeed, 0.0F, 1.0F);
         if (!this.onGround() && this.flapping < 1.0F) {
             this.flapping = 1.0F;
         }
@@ -42,19 +42,19 @@ public class TaintedChicken extends TaintedAnimalMonster {
     @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.CHICKEN_SOUNDS.get(net.minecraft.world.entity.animal.chicken.ChickenSoundVariants.SoundSet.CLASSIC)
-            .adultSounds().ambientSound().value();
+            .adultSounds().ambientSound().orElseThrow().value();
     }
 
     @Override
     protected SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
         return SoundEvents.CHICKEN_SOUNDS.get(net.minecraft.world.entity.animal.chicken.ChickenSoundVariants.SoundSet.CLASSIC)
-            .adultSounds().hurtSound().value();
+            .adultSounds().hurtSound().orElseThrow().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.CHICKEN_SOUNDS.get(net.minecraft.world.entity.animal.chicken.ChickenSoundVariants.SoundSet.CLASSIC)
-            .adultSounds().deathSound().value();
+            .adultSounds().deathSound().orElseThrow().value();
     }
 
     @Override
