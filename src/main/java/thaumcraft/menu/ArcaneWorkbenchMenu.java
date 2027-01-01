@@ -183,6 +183,12 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
             button = 0;
         }
         super.clicked(slotIndex, button, containerInput, clicker);
+        // Keep the block-entity-backed input slots and the separate result
+        // container in lockstep after a click. This is especially important
+        // for the 26.4 container screen, which renders slots from menu state.
+        if (clicker instanceof ServerPlayer) {
+            broadcastChanges();
+        }
     }
 
     @Override
