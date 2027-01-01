@@ -783,8 +783,8 @@ public class ArcaneBoreBlockEntity extends TcBlockEntity implements Container, M
     }
 
     private void blockBrokenFx(Level level, BlockPos dig, BlockState broken) {
-        var sound = broken.getSoundType();
-        level.playLocalSound(dig.getX() + 0.5F, dig.getY() + 0.5F, dig.getZ() + 0.5F, sound.getBreakSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * 0.8F, false);
+        var sound = broken.getSounds(level);
+        level.playLocalSound(dig.getX() + 0.5F, dig.getY() + 0.5F, dig.getZ() + 0.5F, sound.breakSound().orElseThrow().value(), SoundSource.BLOCKS, (sound.volume() + 1.0F) / 2.0F, sound.pitch() * 0.8F, false);
         for (int index = 0; index < MachineFx.get().particleCount(10); index++) {
             MachineFx.get().boreDig(level, dig, worldPosition.relative(orientation), broken);
         }
