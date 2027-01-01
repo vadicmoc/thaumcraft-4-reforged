@@ -14,11 +14,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.common.util.FakePlayer;
+
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.damagesource.DamageSource;
@@ -30,12 +31,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+
+
+
+
+
 import thaumcraft.Config;
 import thaumcraft.Thaumcraft;
 import thaumcraft.network.ShieldFxPayload;
@@ -50,7 +51,6 @@ import thaumcraft.research.WarpType;
 import thaumcraft.world.dim.MazeHandler;
 import thaumcraft.world.dim.OuterLands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ChampionModifier {
     public static final int NORMAL = -1;
     public static final int UNPROCESSED = -2;
@@ -62,6 +62,25 @@ public final class ChampionModifier {
     private static final AttributeModifier MIGHTY_DAMAGE = modifier("7163897f-07f5-49b3-9ce4-b74beb83d2d3", 3.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
     private ChampionModifier() {
+    }
+
+    public static void register() {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof Mob mob && get(mob) == UNPROCESSED) {
+                if (whitelistLevel(mob) < 0) ChampionKeys.MODIFIER.set(mob, NORMAL);
+                else processSpawn(mob, level.getRandom().nextInt(100));
+            }
+        });
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (!(entity instanceof Mob mob) || !(mob.level() instanceof ServerLevel level)
+                || get(mob) < 0 || mob instanceof thaumcraft.entity.boss.ThaumcraftBoss
+                || source.getEntity() == null || source.getEntity().getName().getString().equals("FakeThaumcraftBore")) return;
+            int looting = source.getEntity() instanceof LivingEntity killer
+                ? EnchantmentHelper.getEnchantmentLevel(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), killer) : 0;
+            java.util.List<ItemEntity> drops = new java.util.ArrayList<>();
+            awardChampionRewards(level, mob, drops, looting, level.getRandom().nextInt(3), level.getRandom().nextInt(9));
+            for (ItemEntity drop : drops) level.addFreshEntity(drop);
+        });
     }
 
     private static AttributeModifier modifier(String id, double amount, AttributeModifier.Operation operation) {
@@ -103,11 +122,7 @@ public final class ChampionModifier {
         ChampionKeys.MODIFIER.sync(mob);
     }
 
-    @SubscribeEvent
-    static void onEntityJoin(EntityJoinLevelEvent event) {
-        if (!(event.getEntity() instanceof Mob mob) || !(event.getLevel() instanceof ServerLevel level)) {
-            return;
-        }
+    static void onEntityJoin(Mob mob, ServerLevel level) {
         int state = get(mob);
         if (state != UNPROCESSED) {
             return;
@@ -176,9 +191,8 @@ public final class ChampionModifier {
         return BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).equals(Identifier.withDefaultNamespace(path));
     }
 
-    @SubscribeEvent
-    static void onTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Mob mob) || mob.level().isClientSide() || mob.isDeadOrDying()) {
+    public static void tick(Mob mob) {
+        if (mob.level().isClientSide() || mob.isDeadOrDying()) {
             return;
         }
         int id = get(mob);
@@ -193,7 +207,6 @@ public final class ChampionModifier {
         }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
     static void onIncomingDamage(LivingIncomingDamageEvent event) {
         DamageSource source = event.getSource();
         if (event.getAmount() <= 0.0F || !(source.getEntity() instanceof LivingEntity attacker) || source.getDirectEntity() != attacker) {
@@ -241,7 +254,6 @@ public final class ChampionModifier {
         }
     }
 
-    @SubscribeEvent
     static void onChampionDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof Mob mob) || !(mob.level() instanceof ServerLevel level) || get(mob) < 0 || mob instanceof thaumcraft.entity.boss.ThaumcraftBoss
             || !event.isRecentlyHit() || event.getSource().getEntity() instanceof FakePlayer) return;
