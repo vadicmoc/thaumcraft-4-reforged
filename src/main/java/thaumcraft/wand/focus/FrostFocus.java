@@ -60,13 +60,14 @@ public class FrostFocus extends FocusItem {
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
-        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+        AspectList cost = this.getVisCost(wand);
+        if (!item.consumeAllVis(wand, player, cost, false, false)) {
             return InteractionResult.PASS;
         }
         ItemStack focus = Wands.getFocusItem(wand);
         int potency = Wands.getFocusPotency(wand);
         int frosty = this.getUpgradeLevel(focus, FocusUpgradeType.ALCHEMISTS_FROST);
-        FrostShard shard = null;
+        java.util.List<FrostShard> spawned = new java.util.ArrayList<>();
         if (this.isUpgradedWith(focus, SCATTERSHOT)) {
             for (int index = 0; index < 5 + potency * 2; index++) {
                 FrostShard next = FrostShard.create(serverLevel, player, 8.0F);
@@ -74,29 +75,34 @@ public class FrostFocus extends FocusItem {
                 next.setFragile(true);
                 next.setFrosty(frosty);
                 if (serverLevel.addFreshEntity(next)) {
-                    shard = next;
+                    spawned.add(next);
                 }
             }
         } else if (this.isUpgradedWith(focus, ICEBOULDER)) {
-            shard = FrostShard.create(serverLevel, player, 1.0F);
+            FrostShard shard = FrostShard.create(serverLevel, player, 1.0F);
             shard.setDamage(4 + potency * 2);
             shard.setBounce(0.8);
             shard.bounceLimit = 6;
             shard.setFrosty(frosty);
-            if (!serverLevel.addFreshEntity(shard)) {
-                return InteractionResult.PASS;
+            if (serverLevel.addFreshEntity(shard)) {
+                spawned.add(shard);
             }
         } else {
-            shard = FrostShard.create(serverLevel, player, 1.0F);
+            FrostShard shard = FrostShard.create(serverLevel, player, 1.0F);
             shard.setDamage((float) (3.0 + potency * 1.5));
             shard.setFrosty(frosty);
-            if (!serverLevel.addFreshEntity(shard)) {
-                return InteractionResult.PASS;
+            if (serverLevel.addFreshEntity(shard)) {
+                spawned.add(shard);
             }
         }
-        if (shard == null) {
+        if (spawned.isEmpty()) {
             return InteractionResult.PASS;
         }
+        if (!item.consumeAllVis(wand, player, cost, true, false)) {
+            spawned.forEach(FrostShard::discard);
+            return InteractionResult.PASS;
+        }
+        FrostShard shard = spawned.get(0);
         serverLevel.playSound(null, shard.getX(), shard.getY(), shard.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
         return InteractionResult.SUCCESS;
     }
