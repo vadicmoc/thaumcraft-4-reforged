@@ -26,7 +26,7 @@ public final class BaublesClientEvents {
         net.minecraft.core.Registry.register(
             net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
             Thaumcraft.id("baubles"),
-            (menu, inventory, title) -> new BaublesScreen((thaumcraft.platform.baubles.BaublesMenu) menu, inventory, title)
+            (net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor) (menu, inventory, title) -> new BaublesScreen((thaumcraft.platform.baubles.BaublesMenu) menu, inventory, title)
         );
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (OPEN_KEY.consumeClick()) {
@@ -37,9 +37,9 @@ public final class BaublesClientEvents {
         });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof InventoryScreen inventory) {
-                Screens.getWidgets(screen).add(new BaublesButton(inventory, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
+                Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
             } else if (screen instanceof BaublesScreen baubles) {
-                Screens.getWidgets(screen).add(new BaublesButton(baubles, Component.translatable("button.thaumcraft.normal"), () -> {
+                Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.normal"), () -> {
                     Minecraft minecraft = Minecraft.getInstance();
                     minecraft.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
                     minecraft.player.containerMenu = minecraft.player.inventoryMenu;
