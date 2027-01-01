@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +30,7 @@ import thaumcraft.wand.focus.FocusItem;
 @Mixin(Block.class)
 public abstract class BlockMixin {
     @Inject(
-        method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;",
+        method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemInstance;)Ljava/util/List;",
         at = @At("RETURN"),
         cancellable = true
     )
@@ -39,9 +40,10 @@ public abstract class BlockMixin {
         BlockPos pos,
         BlockEntity blockEntity,
         Entity breaker,
-        ItemStack held,
+        ItemInstance heldInstance,
         CallbackInfoReturnable<List<ItemStack>> callback
     ) {
+        ItemStack held = (ItemStack) heldInstance;
         if (!(breaker instanceof Player player) || callback.getReturnValue().isEmpty()) {
             return;
         }
