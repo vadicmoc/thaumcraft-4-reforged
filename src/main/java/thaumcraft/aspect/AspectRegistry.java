@@ -312,11 +312,11 @@ public final class AspectRegistry {
                         .add(new CraftingSource(List.of(single.input()), Math.max(1, result.getCount())));
                 }
             } else if (recipe instanceof ShapelessRecipe shapeless) {
-                ItemStackTemplate result = shapeless.result();
-                if (result != null) {
+                ItemStack result = shapeless.assemble(CraftingInput.EMPTY);
+                if (!result.isEmpty()) {
                     List<Ingredient> ingredients = shapeless.placementInfo().ingredients();
-                    craftingByOutput.computeIfAbsent(result.item().value(), key -> new ArrayList<>())
-                        .add(new CraftingSource(ingredients.subList(0, Math.min(9, ingredients.size())), Math.max(1, result.count())));
+                    craftingByOutput.computeIfAbsent(result.getItem(), key -> new ArrayList<>())
+                        .add(new CraftingSource(ingredients.subList(0, Math.min(9, ingredients.size())), Math.max(1, result.getCount())));
                 }
             }
         }
