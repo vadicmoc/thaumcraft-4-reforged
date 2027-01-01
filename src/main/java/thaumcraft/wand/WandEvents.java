@@ -1,36 +1,33 @@
 package thaumcraft.wand;
 
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.wand.focus.FocusItem;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class WandEvents {
     private WandEvents() {
     }
 
-    @SubscribeEvent
-    static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-        if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START || event.getHand() != InteractionHand.MAIN_HAND) {
-            return;
+    public static void register() {
+        AttackBlockCallback.EVENT.register(WandEvents::onLeftClickBlock);
+    }
+
+    private static InteractionResult onLeftClickBlock(Player player, net.minecraft.world.level.Level level, InteractionHand hand, net.minecraft.core.BlockPos pos, net.minecraft.core.Direction direction) {
+        if (hand != InteractionHand.MAIN_HAND || player.isSpectator()) {
+            return InteractionResult.PASS;
         }
-        Player player = event.getEntity();
         ItemStack stack = player.getMainHandItem();
         if (!Wands.isWand(stack)) {
-            return;
+            return InteractionResult.PASS;
         }
         FocusItem focus = Wands.getFocus(stack);
         if (focus == null || WandManager.isOnCooldown(player)) {
-            return;
+            return InteractionResult.PASS;
         }
         WandManager.setCooldown(player, focus.getActivationCooldown(Wands.getFocusItem(stack)));
-        if (focus.onFocusBlockStartBreak(stack, event.getPos(), player)) {
-            event.setCanceled(true);
-        }
+        return focus.onFocusBlockStartBreak(stack, pos, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
     }
 }
