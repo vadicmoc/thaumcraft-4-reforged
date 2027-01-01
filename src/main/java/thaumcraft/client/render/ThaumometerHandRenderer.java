@@ -147,7 +147,7 @@ public final class ThaumometerHandRenderer {
             ItemStack picked = level.getBlockState(pos).getCloneItemStack(level, pos, false);
             text = picked.isEmpty() ? level.getBlockState(pos).getBlock().getName() : picked.getHoverName();
             if (scanned && level.getBlockEntity(pos) instanceof NodeView node) {
-                aspects = node.getAspects();
+                aspects = target.aspects();
                 Component nodeText = Component.translatable(node.getNodeType().getTranslationKey());
                 NodeModifier modifier = node.getNodeModifier();
                 if (modifier != null) {
