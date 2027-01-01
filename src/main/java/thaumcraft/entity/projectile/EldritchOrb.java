@@ -53,7 +53,7 @@ public class EldritchOrb extends ThrowableProjectile {
         if (this.getOwner() instanceof LivingEntity owner) {
             DamageSource source = level.damageSources().indirectMagic(this, owner);
             for (Entity entity : level.getEntities(owner, this.getBoundingBox().inflate(2.0))) {
-                if (entity instanceof LivingEntity living && entity.getType().getTags().noneMatch(EntityTypeTags.UNDEAD::equals)) {
+                if (entity instanceof LivingEntity living && !entity.getType().is(EntityTypeTags.UNDEAD)) {
                     living.hurtServer(level, source, (float) owner.getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.666F);
                     living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160), owner);
                 }
