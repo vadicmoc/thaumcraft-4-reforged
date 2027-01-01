@@ -25,7 +25,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.pathfinder.Path;
-import net.neoforged.neoforge.fluids.FluidStack;
+import thaumcraft.platform.FluidStack;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Config;
 import thaumcraft.alchemy.AlembicBlockEntity;
