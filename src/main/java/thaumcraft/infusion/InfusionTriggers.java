@@ -8,10 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.registry.ModBlocks;
@@ -20,7 +16,6 @@ import thaumcraft.research.ResearchGate;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandTriggers;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class InfusionTriggers {
     private static final int[][][] REPLACEMENT = {
         {{0, 0, 0}, {0, 9, 0}, {0, 0, 0}},
@@ -31,9 +26,8 @@ public final class InfusionTriggers {
     private InfusionTriggers() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> WandTriggers.register(state -> state.is(ModBlocks.RUNIC_MATRIX.get()), InfusionTriggers::perform));
+    public static void register() {
+        WandTriggers.register(state -> state.is(ModBlocks.RUNIC_MATRIX.get()), InfusionTriggers::perform);
     }
 
     public static boolean perform(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
