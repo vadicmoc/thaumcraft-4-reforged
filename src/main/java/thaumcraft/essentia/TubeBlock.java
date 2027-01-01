@@ -123,7 +123,8 @@ public class TubeBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (context.isHoldingItem(ModItems.WAND.get()) && level.getBlockEntity(pos) instanceof TubeBlockEntity tube) {
+        net.minecraft.world.item.Item wand = ModItems.WAND.getOrNull();
+        if (wand != null && context.isHoldingItem(wand) && level.getBlockEntity(pos) instanceof TubeBlockEntity tube) {
             return TubeArms.traceShape(tube.traceBoxes());
         }
         return TubeArms.shape(state, 0.375, 0.625);
