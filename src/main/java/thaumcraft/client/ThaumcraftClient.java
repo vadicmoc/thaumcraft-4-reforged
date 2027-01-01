@@ -40,6 +40,12 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.render.entity.ModEntityRenderers.register();
         thaumcraft.client.render.entity.eldritch.EldritchBossRenderers.register();
         thaumcraft.client.research.ClientRecipes.register();
+        thaumcraft.client.render.device.DeviceMirrorClient.register();
+        thaumcraft.client.render.device.DeviceRenderers.register();
+        thaumcraft.client.render.device.MachineRenderers.register();
+        thaumcraft.client.render.device.WardedRenderers.register();
+        thaumcraft.client.render.entity.ModEntityRenderers.register();
+        thaumcraft.client.render.entity.eldritch.EldritchBossRenderers.register();
         thaumcraft.client.color.ClientColorRegistration.register();
         thaumcraft.client.render.ItemRenderers.register();
         thaumcraft.client.render.WorldRenderers.register();
