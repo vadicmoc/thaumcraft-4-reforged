@@ -58,8 +58,7 @@ public class ArcaneWorkbenchRenderer implements BlockEntityRenderer<ArcaneWorkbe
         poseStack.popPose();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(ArcaneWorkbenchBlockEntity entity) {
+        public AABB getRenderBoundingBox(ArcaneWorkbenchBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
     }
 }
