@@ -6,8 +6,6 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.WritableRegistry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.fx.ClientFx;
-import thaumcraft.client.platform.ModRenderPipelines;
-import thaumcraft.client.platform.NodeRenderTypes;
 import thaumcraft.client.research.ResearchBrowserScreen;
 import thaumcraft.client.research.ThaumometerClient;
 import thaumcraft.client.fx.MachineClientFx;
@@ -52,19 +50,6 @@ public final class ThaumcraftClient implements ClientModInitializer {
         MenuScreens.register(screens, ModMenus.ARCANE_SPA.get(), ArcaneSpaScreen::new);
         MenuScreens.register(screens, ModMenus.PECH_TRADE.get(), PechTradeScreen::new);
 
-        registerPipelines();
     }
 
-    private static void registerPipelines() {
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ELDRITCH_PORTAL);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ELDRITCH_SURFACE);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ADDITIVE_PARTICLE);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.TRANSLUCENT_PARTICLE);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ADDITIVE_NO_DEPTH);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.TRANSLUCENT_NO_DEPTH);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.GUI_ADDITIVE);
-        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.GUI_TEXTURED_ADDITIVE);
-        NodeRenderTypes.forEachPipeline(net.minecraft.client.renderer.RenderPipelines::register);
-    }
 }
