@@ -183,7 +183,7 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
     }
 
     private void play(SoundEvent sound, float volume) {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, volume));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), 1.0F, volume));
     }
 
     private boolean inside(double mouseX, double mouseY, int x, int y, int width, int height) {
