@@ -102,7 +102,7 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         blit(graphics, 0, 0, 0, 0, imageWidth, imageHeight);
         if (golem == null) {
             return;
