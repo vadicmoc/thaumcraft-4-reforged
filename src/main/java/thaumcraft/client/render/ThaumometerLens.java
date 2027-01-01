@@ -70,7 +70,7 @@ final class ThaumometerLens {
                 float duration = Math.min(entity.deathTime, 20.0F);
                 pose.rotateDegrees(Axis.ZP, 40.0F - 8000.0F / (duration + 200.0F));
             }
-            if (entity.hurtTime >= 0.0F && entity.hurtDuration > 0 && !entity.preventFlinch) {
+            if (entity.hurtTime >= 0.0F && entity.hurtDuration > 0) {
                 float hurt = entity.hurtTime / entity.hurtDuration;
                 hurt = Mth.sin(hurt * hurt * hurt * hurt * Mth.PI);
                 pose.rotateDegrees(Axis.YP, -entity.hurtDir);
