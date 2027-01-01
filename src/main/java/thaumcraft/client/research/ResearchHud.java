@@ -26,7 +26,7 @@ public final class ResearchHud {
         HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Thaumcraft.id("research_notifications"), ResearchHud::render);
     }
 
-    public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor graphics) {
         if (HudVisibility.hidden()) {
             return;
         }
