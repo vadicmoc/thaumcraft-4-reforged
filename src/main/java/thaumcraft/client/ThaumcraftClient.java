@@ -3,6 +3,7 @@ package thaumcraft.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.fabricmc.fabric.api.event.player.ItemEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -86,7 +87,21 @@ public final class ThaumcraftClient implements ClientModInitializer {
                 || (!stack.is(ModItems.THAUMONOMICON.get()) && !stack.is(ModItems.THAUMONOMICON_CHEAT.get()))) {
                 return null;
             }
-            Thaumcraft.LOGGER.info("Thaumonomicon client use callback invoked: hand={}, item={}", hand, stack.getItem());
+            Thaumcraft.LOGGER.info("Thaumonomicon UseItemCallback invoked: hand={}, item={}", hand, stack.getItem());
+            level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+            ResearchClientHooks.openBook();
+            return InteractionResult.SUCCESS;
+        });
+        // UseItemCallback only covers the general item-use interaction path. In 26.4,
+        // ItemEvents.USE runs immediately before Item.use and also covers paths where
+        // the item reaches its own use method through ItemStack.use.
+        ItemEvents.USE.register((level, player, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!level.isClientSide()
+                || (!stack.is(ModItems.THAUMONOMICON.get()) && !stack.is(ModItems.THAUMONOMICON_CHEAT.get()))) {
+                return null;
+            }
+            Thaumcraft.LOGGER.info("Thaumonomicon ItemEvents.USE invoked: hand={}, item={}", hand, stack.getItem());
             level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
             ResearchClientHooks.openBook();
             return InteractionResult.SUCCESS;
