@@ -96,6 +96,11 @@ public final class ThaumcraftCommand {
         return builder.buildFuture();
     }
 
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggest(java.util.stream.Stream<String> values, com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
+        values.forEach(builder::suggest);
+        return builder.buildFuture();
+    }
+
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         LiteralCommandNode<CommandSourceStack> root = dispatcher.register(
             Commands.literal(Thaumcraft.MODID)
