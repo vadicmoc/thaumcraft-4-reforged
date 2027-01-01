@@ -49,18 +49,6 @@ public class WardingAuraBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-        if (mob != null) {
-            for (int offset = 1; offset < 3; offset++) {
-                if (level.getBlockEntity(pos.below(offset)) instanceof WardingStoneBlockEntity) {
-                    return mob.level().hasNeighborSignal(pos.below(offset)) ? null : PathType.BLOCKED;
-                }
-            }
-        }
-        return null;
-    }
-
-    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
