@@ -77,7 +77,7 @@ public final class WarpMobEffect extends MobEffect {
             entity.heal(1.0F);
             return;
         }
-        if (entity.getType().getTags().anyMatch(EntityTypeTags.UNDEAD::equals)) {
+        if (entity.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD)) {
             return;
         }
         entity.hurtServer(level, level.damageSources().source(ModDamageTypes.TAINT), 1.0F);
