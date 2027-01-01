@@ -45,10 +45,25 @@ public final class ThaumometerClient implements ScanClientHooks.Scanner {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             Player player = client.player;
             if (player == null) {
+                scanner.stopUsing(Minecraft.getInstance().player == null ? new net.minecraft.world.entity.player.Player(null, null) : Minecraft.getInstance().player);
                 return;
             }
-            if (player.isUsingItem() && player.getUseItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get())) {
+
+            boolean activelyUsingThaumometer = player.isUsingItem()
+                && player.getUseItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get());
+            ItemStack heldThaumometer = player.getMainHandItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get())
+                ? player.getMainHandItem()
+                : player.getOffhandItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get())
+                    ? player.getOffhandItem()
+                    : ItemStack.EMPTY;
+            boolean rightClickFallback = client.screen == null
+                && client.options.keyUse.isDown()
+                && !heldThaumometer.isEmpty();
+
+            if (activelyUsingThaumometer) {
                 scanner.useTick(player.level(), player, player.getUseItem(), 0);
+            } else if (rightClickFallback) {
+                scanner.useTick(player.level(), player, heldThaumometer, 0);
             } else {
                 scanner.stopUsing(player);
             }
