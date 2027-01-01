@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
@@ -35,20 +36,24 @@ public final class BaublesClientEvents {
             }
         });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+            int x = width / 2 - 22;
+            int y = height / 2 - 74;
             if (screen instanceof InventoryScreen) {
-                Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
+                Screens.getWidgets(screen).add(Button.builder(
+                    Component.translatable("button.thaumcraft.baubles"),
+                    button -> ClientNetwork.sendToServer(new OpenBaublesPayload())
+                ).bounds(x, y, 20, 20).build());
             } else if (screen instanceof BaublesScreen baubles) {
-                Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.normal"), () -> {
-                    Minecraft minecraft = Minecraft.getInstance();
-                    if (minecraft.player == null) {
-                        return;
+                Screens.getWidgets(screen).add(Button.builder(
+                    Component.translatable("button.thaumcraft.normal"),
+                    button -> {
+                        if (client.player == null) {
+                            return;
+                        }
+                        client.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
+                        client.setScreenAndShow(new InventoryScreen(client.player));
                     }
-                    // Let the server restore the inventory menu when it receives
-                    // the close packet. Do not replace containerMenu locally:
-                    // that creates a client/server menu-id mismatch.
-                    minecraft.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
-                    minecraft.setScreenAndShow(new InventoryScreen(minecraft.player));
-                }));
+                ).bounds(x, y, 20, 20).build());
             }
         });
     }
