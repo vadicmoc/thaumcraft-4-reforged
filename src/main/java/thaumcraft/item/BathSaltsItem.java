@@ -9,8 +9,4 @@ public class BathSaltsItem extends Item {
         super(properties);
     }
 
-    @Override
-    public int getEntityLifespan(ItemStack itemStack, Level level) {
-        return 200;
-    }
 }
