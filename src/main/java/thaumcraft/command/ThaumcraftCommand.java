@@ -186,7 +186,7 @@ public final class ThaumcraftCommand {
                                                 .executes(context -> warpSet(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgumentType.word())
-                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(WARP_TYPES, builder))
+                                                        .suggests((context, builder) -> suggest(WARP_TYPES, builder))
                                                         .executes(context -> warpSet(context, warpType(StringArgumentType.getString(context, "type"))))
                                                 )
                                         )
@@ -270,7 +270,7 @@ public final class ThaumcraftCommand {
                         )
                 )
         );
-        dispatcher.register(Commands.literal("tc").requires(source -> source.hasPermission(2)).redirect(root));
+        dispatcher.register(Commands.literal("tc").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).redirect(root));
     }
 
     private static int researchList(CommandContext<CommandSourceStack> context) {
