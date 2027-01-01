@@ -89,7 +89,7 @@ public class CrucibleBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
         if (stack.is(Items.WATER_BUCKET) && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible) {
-            if (!level.isClientSide() && crucible.getWaterAmount() < CrucibleBlockEntity.TANK_CAPACITY) {
+            if (!level.isClientSide() && crucible.getWaterAmount() + 1000 <= CrucibleBlockEntity.TANK_CAPACITY) {
                 crucible.fillWater(1000);
                 player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                 RandomSource random = level.getRandom();
