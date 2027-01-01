@@ -10,7 +10,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.neoforged.neoforge.fluids.FluidStack;
+import thaumcraft.platform.FluidStack;
 
 public final class GolemFluids {
     private record DrainRule(java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> matches, Drainable drainable) { }
