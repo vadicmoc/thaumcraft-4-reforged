@@ -66,7 +66,7 @@ public final class ThaumometerHandRenderer {
                 poseStack.rotateDegrees(Axis.ZP, -90.0F);
                 poseStack.rotateDegrees(Axis.ZP, 59.0F);
                 poseStack.rotateDegrees(Axis.YP, -65 * side);
-                renderer.submitRightHand(poseStack, collector, light, skin, avatar.showRightSleeve);
+                renderer.submitRightHand(poseStack, collector, light, skin, avatar.showRightSleeve, player);
                 poseStack.popPose();
             }
             poseStack.popPose();
