@@ -4,6 +4,9 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
+import net.minecraft.sounds.SoundSource;
+import thaumcraft.item.ThaumonomiconItem;
+import thaumcraft.registry.ModSounds;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ArmorModels;
 import thaumcraft.client.fx.ClientFx;
@@ -27,6 +30,8 @@ import thaumcraft.registry.ModMenus;
 import thaumcraft.research.ResearchClientHooks;
 
 public final class ThaumcraftClient implements ClientModInitializer {
+    private static boolean useKeyWasDown;
+
     @Override
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
@@ -36,6 +41,16 @@ public final class ThaumcraftClient implements ClientModInitializer {
             if (client.player != null) {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
+            boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
+            if (useKeyDown && !useKeyWasDown && client.player != null && client.getScreen() == null
+                && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
+                    || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)) {
+                Thaumcraft.LOGGER.info("Thaumonomicon input fallback invoked");
+                client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
+                    ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                ResearchClientHooks.openBook();
+            }
+            useKeyWasDown = useKeyDown;
         });
         ClientPayloadHandlers.register();
         thaumcraft.client.gear.GearTooltips.register();
