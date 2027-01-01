@@ -260,8 +260,7 @@ public class WandItem extends Item implements Architect {
         return false;
     }
 
-    @Override
-    public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
+    public boolean handleEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
         FocusItem focus = Wands.getFocus(stack);
         if (focus != null && !WandManager.isOnCooldown(entity)) {
             WandManager.setCooldown(entity, focus.getActivationCooldown(Wands.getFocusItem(stack)));
@@ -321,7 +320,6 @@ public class WandItem extends Item implements Architect {
         return ItemUseAnimation.NONE;
     }
 
-    @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         if (slotChanged || !ItemStack.isSameItem(oldStack, newStack)) {
             return true;
