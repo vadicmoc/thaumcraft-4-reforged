@@ -18,16 +18,18 @@ public class BottledTaintItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.getAbilities().instabuild) {
-            player.getItemInHand(hand).shrink(1);
-        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_BOTTLE_THROW, SoundSource.PLAYERS, 0.5F,
             0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
         if (!level.isClientSide()) {
             BottleTaint bottle = new BottleTaint(ModEntities.BOTTLE_TAINT.get(), level);
             CombatUtils.launch(bottle, player, 0.5F);
             bottle.setXRot(bottle.getXRot() - 20.0F);
-            level.addFreshEntity(bottle);
+            if (!level.addFreshEntity(bottle)) {
+                return InteractionResult.PASS;
+            }
+        }
+        if (!player.getAbilities().instabuild) {
+            player.getItemInHand(hand).shrink(1);
         }
         return InteractionResult.SUCCESS;
     }
