@@ -73,7 +73,6 @@ public class BrainJarBlock extends Block implements EntityBlock {
         return Shapes.block();
     }
 
-    @Override
     public float getEnchantPowerBonus(BlockState state, BlockGetter level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof BrainJarBlockEntity ? 2.0F : 0.0F;
     }
