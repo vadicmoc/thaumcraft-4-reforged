@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ClientNetwork;
-import thaumcraft.platform.baubles.BaubleMenus;
 import thaumcraft.platform.baubles.BaublesMenu;
 import thaumcraft.platform.baubles.OpenBaublesPayload;
 
@@ -36,13 +35,18 @@ public final class BaublesClientEvents {
             }
         });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
-            if (screen instanceof InventoryScreen inventory) {
+            if (screen instanceof InventoryScreen) {
                 Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
             } else if (screen instanceof BaublesScreen baubles) {
                 Screens.getWidgets(screen).add(new BaublesButton(width / 2 - 88 + 66, height / 2 - 83 + 9, Component.translatable("button.thaumcraft.normal"), () -> {
                     Minecraft minecraft = Minecraft.getInstance();
+                    if (minecraft.player == null) {
+                        return;
+                    }
+                    // Let the server restore the inventory menu when it receives
+                    // the close packet. Do not replace containerMenu locally:
+                    // that creates a client/server menu-id mismatch.
                     minecraft.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
-                    minecraft.player.containerMenu = minecraft.player.inventoryMenu;
                     minecraft.setScreenAndShow(new InventoryScreen(minecraft.player));
                 }));
             }
