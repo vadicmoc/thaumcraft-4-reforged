@@ -20,6 +20,7 @@
   "license": "All Rights Reserved",
   "icon": "assets/thaumcraft/textures/gui/branding/icon.png",
   "environment": "*",
+  "accessWidener": "thaumcraft.accesswidener",
   "entrypoints": {
     "main": [
       "thaumcraft.Thaumcraft"
