@@ -7,7 +7,7 @@ import thaumcraft.arcane.DeconstructionTableBlockEntity;
 
 public class SlotLimitedHasAspects extends Slot {
     public SlotLimitedHasAspects(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.INPUT);
     }
 
     @Override
