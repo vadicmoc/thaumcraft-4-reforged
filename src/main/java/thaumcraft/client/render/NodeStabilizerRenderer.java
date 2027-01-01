@@ -64,7 +64,6 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox(NodeStabilizerBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 2.0, 0.0).inflate(1.0);
     }
