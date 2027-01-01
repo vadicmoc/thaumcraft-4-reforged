@@ -5,11 +5,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ClientNetwork;
 import thaumcraft.item.armor.Hover;
@@ -21,7 +18,6 @@ import thaumcraft.network.MiscTogglePayload;
 import thaumcraft.wand.WandManager;
 import thaumcraft.wand.Wands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WandKeyHandler {
     public static final KeyMapping CHANGE_FOCUS = new KeyMapping("key.thaumcraft.change_focus", InputConstants.KEY_F, KeyMapping.Category.MISC);
     public static final KeyMapping HOVER_HARNESS = new KeyMapping("key.thaumcraft.hover_harness", InputConstants.KEY_H, KeyMapping.Category.MISC);
@@ -36,16 +32,14 @@ public final class WandKeyHandler {
     private WandKeyHandler() {
     }
 
-    @SubscribeEvent
-    static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(CHANGE_FOCUS);
-        event.register(HOVER_HARNESS);
-        event.register(MISC_TOGGLE);
+    public static void register() {
+        KeyMappingHelper.registerKeyMapping(CHANGE_FOCUS);
+        KeyMappingHelper.registerKeyMapping(HOVER_HARNESS);
+        KeyMappingHelper.registerKeyMapping(MISC_TOGGLE);
+        ClientTickEvents.START_CLIENT_TICK.register(WandKeyHandler::onClientTick);
     }
 
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Pre event) {
-        Minecraft minecraft = Minecraft.getInstance();
+    private static void onClientTick(Minecraft minecraft) {
         Player player = minecraft.player;
         if (player == null) {
             return;
