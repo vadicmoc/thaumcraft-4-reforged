@@ -45,6 +45,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.color.BlockTints.register();
         thaumcraft.client.render.ThaumometerEquip.register();
         thaumcraft.client.render.entity.ChampionFx.register();
+        thaumcraft.client.render.entity.eldritch.EldritchBlockRenderer.register();
         thaumcraft.client.platform.baubles.BaublesClientEvents.register();
         thaumcraft.client.render.entity.golem.GolemClientEvents.register();
         thaumcraft.client.render.device.DeviceMirrorClient.register();
