@@ -52,7 +52,7 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.player = inventory.player;
         this.workbench = player.level().getBlockEntity(pos) instanceof ArcaneWorkbenchBlockEntity entity ? entity : null;
-        this.table = workbench != null ? workbench : new SimpleContainer(ArcaneWorkbenchBlockEntity.SLOT_COUNT);
+        this.table = workbench != null && !player.level().isClientSide() ? workbench : new SimpleContainer(ArcaneWorkbenchBlockEntity.SLOT_COUNT);
         addSlot(new SlotCraftingArcaneWorkbench(player, table, resultContainer, 0, 160, 64));
         addSlot(new SlotLimitedByWand(table, ArcaneWorkbenchBlockEntity.WAND_SLOT, 160, 24));
         for (int row = 0; row < 3; row++) {
@@ -87,6 +87,10 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
 
     public ItemStack getWand() {
         return table.getItem(ArcaneWorkbenchBlockEntity.WAND_SLOT);
+    }
+
+    public List<ItemStack> getGrid() {
+        return gridStacks();
     }
 
     public AspectList getMatchedAspects() {
