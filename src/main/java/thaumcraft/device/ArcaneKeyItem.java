@@ -57,7 +57,7 @@ public class ArcaneKeyItem extends Item {
         BlockPos other = pos.above(door ? below == 0 ? 1 : 0 : 0);
         OwnedBlockEntity owned = OwnedBlockEntity.at(level, target);
         if (owned == null) {
-            return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
         }
         UUID id = player.getUUID();
         WardedKeys.KeyLink link = WardedKeys.KEY_LINK.get(stack);
