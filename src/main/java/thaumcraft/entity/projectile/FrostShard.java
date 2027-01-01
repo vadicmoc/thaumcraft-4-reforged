@@ -18,7 +18,7 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -209,8 +209,8 @@ public class FrostShard extends ThrowableProjectile {
 
     private void playBreakSound(BlockState state) {
         if (!this.level().isClientSide()) {
-            SoundType soundType = state.getSoundType();
-            this.playSound(soundType.getBreakSound(), 0.3F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
+            BlockSoundSet sounds = state.getSounds(this.level());
+            sounds.breakSound().ifPresent(sound -> this.playSound(sound.value(), 0.3F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F)));
         }
     }
 
