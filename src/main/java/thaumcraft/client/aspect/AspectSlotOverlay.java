@@ -3,7 +3,7 @@ package thaumcraft.client.aspect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import thaumcraft.Thaumcraft;
@@ -24,14 +24,18 @@ public final class AspectSlotOverlay {
         });
     }
 
-    private static void onScreenRender(net.minecraft.client.gui.screens.Screen eventScreen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickProgress) {
+    private static void onScreenRender(net.minecraft.client.gui.screens.Screen eventScreen, GuiGraphicsExtractor graphics) {
         if (!(eventScreen instanceof AbstractContainerScreen<?> screen)) {
             return;
         }
         if (Minecraft.getInstance().hasShiftDown() == ClientConfig.showTags()) {
             return;
         }
-        Slot slot = screen.getHoveredSlot();
+        SlotWidget hovered = ((thaumcraft.mixin.AbstractContainerScreenAccessor) screen).thaumcraft$getHoveredSlot();
+        if (hovered == null) {
+            return;
+        }
+        var slot = hovered.slot();
         if (slot == null || !slot.hasItem()) {
             return;
         }
@@ -46,8 +50,8 @@ public final class AspectSlotOverlay {
         graphics.nextStratum();
         int index = 0;
         for (Aspect aspect : aspects.getAspectsSortedAmount()) {
-            int x = mouseX + 17 + index * 18 - 8;
-            int y = mouseY + 7 - 33 - 8;
+            int x = graphics.mouseX() + 17 + index * 18 - 8;
+            int y = graphics.mouseY() + 7 - 33 - 8;
             AspectRenderer.drawBack(graphics, x, y);
             if (AspectVisibility.isKnown(aspect)) {
                 AspectRenderer.drawTag(graphics, x, y, aspect, aspects.getAmount(aspect));
