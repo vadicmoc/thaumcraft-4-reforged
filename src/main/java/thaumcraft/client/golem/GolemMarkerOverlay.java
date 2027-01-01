@@ -38,7 +38,7 @@ public final class GolemMarkerOverlay {
     private static void render(LevelSubmitContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.level == null || context.submitNodeCollector() == null || context.poseStack() == null) {
+        if (player == null || minecraft.level == null) {
             return;
         }
         ItemStack stack = player.getMainHandItem();
@@ -63,19 +63,25 @@ public final class GolemMarkerOverlay {
         if (overlays.isEmpty()) {
             return;
         }
-        PoseStack pose = context.poseStack();
-        var collector = context.submitNodeCollector();
         long ticks = System.nanoTime() / 30_000_000L;
         if (overlays.stream().anyMatch(overlay -> !overlay.home())) {
-            collector.submitCustomGeometry(pose, TcRenderTypes.additive(MARKER), (matrix, buffer) -> {
-                QuadSink sink = new VertexQuadSink(matrix, buffer);
-                for (Overlay overlay : overlays) if (!overlay.home()) draw(sink, overlay, camera, ticks, 0.2F);
+            SeeThroughGeometry.submit(context.submitNodeCollector(), context.poseStack(), TcRenderTypes.additive(MARKER), false, (pose, buffer) -> {
+                QuadSink sink = new VertexQuadSink(pose, buffer);
+                for (Overlay overlay : overlays) {
+                    if (!overlay.home()) {
+                        draw(sink, overlay, camera, ticks, 0.2F);
+                    }
+                }
             });
         }
         if (overlays.stream().anyMatch(Overlay::home)) {
-            collector.submitCustomGeometry(pose, TcRenderTypes.additive(HOME), (matrix, buffer) -> {
-                QuadSink sink = new VertexQuadSink(matrix, buffer);
-                for (Overlay overlay : overlays) if (overlay.home()) draw(sink, overlay, camera, ticks, 0.325F);
+            SeeThroughGeometry.submit(context.submitNodeCollector(), context.poseStack(), TcRenderTypes.additive(HOME), false, (pose, buffer) -> {
+                QuadSink sink = new VertexQuadSink(pose, buffer);
+                for (Overlay overlay : overlays) {
+                    if (overlay.home()) {
+                        draw(sink, overlay, camera, ticks, 0.325F);
+                    }
+                }
             });
         }
     }
