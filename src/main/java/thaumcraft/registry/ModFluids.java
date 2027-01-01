@@ -68,7 +68,7 @@ public final class ModFluids {
 
         @Override
         public BlockState createLegacyBlock(FluidState state) {
-            int level = isSource(state) ? 0 : FlowingFluid.getLegacyLevel(state);
+            int level = isSource(state) ? 0 : state.getValue(FlowingFluid.LEVEL);
             return ModBlocks.PURIFYING_FLUID.get().defaultBlockState().setValue(LiquidBlock.LEVEL, level);
         }
     }
