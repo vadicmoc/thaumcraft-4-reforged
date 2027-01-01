@@ -3,18 +3,11 @@ package thaumcraft.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.fabricmc.fabric.api.event.player.ItemEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ArmorModels;
 import thaumcraft.client.fx.ClientFx;
 import thaumcraft.client.research.ResearchBrowserScreen;
-import thaumcraft.item.ThaumonomiconItem;
 import thaumcraft.client.research.ThaumometerClient;
 import thaumcraft.client.fx.MachineClientFx;
 import thaumcraft.client.screen.AlchemicalFurnaceScreen;
@@ -31,12 +24,9 @@ import thaumcraft.client.screen.PechTradeScreen;
 import thaumcraft.device.MachineFx;
 import thaumcraft.fx.Fx;
 import thaumcraft.registry.ModMenus;
-import thaumcraft.registry.ModSounds;
 import thaumcraft.research.ResearchClientHooks;
 
 public final class ThaumcraftClient implements ClientModInitializer {
-    private static boolean useKeyWasDown;
-
     @Override
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
@@ -46,17 +36,6 @@ public final class ThaumcraftClient implements ClientModInitializer {
             if (client.player != null) {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
-            boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
-            if (useKeyDown && !useKeyWasDown && client.player != null && client.getScreen() == null
-                && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
-                    || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)
-                && (client.hitResult == null || client.hitResult.getType() == HitResult.Type.MISS)) {
-                Thaumcraft.LOGGER.info("Thaumonomicon right-click fallback invoked");
-                client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
-                    ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                ResearchClientHooks.openBook();
-            }
-            useKeyWasDown = useKeyDown;
         });
         ClientPayloadHandlers.register();
         thaumcraft.client.gear.GearTooltips.register();
@@ -95,31 +74,6 @@ public final class ThaumcraftClient implements ClientModInitializer {
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
-        UseItemCallback.EVENT.register((player, level, hand) -> {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!level.isClientSide()
-                || !(stack.getItem() instanceof ThaumonomiconItem)) {
-                return null;
-            }
-            Thaumcraft.LOGGER.info("Thaumonomicon UseItemCallback invoked: hand={}, item={}", hand, stack.getItem());
-            level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-            ResearchClientHooks.openBook();
-            return InteractionResult.SUCCESS;
-        });
-        // UseItemCallback only covers the general item-use interaction path. In 26.4,
-        // ItemEvents.USE runs immediately before Item.use and also covers paths where
-        // the item reaches its own use method through ItemStack.use.
-        ItemEvents.USE.register((level, player, hand) -> {
-            ItemStack stack = player.getItemInHand(hand);
-            if (!level.isClientSide()
-                || !(stack.getItem() instanceof ThaumonomiconItem)) {
-                return null;
-            }
-            Thaumcraft.LOGGER.info("Thaumonomicon ItemEvents.USE invoked: hand={}, item={}", hand, stack.getItem());
-            level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-            ResearchClientHooks.openBook();
-            return InteractionResult.SUCCESS;
-        });
         ThaumometerClient.register();
 
         thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("research_table"), ResearchTableScreen::new);
