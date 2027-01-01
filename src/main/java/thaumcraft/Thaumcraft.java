@@ -2,12 +2,8 @@ package thaumcraft;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
+import net.fabricmc.api.ModInitializer;
 import thaumcraft.aspect.AddonAspects;
 import thaumcraft.aspect.AspectKeys;
 import thaumcraft.crafting.ConfigRecipes;
@@ -39,15 +35,14 @@ import thaumcraft.registry.ModRecipes;
 import thaumcraft.wand.WandKeys;
 import thaumcraft.wand.focus.FocusKeys;
 
-@Mod(Thaumcraft.MODID)
-public class Thaumcraft {
+public final class Thaumcraft implements ModInitializer {
     public static final String MODID = "thaumcraft";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public Thaumcraft(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
-        modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
-        modContainer.registerConfig(ModConfig.Type.STARTUP, StartupConfig.SPEC);
+    @Override
+    public void onInitialize() {
+        Config.load();
+        StartupConfig.load();
         thaumcraft.entity.golem.GolemKeys.init();
         AspectKeys.init();
         WandKeys.init();
@@ -84,9 +79,6 @@ public class Thaumcraft {
         ModPayloads.register();
         ConfigRecipes.init();
         ConfigResearch.init();
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
         AddonAspects.init();
     }
 
