@@ -6,10 +6,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.client.Minecraft;
 import thaumcraft.Thaumcraft;
 import thaumcraft.entity.boss.EldritchGolem;
 import thaumcraft.entity.boss.EldritchWarden;
@@ -18,22 +16,18 @@ import thaumcraft.client.fx.BoltRenderer;
 import thaumcraft.client.platform.WorldFxRenderer;
 import thaumcraft.registry.ModBlocks;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class EldritchFx {
     private EldritchFx() {
     }
 
-    @SubscribeEvent
-    static void tick(EntityTickEvent.Post event) {
-        Entity entity = event.getEntity();
-        if (!entity.level().isClientSide()) {
-            return;
-        }
-        if (entity instanceof EldritchGolem golem) {
-            golem(golem);
-        } else if (entity instanceof EldritchWarden warden) {
-            warden(warden);
-        }
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.level == null) return;
+            for (Entity entity : client.level.entitiesForRendering()) {
+                if (entity instanceof EldritchGolem golem) golem(golem);
+                else if (entity instanceof EldritchWarden warden) warden(warden);
+            }
+        });
     }
 
     private static void golem(EldritchGolem golem) {
