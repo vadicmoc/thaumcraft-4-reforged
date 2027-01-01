@@ -104,9 +104,6 @@ public class EldritchBlock extends Block implements EntityBlock {
         if (this.kind != 0 && this.kind != 1 && this.kind != 3 && this.kind != 8 && this.kind != 9 && this.kind != 10) {
             return null;
         }
-        if (this.kind == 1 && state.getValue(PART) == DoubleBlockHalf.UPPER) {
-            return null;
-        }
         return EldritchBlockEntity.create(pos, state);
     }
 
