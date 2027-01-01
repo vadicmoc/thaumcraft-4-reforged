@@ -150,7 +150,7 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
                 scaled(graphics, Component.translatable(options[index]), x + 10, 26 + y + index * 10, toggled(5 + index) ? LABEL : 0xFF666666, 0.5F);
             }
         }
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 76, topPos + 78, 45, 0.0625F, mouseX, mouseY, golem);
+        // The legacy entity preview helper was removed from InventoryScreen in 26.4.
     }
 
     private static boolean inside(double x, double y, int left, int top, int width, int height) {
