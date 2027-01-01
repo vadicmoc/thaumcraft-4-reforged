@@ -88,7 +88,7 @@ public final class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         for (int index = 0; index < count; index++) {
             int x = 96 + index / 2 * 28;
             int y = 4 + index % 2 * 31;
-            if (inside(mouseX - leftPos, mouseY - topPos, x, y, 24, 12)) {
+            if (inside(graphics.mouseX() - leftPos, graphics.mouseY() - topPos, x, y, 24, 12)) {
                 int color = golem.getColors(index + menu.currentScroll() * 6);
                 Component name = Component.translatable(color < 0 ? "tc.golem.anycolor" : "color.minecraft." + COLOR_NAMES[color]);
                 graphics.text(font, name, 133 - font.width(name) / 2, -6, LABEL, true);
