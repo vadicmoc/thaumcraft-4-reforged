@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -132,13 +131,6 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
             return new BlockHitResult(Vec3.atCenterOf(worldPosition), Direction.UP, worldPosition, false);
         }
         return drainCollision;
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = super.getUpdateTag(registries);
-        tag.putInt("drainEntity", drainEntity == null ? -1 : drainEntity.getId());
-        return tag;
     }
 
     public boolean isHungry() {
@@ -315,6 +307,7 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
         output.store("aspects", AspectList.CODEC, aspects);
         output.store("aspectsBase", AspectList.CODEC, aspectsBase);
         output.putInt("drainColor", drainColor);
+        output.putInt("drainEntity", drainEntity == null ? -1 : drainEntity.getId());
     }
 
     private BlockState blockState() {
