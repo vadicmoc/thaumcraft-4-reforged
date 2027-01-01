@@ -89,7 +89,7 @@ public class LootBlock extends Block {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, @Nullable net.minecraft.world.entity.Entity breaker) {
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, net.minecraft.world.entity.Entity breaker) {
         super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
         int tier = state.getValue(TIER).ordinal();
         int rolls = 1 + tier + level.getRandom().nextInt(3);
