@@ -94,6 +94,7 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.research.WarpEvents.register();
         thaumcraft.wand.WandEvents.register();
         thaumcraft.item.tool.ToolEvents.register();
+        thaumcraft.item.tool.ToolHarvest.register();
         thaumcraft.effect.WarpEffectEvents.register();
         thaumcraft.device.FluidItemEvents.register();
         thaumcraft.device.NoteEvents.register();
