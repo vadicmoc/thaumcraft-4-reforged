@@ -6,6 +6,9 @@ import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.sounds.SoundSource;
 import thaumcraft.item.ThaumonomiconItem;
+import thaumcraft.network.CrimsonRitesUsePayload;
+import thaumcraft.client.platform.ClientNetwork;
+import thaumcraft.registry.EldritchContent;
 import thaumcraft.registry.ModSounds;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ArmorModels;
@@ -42,13 +45,23 @@ public final class ThaumcraftClient implements ClientModInitializer {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
             boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
-            if (useKeyDown && !useKeyWasDown && client.player != null && client.gui.screen() == null
-                && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
-                    || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)) {
-                Thaumcraft.LOGGER.info("Thaumonomicon input fallback invoked");
-                client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
-                    ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
-                ResearchClientHooks.openBook();
+            if (useKeyDown && !useKeyWasDown && client.player != null && client.gui.screen() == null) {
+                boolean hasThaumonomicon =
+                    client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
+                    || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem;
+                boolean hasCrimsonRites =
+                    client.player.getMainHandItem().is(EldritchContent.CRIMSON_RITES.get())
+                    || client.player.getOffhandItem().is(EldritchContent.CRIMSON_RITES.get());
+
+                if (hasThaumonomicon) {
+                    Thaumcraft.LOGGER.info("Thaumonomicon input fallback invoked");
+                    client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
+                        ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+                    ResearchClientHooks.openBook();
+                } else if (hasCrimsonRites) {
+                    Thaumcraft.LOGGER.info("Crimson Rites input fallback invoked");
+                    ClientNetwork.sendToServer(new CrimsonRitesUsePayload());
+                }
             }
             useKeyWasDown = useKeyDown;
         });
