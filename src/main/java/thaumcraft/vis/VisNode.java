@@ -114,13 +114,6 @@ public abstract class VisNode extends TcBlockEntity {
     }
 
     @Override
-    public void onChunkUnloaded() {
-        shuttingDown = true;
-        removeThisNode();
-        super.onChunkUnloaded();
-    }
-
-    @Override
     public void clearRemoved() {
         super.clearRemoved();
         shuttingDown = false;
