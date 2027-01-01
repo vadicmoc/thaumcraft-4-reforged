@@ -65,9 +65,9 @@ public class Thaumcraft {
         Platform.register();
         ModEffects.register();
         ModFluids.register(modEventBus);
-        ModBlocks.register(modEventBus);
-        ModItems.register(modEventBus);
-        ModBlockEntities.register(modEventBus);
+        ModBlocks.register();
+        ModItems.register();
+        ModBlockEntities.register();
         ModEntities.register();
         thaumcraft.registry.EldritchContent.register();
         thaumcraft.registry.EldritchEntities.register();
