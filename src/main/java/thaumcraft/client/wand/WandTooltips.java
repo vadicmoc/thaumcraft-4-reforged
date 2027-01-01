@@ -3,14 +3,15 @@ package thaumcraft.client.wand;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import thaumcraft.Thaumcraft;
+import net.minecraft.world.item.TooltipFlag;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandKeys;
@@ -26,11 +27,11 @@ public final class WandTooltips {
         ItemTooltipCallback.EVENT.register(WandTooltips::onTooltip);
     }
 
-    private static void onTooltip(ItemStack stack, ItemStack.TooltipContext tooltipContext, net.minecraft.world.item.TooltipFlag tooltipFlag, List<Component> lines) {
+    private static void onTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
         if (!(stack.getItem() instanceof WandItem wand)) {
             return;
         }
-        Player player = net.minecraft.client.Minecraft.getInstance().player;
+        Player player = Minecraft.getInstance().player;
         boolean shift = Minecraft.getInstance().hasShiftDown();
         List<Component> vis = new ArrayList<>();
         MutableComponent average = Component.empty();
@@ -41,7 +42,7 @@ public final class WandTooltips {
             for (Aspect aspect : Aspect.getPrimalAspects()) {
                 String amount = FORMAT.format(Wands.getVis(stack, aspect) / 100.0F);
                 float modifier = wand.getConsumptionModifier(stack, player, aspect, false);
-                total = (int)(total + modifier * 100.0F);
+                total = (int) (total + modifier * 100.0F);
                 count++;
                 if (shift) {
                     vis.add(Component.literal(" ")
