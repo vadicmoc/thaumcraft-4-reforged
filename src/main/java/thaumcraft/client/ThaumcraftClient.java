@@ -42,7 +42,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
             }
             boolean useKeyDown = client.player != null && client.options.keyUse.isDown();
-            if (useKeyDown && !useKeyWasDown && client.player != null && client.getScreen() == null
+            if (useKeyDown && !useKeyWasDown && client.player != null && client.gui.screen() == null
                 && (client.player.getMainHandItem().getItem() instanceof ThaumonomiconItem
                     || client.player.getOffhandItem().getItem() instanceof ThaumonomiconItem)) {
                 Thaumcraft.LOGGER.info("Thaumonomicon input fallback invoked");
