@@ -36,6 +36,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.golem.GolemItemTooltips.register();
         thaumcraft.client.wand.WandKeyHandler.register();
         thaumcraft.client.research.ResearchHud.register();
+        thaumcraft.client.screen.TravelingTrunkScreen.TrunkLifecycle.register();
         thaumcraft.client.platform.baubles.BaublesClientEvents.register();
         thaumcraft.client.render.entity.golem.GolemClientEvents.register();
         thaumcraft.client.render.device.DeviceMirrorClient.register();
