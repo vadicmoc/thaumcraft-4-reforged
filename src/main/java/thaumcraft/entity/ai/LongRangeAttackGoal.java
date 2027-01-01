@@ -9,7 +9,7 @@ public final class LongRangeAttackGoal extends RangedAttackGoal {
     private final double minimumDistanceSquared;
 
     public LongRangeAttackGoal(RangedAttackMob attacker, double minimumDistance, double speed, int minimumInterval, int maximumInterval, float range) {
-        super(attacker, speed, minimumInterval, maximumInterval, range);
+        super(attacker, speed, () -> minimumInterval, () -> maximumInterval, range);
         this.mob = (Mob) attacker;
         this.minimumDistanceSquared = minimumDistance * minimumDistance;
     }
