@@ -41,7 +41,7 @@ public final class NodeHooks {
             manager = manager.forWorldGenRegion(region);
         }
         for (StructureStart start : manager.startsForStructure(chunkX, chunkZ, NodeHooks::isTemple)) {
-            if (!start.isValid() || start.getChunkPos().x() != chunkX || start.getChunkPos().z() != chunkZ) {
+            if (!!start.getPieces().isEmpty() || start.getChunkPos().x() != chunkX || start.getChunkPos().z() != chunkZ) {
                 continue;
             }
             BlockPos center = start.getBoundingBox().getCenter();
