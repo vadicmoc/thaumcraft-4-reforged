@@ -2,26 +2,22 @@ package thaumcraft.command;
 
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.world.dim.MazeHandler;
 import thaumcraft.world.dim.OuterLands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class OuterLandsCommand {
     private OuterLandsCommand() {
     }
 
-    @SubscribeEvent
-    static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal(Thaumcraft.MODID)
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> dispatcher.register(Commands.literal(Thaumcraft.MODID)
             .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(Commands.literal("outer")
                 .then(Commands.literal("prepare")
@@ -29,7 +25,7 @@ public final class OuterLandsCommand {
                         .executes(context -> maze(context, true))))
                 .then(Commands.literal("info")
                     .then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .executes(context -> maze(context, false))))));
+                        .executes(context -> maze(context, false)))))));
     }
 
     private static int maze(CommandContext<CommandSourceStack> context, boolean prepare) {
