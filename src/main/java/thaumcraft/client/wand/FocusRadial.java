@@ -128,9 +128,9 @@ public final class FocusRadial {
         }
         double screenWidth = graphics.guiWidth();
         double screenHeight = graphics.guiHeight();
-        int mouseX = (int) (minecraft.mouseHandler.xpos() * screenWidth / minecraft.getWindow().getScreenWidth());
-        int mouseY = (int) (minecraft.mouseHandler.ypos() * screenHeight / minecraft.getWindow().getScreenHeight());
-        boolean click = minecraft.mouseHandler.isLeftPressed();
+        int mouseX = (int) (minecraft.mouseHandler.getScaledXPos(minecraft.getWindow()) * screenWidth / minecraft.getWindow().getScreenWidth());
+        int mouseY = (int) (minecraft.mouseHandler.getScaledYPos(minecraft.getWindow()) * screenHeight / minecraft.getWindow().getScreenHeight());
+        boolean click = WandKeyHandler.CHANGE_FOCUS.isDown();
         ItemStack tooltip = ItemStack.EMPTY;
         float width = 16.0F + FOCI.size() * 2.5F;
         float spin = partialTick + player.tickCount % 720 / 2.0F;
