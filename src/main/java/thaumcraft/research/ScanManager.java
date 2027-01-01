@@ -35,6 +35,7 @@ import thaumcraft.aspect.EntityAspects;
 import thaumcraft.entity.golem.GolemBase;
 import thaumcraft.network.ScanPayload;
 import thaumcraft.node.NodeView;
+import thaumcraft.registry.ModItems;
 
 public final class ScanManager {
     public static final int KIND_BLOCK = 1;
@@ -50,7 +51,9 @@ public final class ScanManager {
     }
 
     public static void handleScan(ScanPayload payload, Player player) {
-        if (!(player instanceof ServerPlayer serverPlayer)) {
+        if (!(player instanceof ServerPlayer serverPlayer)
+            || !serverPlayer.isUsingItem()
+            || !serverPlayer.getUseItem().is(ModItems.THAUMOMETER.get())) {
             return;
         }
         Target target = resolveChecked(serverPlayer, payload);
