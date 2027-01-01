@@ -65,11 +65,17 @@ public class PrimalFocus extends FocusItem {
     @Override
     public InteractionResult onFocusRightClick(ItemStack wand, Level level, Player player, @Nullable HitResult hit) {
         WandItem item = (WandItem) wand.getItem();
-        if (level instanceof ServerLevel serverLevel && item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
-            PrimalOrb orb = PrimalOrb.create(serverLevel, player, this.isUpgradedWith(Wands.getFocusItem(wand), SEEKER));
-            serverLevel.addFreshEntity(orb);
-            serverLevel.playSound(null, orb.getX(), orb.getY(), orb.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.3F, 0.8F + serverLevel.getRandom().nextFloat() * 0.1F);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
         }
+        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+            return InteractionResult.PASS;
+        }
+        PrimalOrb orb = PrimalOrb.create(serverLevel, player, this.isUpgradedWith(Wands.getFocusItem(wand), SEEKER));
+        if (!serverLevel.addFreshEntity(orb)) {
+            return InteractionResult.PASS;
+        }
+        serverLevel.playSound(null, orb.getX(), orb.getY(), orb.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.3F, 0.8F + serverLevel.getRandom().nextFloat() * 0.1F);
         return InteractionResult.SUCCESS;
     }
 
