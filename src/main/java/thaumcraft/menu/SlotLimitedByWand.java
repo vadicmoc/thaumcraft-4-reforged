@@ -7,7 +7,7 @@ import thaumcraft.wand.Wands;
 
 public class SlotLimitedByWand extends Slot {
     public SlotLimitedByWand(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.INPUT);
     }
 
     @Override
