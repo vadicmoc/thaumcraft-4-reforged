@@ -66,14 +66,14 @@ public class AdvancedAlchemicalFurnaceBlockEntity extends TcBlockEntity {
         if (furnace.count % 5 == 0) {
             int previousHeat = furnace.heat;
             furnace.heat = Math.max(0, furnace.heat - 1);
-            if (furnace.heat <= MAX_POWER) {
-                furnace.heat += VisNet.drainVis(level, pos, Aspect.FIRE, 50);
+            if (furnace.heat < MAX_POWER) {
+                furnace.heat += VisNet.drainVis(level, pos, Aspect.FIRE, MAX_POWER - furnace.heat);
             }
-            if (furnace.power1 <= MAX_POWER) {
-                furnace.power1 += VisNet.drainVis(level, pos, Aspect.ENTROPY, 50);
+            if (furnace.power1 < MAX_POWER) {
+                furnace.power1 += VisNet.drainVis(level, pos, Aspect.ENTROPY, MAX_POWER - furnace.power1);
             }
-            if (furnace.power2 <= MAX_POWER) {
-                furnace.power2 += VisNet.drainVis(level, pos, Aspect.WATER, 50);
+            if (furnace.power2 < MAX_POWER) {
+                furnace.power2 += VisNet.drainVis(level, pos, Aspect.WATER, MAX_POWER - furnace.power2);
             }
             if (previousHeat / 50 != furnace.heat / 50) {
                 furnace.updateLight(state);
