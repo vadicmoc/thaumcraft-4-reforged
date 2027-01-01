@@ -11,7 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import thaumcraft.entity.golem.GolemBase;
 
 public final class GolemActions {
@@ -19,7 +19,7 @@ public final class GolemActions {
     private GolemActions() { }
 
     private static ServerPlayer prepare(GolemBase golem, ItemStack stack) {
-        ServerPlayer player = FakePlayerFactory.get((ServerLevel) golem.level(), PROFILE);
+        ServerPlayer player = FakePlayer.get((ServerLevel) golem.level(), PROFILE);
         player.getInventory().clearContent();
         player.setPos(golem.position());
         player.setYRot(golem.getYRot());
