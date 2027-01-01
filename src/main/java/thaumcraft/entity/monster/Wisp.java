@@ -99,7 +99,8 @@ public class Wisp extends Mob implements Enemy {
     }
 
     @Override
-    protected void checkFallDamage(double ya, boolean onGround, BlockState onState, BlockPos pos) {
+    public boolean causeFallDamage(double fallDistance, float multiplier, net.minecraft.world.damagesource.DamageSource source) {
+        return false;
     }
 
     @Override
