@@ -21,6 +21,9 @@
   "icon": "assets/thaumcraft/textures/gui/branding/icon.png",
   "environment": "*",
   "accessWidener": "thaumcraft.accesswidener",
+  "mixins": [
+    "thaumcraft.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "thaumcraft.Thaumcraft"
