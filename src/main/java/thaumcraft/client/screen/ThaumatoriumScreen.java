@@ -1,5 +1,6 @@
 package thaumcraft.client.screen;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
