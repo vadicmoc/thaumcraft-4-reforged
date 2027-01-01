@@ -25,6 +25,7 @@ public final class ModPayloads {
         ModNetwork.toClient(BlockSparkleFxPayload.TYPE, BlockSparkleFxPayload.STREAM_CODEC);
         ModNetwork.toServer(ScanPayload.TYPE, ScanPayload.STREAM_CODEC, ScanManager::handleScan);
         ModNetwork.toServer(PlayerCompletePayload.TYPE, PlayerCompletePayload.STREAM_CODEC, ResearchManager::handlePlayerComplete);
+        ModNetwork.toServer(CrimsonRitesUsePayload.TYPE, CrimsonRitesUsePayload.STREAM_CODEC, CrimsonRitesUsePayload::handle);
         ModNetwork.toServer(AspectPlacePayload.TYPE, AspectPlacePayload.STREAM_CODEC, ResearchTableBlockEntity::handlePlace);
         ModNetwork.toServer(AspectCombinePayload.TYPE, AspectCombinePayload.STREAM_CODEC, ResearchTableBlockEntity::handleCombine);
         ModNetwork.toServer(HoverTogglePayload.TYPE, HoverTogglePayload.STREAM_CODEC, HoverTogglePayload::handle);
