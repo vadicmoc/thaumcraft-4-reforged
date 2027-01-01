@@ -19,6 +19,7 @@ import thaumcraft.network.AspectPoolPayload;
 import thaumcraft.network.ResearchCompletePayload;
 import thaumcraft.network.WarpMessagePayload;
 import thaumcraft.registry.ModSounds;
+import thaumcraft.research.Knowledge;
 import thaumcraft.research.ResearchCategories;
 import thaumcraft.research.ResearchItem;
 
@@ -115,6 +116,9 @@ public final class ResearchNotifications {
     }
 
     public static void aspectPool(AspectPoolPayload payload, Player player) {
+        // The payload is authoritative for the client-side pool. Attachment sync is
+        // not guaranteed to have arrived before this notification.
+        Knowledge.get(player).setAspectPool(payload.aspect(), payload.total());
         if (payload.amount() <= 0) {
             return;
         }
@@ -131,6 +135,7 @@ public final class ResearchNotifications {
     }
 
     public static void aspectDiscovery(AspectDiscoveryPayload payload, Player player) {
+        Knowledge.get(player).discoverAspect(payload.aspect());
         Aspect aspect = payload.aspect();
         String text = Component.translatable("tc.addaspectdiscovery").getString().replace("%n", aspect.getName());
         addNotification("§6" + text, aspect);
