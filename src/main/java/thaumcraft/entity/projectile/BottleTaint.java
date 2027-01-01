@@ -44,7 +44,7 @@ public class BottleTaint extends ThrowableItemProjectile {
         }
         AABB area = getBoundingBox().inflate(5.0);
         for (LivingEntity living : serverLevel.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (!(living instanceof TaintedMob) && !living.getType().is(EntityTypeTags.UNDEAD)) {
+            if (!(living instanceof TaintedMob) && !living.getType().builtInRegistryHolder().is(EntityTypeTags.UNDEAD)) {
                 EffectHooks.applyTaintPoison(living, 100, 0);
             }
         }
