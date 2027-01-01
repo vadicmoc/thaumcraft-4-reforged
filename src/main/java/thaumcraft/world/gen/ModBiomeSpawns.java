@@ -1,7 +1,7 @@
 package thaumcraft.world.gen;
 
 import java.time.LocalDate;
-import net.fabricmc.fabric.api.biome.v1.BiomeModification;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
@@ -114,7 +114,7 @@ public final class ModBiomeSpawns {
 
         // The original custom modifier only added these spawns when the biome already
         // contained at least one monster spawn entry.
-        BiomeModification.create(Thaumcraft.id("monster_biome_spawns"))
+        BiomeModifications.create(Thaumcraft.id("monster_biome_spawns"))
             .add(ModificationPhase.ADDITIONS, BiomeSelectors.all(), (selection, context) -> {
                 var spawns = context.getMobSpawnSettings();
                 if (spawns.getMobs(MobCategory.MONSTER).isEmpty()) {
