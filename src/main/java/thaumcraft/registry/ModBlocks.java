@@ -105,7 +105,7 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<LiquidDeathBlock> LIQUID_DEATH = BLOCKS.registerBlock(
         "liquid_death",
         properties -> new LiquidDeathBlock(ModFluids.LIQUID_DEATH.get(), properties),
-        properties -> properties.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 8).noLootTable().liquid().sound(BlockSoundSets.EMPTY)
+        properties -> properties.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 8).noLootTable().liquid().noSound()
     );
 
     public static final String[] CANDLE_COLORS = {
