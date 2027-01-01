@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -125,7 +126,7 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, thaumc
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return super.hurtServer(level, source, source.is(net.neoforged.neoforge.common.Tags.DamageTypes.IS_MAGIC) ? amount * 0.5F : amount);
+        return super.hurtServer(level, source, (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC)) ? amount * 0.5F : amount);
     }
 
     @Override
