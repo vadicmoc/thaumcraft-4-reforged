@@ -7,11 +7,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import thaumcraft.client.ClientConfig;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.aspect.AspectRenderer;
@@ -19,16 +16,14 @@ import thaumcraft.client.platform.BrowserDraw;
 import thaumcraft.client.platform.GuiBlit;
 import thaumcraft.client.platform.HudVisibility;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ResearchHud {
     private static final Identifier THAUMONOMICON = Thaumcraft.id("textures/item/thaumonomicon.png");
 
     private ResearchHud() {
     }
 
-    @SubscribeEvent
-    static void registerLayers(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.HOTBAR, Thaumcraft.id("research_notifications"), ResearchHud::render);
+    public static void register() {
+        HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Thaumcraft.id("research_notifications"), ResearchHud::render);
     }
 
     public static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
