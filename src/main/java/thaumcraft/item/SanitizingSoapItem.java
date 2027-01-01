@@ -49,7 +49,7 @@ public class SanitizingSoapItem extends Item {
         }
         int elapsed = USE_DURATION - ticksRemaining;
         if (elapsed > 195) {
-            completeUse(stack, level, player);
+            // Let releaseUsing/finishUsingItem perform the completion exactly once.
             player.stopUsingItem();
             return;
         }
