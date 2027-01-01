@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -22,6 +23,7 @@ import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
@@ -95,6 +97,10 @@ public final class ThaumcraftCommand {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, environment) -> register(dispatcher, buildContext));
     }
 
+    private static com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> serverSuggest(Supplier<Stream<String>> values) {
+        return SuggestionProviders.serverOnly((server, context, builder) -> suggest(values.get(), builder));
+    }
+
     private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggest(Iterable<String> values, com.mojang.brigadier.suggestion.SuggestionsBuilder builder) {
         values.forEach(builder::suggest);
         return builder.buildFuture();
@@ -154,10 +160,7 @@ public final class ThaumcraftCommand {
                                 .then(Commands.literal("reset").executes(ThaumcraftCommand::researchReset))
                                 .then(
                                     Commands.argument("key", StringArgument.word())
-                                        .suggests((context, builder) -> suggest(
-                                            ResearchCategories.allResearch().stream().map(ResearchItem::key),
-                                            builder
-                                        ))
+                                        .suggests(serverSuggest(() -> ResearchCategories.allResearch().stream().map(ResearchItem::key)))
                                         .executes(ThaumcraftCommand::researchGive)
                                 )
                         )
@@ -168,10 +171,7 @@ public final class ThaumcraftCommand {
                             Commands.argument("targets", EntityArgument.players())
                                 .then(
                                     Commands.argument("aspect", StringArgument.word())
-                                        .suggests((context, builder) -> suggest(
-                                            Stream.concat(Stream.of("all"), Stream.of(Aspect.values()).map(Aspect::getTag)),
-                                            builder
-                                        ))
+                                        .suggests(serverSuggest(() -> Stream.concat(Stream.of("all"), Stream.of(Aspect.values()).map(Aspect::getTag))))
                                         .then(
                                             Commands.argument("amount", IntegerArgument.integer())
                                                 .executes(ThaumcraftCommand::aspectGive)
@@ -190,7 +190,7 @@ public final class ThaumcraftCommand {
                                                 .executes(context -> warpSet(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgument.word())
-                                                        .suggests((context, builder) -> suggest(WARP_TYPES, builder))
+                                                        .suggests(serverSuggest(WARP_TYPES::stream))
                                                         .executes(context -> warpSet(context, warpType(StringArgument.getString(context, "type"))))
                                                 )
                                         )
@@ -218,11 +218,11 @@ public final class ThaumcraftCommand {
                                         .executes(context -> nodePlace(context, null, null))
                                         .then(
                                             Commands.argument("type", StringArgument.word())
-                                                .suggests((context, builder) -> suggest(nodeTypeNames(), builder))
+                                                .suggests(serverSuggest(ThaumcraftCommand::nodeTypeNames))
                                                 .executes(context -> nodePlace(context, StringArgument.getString(context, "type"), null))
                                                 .then(
                                                     Commands.argument("modifier", StringArgument.word())
-                                                        .suggests((context, builder) -> suggest(nodeModifierNames(), builder))
+                                                        .suggests(serverSuggest(ThaumcraftCommand::nodeModifierNames))
                                                         .executes(context -> nodePlace(
                                                             context,
                                                             StringArgument.getString(context, "type"),
@@ -253,16 +253,10 @@ public final class ThaumcraftCommand {
                                     Commands.argument("targets", EntityArgument.players())
                                         .then(
                                             Commands.argument("cap", StringArgument.word())
-                                                .suggests((context, builder) -> suggest(
-                                                    WandRegistry.caps().stream().map(WandCap::tag),
-                                                    builder
-                                                ))
+                                                .suggests(serverSuggest(() -> WandRegistry.caps().stream().map(WandCap::tag)))
                                                 .then(
                                                     Commands.argument("rod", StringArgument.word())
-                                                        .suggests((context, builder) -> suggest(
-                                                            WandRegistry.rods().stream().map(WandRod::tag),
-                                                            builder
-                                                        ))
+                                                        .suggests(serverSuggest(() -> WandRegistry.rods().stream().map(WandRod::tag)))
                                                         .executes(context -> wandGive(context, false))
                                                         .then(
                                                             Commands.argument("sceptre", BooleanArgument.bool())
