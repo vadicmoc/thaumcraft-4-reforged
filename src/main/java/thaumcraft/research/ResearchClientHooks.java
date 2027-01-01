@@ -12,6 +12,7 @@ public final class ResearchClientHooks {
     }
 
     public static void openBook() {
+        thaumcraft.Thaumcraft.LOGGER.info("Thaumonomicon client open requested");
         bookOpener.run();
     }
 }
