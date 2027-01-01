@@ -1,7 +1,7 @@
 package thaumcraft.platform;
 
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -20,7 +20,7 @@ public final class Menus {
     }
 
     public static <M extends AbstractContainerMenu> MenuType<M> withPos(PosFactory<M> factory) {
-        return new ExtendedScreenHandlerType<>(factory::create, BlockPos.STREAM_CODEC);
+        return new ExtendedMenuType<>(factory::create, BlockPos.STREAM_CODEC);
     }
 
     @FunctionalInterface
@@ -29,7 +29,7 @@ public final class Menus {
     }
 
     public static <M extends AbstractContainerMenu> MenuType<M> withEntity(EntityFactory<M> factory) {
-        return new ExtendedScreenHandlerType<>(factory::create, net.minecraft.network.codec.ByteBufCodecs.VAR_INT);
+        return new ExtendedMenuType<>(factory::create, net.minecraft.network.codec.ByteBufCodecs.VAR_INT);
     }
 
     public static <M extends AbstractContainerMenu> MenuType<M> simple(MenuType.MenuSupplier<M> factory) {
@@ -41,7 +41,7 @@ public final class Menus {
     }
 
     public static void open(ServerPlayer player, MenuProvider provider, BlockPos pos) {
-        player.openMenu(new ExtendedScreenHandlerFactory<BlockPos>() {
+        player.openMenu(new ExtendedMenuProvider<BlockPos>() {
             @Override
             public BlockPos getScreenOpeningData(ServerPlayer openingPlayer) {
                 return pos;
@@ -60,7 +60,7 @@ public final class Menus {
     }
 
     public static void openEntity(ServerPlayer player, MenuProvider provider, int entityId) {
-        player.openMenu(new ExtendedScreenHandlerFactory<Integer>() {
+        player.openMenu(new ExtendedMenuProvider<Integer>() {
             @Override
             public Integer getScreenOpeningData(ServerPlayer openingPlayer) {
                 return entityId;
