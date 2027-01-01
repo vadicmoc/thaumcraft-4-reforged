@@ -1,85 +1,63 @@
 package thaumcraft.client.render.entity;
 
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.NoopRenderer;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import thaumcraft.Thaumcraft;
-import thaumcraft.client.render.entity.AspectOrbRenderer;
+import net.minecraft.core.Registry;
 import thaumcraft.registry.ModEntities;
-import thaumcraft.registry.ModBlockEntities;
-import thaumcraft.client.render.entity.taint.TaintEntityModel;
-import thaumcraft.client.render.entity.taint.TaintMobRenderer;
-import thaumcraft.client.render.entity.taint.TaintSheepFurModel;
-import thaumcraft.client.render.entity.taint.TaintSwarmerSporeModel;
-import thaumcraft.client.render.taint.EtherealBloomRenderer;
-import thaumcraft.client.render.entity.eldritch.EldritchGuardianModel;
-import thaumcraft.client.render.entity.eldritch.EldritchGuardianRenderer;
-import thaumcraft.client.render.entity.eldritch.EldritchOrbRenderer;
-import thaumcraft.client.render.entity.eldritch.MindSpiderRenderer;
-import thaumcraft.client.render.entity.eldritch.EldritchCrabModel;
-import thaumcraft.client.render.entity.eldritch.EldritchCrabRenderer;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ModEntityRenderers {
     private ModEntityRenderers() {
     }
 
-    @SubscribeEvent
-    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.FIREBAT.get(), FireBatRenderer::new);
-        event.registerEntityRenderer(ModEntities.BRAINY_ZOMBIE.get(), BrainyZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.GIANT_BRAINY_ZOMBIE.get(), GiantBrainyZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.INHABITED_ZOMBIE.get(), InhabitedZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.PECH.get(), PechRenderer::new);
-        event.registerEntityRenderer(ModEntities.WISP.get(), WispRenderer::new);
-        event.registerEntityRenderer(ModEntities.THAUMIC_SLIME.get(), ThaumicSlimeRenderer::new);
-        event.registerEntityRenderer(ModEntities.EMBER.get(), EmberRenderer::new);
-        event.registerEntityRenderer(ModEntities.SHOCK_ORB.get(), ShockOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.GOLEM_ORB.get(), GolemOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.EXPLOSIVE_ORB.get(), ExplosiveOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRIMAL_ORB.get(), PrimalOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.FROST_SHARD.get(), FrostShardRenderer::new);
-        event.registerEntityRenderer(ModEntities.PECH_BLAST.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.ALUMENTUM_PROJECTILE.get(), AlumentumRenderer::new);
-        event.registerEntityRenderer(ModEntities.BOTTLE_TAINT.get(), BottleTaintRenderer::new);
-        event.registerEntityRenderer(ModEntities.FALLING_TAINT.get(), FallingTaintRenderer::new);
-        event.registerEntityRenderer(ModEntities.DART.get(), DartRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
-        event.registerEntityRenderer(ModEntities.MIND_SPIDER.get(), MindSpiderRenderer::new);
-        event.registerEntityRenderer(ModEntities.ELDRITCH_GUARDIAN.get(), EldritchGuardianRenderer::new);
-        event.registerEntityRenderer(ModEntities.ELDRITCH_CRAB.get(), EldritchCrabRenderer::new);
-        event.registerEntityRenderer(ModEntities.CULTIST_KNIGHT.get(), CultistKnightRenderer::new);
-        event.registerEntityRenderer(ModEntities.CULTIST_CLERIC.get(), CultistClericRenderer::new);
-        event.registerEntityRenderer(ModEntities.ELDRITCH_ORB.get(), EldritchOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.TAINT_SPIDER.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.SPIDER, 0.3F));
-        event.registerEntityRenderer(ModEntities.TAINTACLE.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.TENTACLE, 0.5F));
-        event.registerEntityRenderer(ModEntities.TAINTACLE_TINY.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.TENTACLE_TINY, 0.2F));
-        event.registerEntityRenderer(ModEntities.TAINT_SPORE.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.SPORE, 0.3F));
-        event.registerEntityRenderer(ModEntities.TAINT_SPORE_SWARMER.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.SWARMER, 0.7F));
-        event.registerEntityRenderer(ModEntities.TAINT_SWARM.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.TAINTED_CHICKEN.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.CHICKEN, 0.3F));
-        event.registerEntityRenderer(ModEntities.TAINTED_COW.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.COW, 0.7F));
-        event.registerEntityRenderer(ModEntities.TAINTED_CREEPER.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.CREEPER, 0.5F));
-        event.registerEntityRenderer(ModEntities.TAINTED_PIG.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.PIG, 0.7F));
-        event.registerEntityRenderer(ModEntities.TAINTED_SHEEP.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.SHEEP, 0.7F));
-        event.registerEntityRenderer(ModEntities.TAINTED_VILLAGER.get(), TaintMobRenderer.provider(TaintEntityModel.Kind.VILLAGER, 0.5F));
-        event.registerBlockEntityRenderer(ModBlockEntities.ETHEREAL_BLOOM.get(), EtherealBloomRenderer::new);
-    }
+    public static void register() {
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.FIREBAT.getId(), FireBatRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BRAINY_ZOMBIE.getId(), BrainyZombieRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GIANT_BRAINY_ZOMBIE.getId(), GiantBrainyZombieRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.INHABITED_ZOMBIE.getId(), InhabitedZombieRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PECH.getId(), PechRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.WISP.getId(), WispRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.THAUMIC_SLIME.getId(), ThaumicSlimeRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.EMBER.getId(), EmberRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.SHOCK_ORB.getId(), ShockOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GOLEM_ORB.getId(), GolemOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ASPECT_ORB.getId(), AspectOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.EXPLOSIVE_ORB.getId(), ExplosiveOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PRIMAL_ORB.getId(), PrimalOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.FROST_SHARD.getId(), FrostShardRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PECH_BLAST.getId(), NoopRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ALUMENTUM_PROJECTILE.getId(), AlumentumRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.BOTTLE_TAINT.getId(), BottleTaintRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.FALLING_TAINT.getId(), FallingTaintRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.DART.getId(), DartRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.PRIMAL_ARROW.getId(), PrimalArrowRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.MIND_SPIDER.getId(), thaumcraft.client.render.entity.eldritch.MindSpiderRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ELDRITCH_GUARDIAN.getId(), thaumcraft.client.render.entity.eldritch.EldritchGuardianRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ELDRITCH_CRAB.getId(), thaumcraft.client.render.entity.eldritch.EldritchCrabRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CULTIST_KNIGHT.getId(), CultistKnightRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.CULTIST_CLERIC.getId(), CultistClericRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.ELDRITCH_ORB.getId(), thaumcraft.client.render.entity.eldritch.EldritchOrbRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINT_SPIDER.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.SPIDER, 0.3F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTACLE.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.TENTACLE, 0.5F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTACLE_TINY.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.TENTACLE_TINY, 0.2F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINT_SPORE.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.SPORE, 0.3F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINT_SPORE_SWARMER.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.SWARMER, 0.7F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINT_SWARM.getId(), NoopRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_CHICKEN.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.CHICKEN, 0.3F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_COW.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.COW, 0.7F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_CREEPER.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.CREEPER, 0.5F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_PIG.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.PIG, 0.7F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_SHEEP.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.SHEEP, 0.7F));
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TAINTED_VILLAGER.getId(), thaumcraft.client.render.entity.taint.TaintMobRenderer.provider(thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.VILLAGER, 0.5F));
 
-    @SubscribeEvent
-    static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(FireBatModel.LAYER, FireBatModel::createBodyLayer);
-        event.registerLayerDefinition(PechModel.LAYER, PechModel::createBodyLayer);
-        event.registerLayerDefinition(EldritchGuardianModel.LAYER, EldritchGuardianModel::createBodyLayer);
-        event.registerLayerDefinition(EldritchCrabModel.LAYER, EldritchCrabModel::createBodyLayer);
-        for (TaintEntityModel.Kind kind : TaintEntityModel.Kind.values()) {
-            event.registerLayerDefinition(kind.layer(), () -> TaintEntityModel.createLayer(kind));
+        ModelLayerRegistry.registerModelLayer(FireBatModel.LAYER, FireBatModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(thaumcraft.client.render.entity.PechModel.LAYER, thaumcraft.client.render.entity.PechModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(thaumcraft.client.render.entity.eldritch.EldritchGuardianModel.LAYER, thaumcraft.client.render.entity.eldritch.EldritchGuardianModel::createBodyLayer);
+        ModelLayerRegistry.registerModelLayer(thaumcraft.client.render.entity.eldritch.EldritchCrabModel.LAYER, thaumcraft.client.render.entity.eldritch.EldritchCrabModel::createBodyLayer);
+        for (var kind : thaumcraft.client.render.entity.taint.TaintEntityModel.Kind.values()) {
+            ModelLayerRegistry.registerModelLayer(kind.layer(), () -> thaumcraft.client.render.entity.taint.TaintEntityModel.createLayer(kind));
         }
-        event.registerLayerDefinition(TaintSheepFurModel.LAYER, TaintSheepFurModel::createLayer);
-        event.registerLayerDefinition(TaintSwarmerSporeModel.LAYER, TaintSwarmerSporeModel::createLayer);
+        ModelLayerRegistry.registerModelLayer(thaumcraft.client.render.entity.taint.TaintSheepFurModel.LAYER, thaumcraft.client.render.entity.taint.TaintSheepFurModel::createLayer);
+        ModelLayerRegistry.registerModelLayer(thaumcraft.client.render.entity.taint.TaintSwarmerSporeModel.LAYER, thaumcraft.client.render.entity.taint.TaintSwarmerSporeModel::createLayer);
     }
-
 }
