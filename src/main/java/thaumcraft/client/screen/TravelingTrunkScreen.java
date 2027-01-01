@@ -8,10 +8,7 @@ import thaumcraft.client.platform.GuiBlit;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.entity.golem.TravelingTrunk;
 import thaumcraft.menu.TravelingTrunkMenu;
@@ -83,17 +80,16 @@ public final class TravelingTrunkScreen extends AbstractContainerScreen<Travelin
         return x >= left && y >= top && x < left + width && y < top + height;
     }
 
-    @EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
     public static final class TrunkLifecycle {
         private TrunkLifecycle() {
         }
 
-        @SubscribeEvent
-        static void tick(ClientTickEvent.Post event) {
-            var minecraft = net.minecraft.client.Minecraft.getInstance();
-            if (minecraft.gui.screen() instanceof TravelingTrunkScreen screen && screen.trunk != null && !screen.trunk.isAlive()) {
-                if (minecraft.player != null) minecraft.player.closeContainer();
-            }
+        public static void register() {
+            ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
+                if (minecraft.gui.screen() instanceof TravelingTrunkScreen screen && screen.trunk != null && !screen.trunk.isAlive()) {
+                    if (minecraft.player != null) minecraft.player.closeContainer();
+                }
+            });
         }
     }
 }
