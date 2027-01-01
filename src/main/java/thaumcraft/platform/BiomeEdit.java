@@ -36,7 +36,7 @@ public final class BiomeEdit {
         int quartZ = QuartPos.fromBlock(pos.getZ());
         boolean changed = false;
         int minY = QuartPos.fromBlock(chunk.getMinY());
-        int maxY = QuartPos.fromBlock(chunk.getMinBuildHeight() + chunk.getHeight());
+        int maxY = QuartPos.fromBlock(chunk.getMinY() + chunk.getHeight());
         for (int y = minY; y < maxY; y++) {
             if (!chunk.getBiome(quartX, y, quartZ).is(biome)) {
                 changed = true;
