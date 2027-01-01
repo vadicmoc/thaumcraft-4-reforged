@@ -22,7 +22,7 @@ public class VoidAxeItem extends Item implements Repairable, WarpingGear {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
+    public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, Entity owner, int slot, boolean selected) {
         SelfRepair.tick(stack, owner);
     }
 
@@ -31,7 +31,6 @@ public class VoidAxeItem extends Item implements Repairable, WarpingGear {
         return WARP;
     }
 
-    @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         if (entity instanceof LivingEntity target) {
             SelfRepair.applyEffect(target, player, new MobEffectInstance(MobEffects.WEAKNESS, 80));
