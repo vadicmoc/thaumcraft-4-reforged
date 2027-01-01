@@ -7,7 +7,6 @@
     "AvatarRendererMixin",
     "FirstPersonHandsAndItemsRendererMixin",
     "AbstractContainerScreenAccessor",
-    "ClientPacketListenerMixin",
     "EntityRenderDispatcherAccessor"
   ],
   "injectors": {
