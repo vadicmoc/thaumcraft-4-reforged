@@ -12,7 +12,8 @@
     "ResultSlotMixin",
     "MobMixin",
     "LivingEntityAccessor",
-    "ServerGamePacketListenerAccessor"
+    "ServerGamePacketListenerAccessor",
+    "StructureTemplatePoolAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
