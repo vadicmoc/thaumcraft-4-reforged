@@ -4,11 +4,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectHelper;
 import thaumcraft.aspect.AspectList;
@@ -17,7 +14,6 @@ import thaumcraft.item.armor.HoverHarnessItem;
 import thaumcraft.registry.ModEnchantments;
 import thaumcraft.wand.WandManager;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class RepairEvents {
     private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
@@ -44,9 +40,16 @@ public final class RepairEvents {
         }
     }
 
-    @SubscribeEvent
-    static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 40 != 0 || player.isCreative()) {
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                onPlayerTick(player);
+            }
+        });
+    }
+
+    private static void onPlayerTick(ServerPlayer player) {
+        if (player.tickCount % 40 != 0 || player.isCreative()) {
             return;
         }
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
