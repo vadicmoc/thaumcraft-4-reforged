@@ -30,7 +30,7 @@ public class DeconstructionTableMenu extends AbstractContainerMenu {
         super(ModMenus.DECONSTRUCTION_TABLE.get(), containerId);
         this.pos = pos;
         this.table = inventory.player.level().getBlockEntity(pos) instanceof DeconstructionTableBlockEntity entity ? entity : null;
-        Container container = table != null ? table : new SimpleContainer(1);
+        Container container = table != null && !inventory.player.level().isClientSide() ? table : new SimpleContainer(1);
         this.data = table != null && !inventory.player.level().isClientSide() ? serverData(table) : new SimpleContainerData(2);
         addSlot(new SlotLimitedHasAspects(container, 0, 64, 16));
         for (int row = 0; row < 3; row++) {
