@@ -114,9 +114,9 @@ public class PrimalOrb extends ThrowableProjectile {
             double dz = (target.getZ() - this.getZ()) / best;
             double pull = 0.2;
             this.setDeltaMovement(
-                Mth.clamp((float) (this.getDeltaMovement().x + dx * pull), -0.2F, 0.2F),
-                Mth.clamp((float) (this.getDeltaMovement().y + dy * pull), -0.2F, 0.2F),
-                Mth.clamp((float) (this.getDeltaMovement().z + dz * pull), -0.2F, 0.2F)
+                Math.clamp((float) (this.getDeltaMovement().x + dx * pull), -0.2F, 0.2F),
+                Math.clamp((float) (this.getDeltaMovement().y + dy * pull), -0.2F, 0.2F),
+                Math.clamp((float) (this.getDeltaMovement().z + dz * pull), -0.2F, 0.2F)
             );
         }
     }
