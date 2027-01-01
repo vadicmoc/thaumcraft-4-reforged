@@ -118,8 +118,8 @@ public class TaintedVillager extends TaintedAnimalMonster {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         this.dropTaintResource(level, 2, 0.5F);
         int looting = source.getEntity() instanceof net.minecraft.world.entity.LivingEntity killer
-            ? killer.getMainHandItem().getEnchantmentLevel(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
-                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING))
+            ? net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING), killer.getMainHandItem())
             : 0;
         if (level.getRandom().nextInt(13) < 1 + looting) {
             this.spawnAtLocation(level, thaumcraft.registry.ModItems.GOLD_COIN.get());
