@@ -298,6 +298,6 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     private void playClick() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.CAMERACLACK.get(), 1.0F, 0.4F));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.CAMERACLACK.get()), 1.0F, 0.4F));
     }
 }
