@@ -9,17 +9,13 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 import terrablender.api.Regions;
 import thaumcraft.StartupConfig;
 import thaumcraft.Thaumcraft;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
-public final class ThaumcraftRegions {
+public final class ThaumcraftRegions implements terrablender.api.TerraBlenderApi {
     private static final ResourceKey<Biome> MAGICAL_FOREST = key("magical_forest");
     private static final ResourceKey<Biome> TAINTED_LAND = key("tainted_land");
 
@@ -51,13 +47,11 @@ public final class ThaumcraftRegions {
         }
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            Regions.register(new ReplacingRegion("magical_forest", StartupConfig.magicalForestWeight(), MAGICAL_FOREST, Biomes.FOREST, Biomes.BIRCH_FOREST));
-            if (StartupConfig.genTaint()) {
-                Regions.register(new ReplacingRegion("tainted_land", StartupConfig.taintWeight(), TAINTED_LAND, Biomes.PLAINS));
-            }
-        });
+    @Override
+    public void onTerraBlenderInitialized() {
+        Regions.register(new ReplacingRegion("magical_forest", StartupConfig.magicalForestWeight(), MAGICAL_FOREST, Biomes.FOREST, Biomes.BIRCH_FOREST));
+        if (StartupConfig.genTaint()) {
+            Regions.register(new ReplacingRegion("tainted_land", StartupConfig.taintWeight(), TAINTED_LAND, Biomes.PLAINS));
+        }
     }
 }
