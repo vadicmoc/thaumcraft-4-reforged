@@ -95,7 +95,7 @@ public final class ModEntities {
     public static final RegistryEntry<EntityType<EldritchGuardian>> ELDRITCH_GUARDIAN = mob("eldritch_guardian", EldritchGuardian::new, 0.8F, 2.25F, 8, 3, false, thaumcraft.entity.monster.EldritchSpawnRules::checkGuardian, 2.1F);
     public static final RegistryEntry<EntityType<thaumcraft.entity.golem.GolemBase>> GOLEM = register("golem", thaumcraft.entity.golem.GolemBase::new, MobCategory.MISC, EntityType.Builder.of(thaumcraft.entity.golem.GolemBase::new, MobCategory.MISC).sized(0.4F, 0.95F).clientTrackingRange(4).updateInterval(3));
     public static final RegistryEntry<EntityType<thaumcraft.entity.golem.TravelingTrunk>> TRAVELING_TRUNK = register("traveling_trunk", thaumcraft.entity.golem.TravelingTrunk::new, MobCategory.MISC, EntityType.Builder.of(thaumcraft.entity.golem.TravelingTrunk::new, MobCategory.MISC).sized(0.8F, 0.8F).fireImmune().clientTrackingRange(4).updateInterval(3));
-    public static final RegistryEntry<EntityType<thaumcraft.entity.golem.GolemBobber>> GOLEM_BOBBER = register("golem_bobber", thaumcraft.entity.golem.GolemBobber::new, MobCategory.MISC, EntityType.Builder.of(thaumcraft.entity.golem.GolemBobber::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(64));
+    public static final RegistryEntry<EntityType<thaumcraft.entity.golem.GolemBobber>> GOLEM_BOBBER = register("golem_bobber", thaumcraft.entity.golem.GolemBobber::new, MobCategory.MISC, EntityType.Builder.<thaumcraft.entity.golem.GolemBobber>of(thaumcraft.entity.golem.GolemBobber::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(64));
 
     private ModEntities() {
     }
