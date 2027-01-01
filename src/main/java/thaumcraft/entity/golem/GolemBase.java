@@ -201,7 +201,7 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
     public void updateCarried() {
         ItemStack display = getCarried().copy();
         if (display.isEmpty() && getCore() == 5) {
-            display = new ItemStack(fluidCarried.isEmpty() ? net.minecraft.world.item.Items.BUCKET : fluidCarried.getFluid().getBucket());
+            display = fluidCarried.isEmpty() ? new ItemStack(net.minecraft.world.item.Items.BUCKET) : fluidCarried.getFluid().getBucket().copy();
             if (display.isEmpty()) display = new ItemStack(net.minecraft.world.item.Items.BUCKET);
         }
         if (display.isEmpty() && getCore() == 6) {
