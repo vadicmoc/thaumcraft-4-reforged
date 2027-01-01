@@ -65,7 +65,6 @@ public class ThaumatoriumRenderer implements BlockEntityRenderer<ThaumatoriumBlo
         }
     }
 
-    @Override
     public AABB getRenderBoundingBox(ThaumatoriumBlockEntity entity) {
         return new AABB(entity.getBlockPos()).expandTowards(0.0, 1.0, 0.0).inflate(1.0);
     }
