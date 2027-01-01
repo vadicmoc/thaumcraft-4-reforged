@@ -40,15 +40,16 @@ public final class ThaumometerHandRenderer {
     private ThaumometerHandRenderer() {
     }
 
-    public static void render(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState hands, float swing, float equipProgress, PoseStack poseStack, SubmitNodeCollector collector, int light) {
+    public static void render(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState hands, float swing, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) return;
-        float hidden = ThaumometerEquip.hidden(equipProgress);
+        // Keep the thaumometer in its raised resting pose; vanilla equip height
+        // would otherwise lower it between scans.
         AvatarRenderState avatar = playerState.avatarRenderState;
 
         poseStack.pushPose();
-        applyEquipTransform(poseStack, swing, hidden, avatar != null && avatar.isUsingItem);
+        applyEquipTransform(poseStack, swing, avatar != null && avatar.isUsingItem);
 
         poseStack.pushPose();
         applyGripTransform(poseStack, hands.viewXRot - hands.xBob, hands.viewYRot - hands.yBob);
@@ -82,12 +83,12 @@ public final class ThaumometerHandRenderer {
         poseStack.popPose();
     }
 
-    static void applyEquipTransform(PoseStack poseStack, float swing, float hidden, boolean usingItem) {
+    static void applyEquipTransform(PoseStack poseStack, float swing, boolean usingItem) {
         float swingSqrt = Mth.sin(Mth.sqrt(swing) * Mth.PI);
         if (!usingItem) {
             poseStack.translate(-swingSqrt * 0.4F, Mth.sin(Mth.sqrt(swing) * Mth.PI * 2.0F) * 0.2F, -Mth.sin(swing * Mth.PI) * 0.2F);
         }
-        poseStack.translate(0.7F * 0.8F, -0.65F * 0.8F - hidden * 1.5F, -0.9F * 0.8F);
+        poseStack.translate(0.7F * 0.8F, -0.65F * 0.8F, -0.9F * 0.8F);
         poseStack.rotateDegrees(Axis.YP, 45.0F);
         poseStack.rotateDegrees(Axis.YP, -Mth.sin(swing * swing * Mth.PI) * 20.0F);
         poseStack.rotateDegrees(Axis.ZP, -swingSqrt * 20.0F);
