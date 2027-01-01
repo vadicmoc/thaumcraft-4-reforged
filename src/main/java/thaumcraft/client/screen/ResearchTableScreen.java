@@ -78,8 +78,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     private ResearchNote note() {
-        ResearchTableBlockEntity table = menu.table();
-        return table == null ? null : table.getNote();
+        return menu.getNote();
     }
 
     private boolean researcherOne() {
@@ -332,7 +331,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         }
         drawAspectTooltips(graphics, mouseX, mouseY);
         ResearchTableBlockEntity table = menu.table();
-        if (note != null && (table == null || !table.hasInk())) {
+        if (note != null && !menu.hasInk()) {
             Component first = Component.translatable("tile.researchtable.noink.0");
             Component second = Component.translatable("tile.researchtable.noink.1");
             int half = Math.max(font.width(first), font.width(second)) / 2;
