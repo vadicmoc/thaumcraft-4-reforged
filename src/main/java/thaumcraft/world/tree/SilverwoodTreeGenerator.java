@@ -89,7 +89,7 @@ public class SilverwoodTreeGenerator {
         int start = y + height - 5;
         int end = y + height + 3 + random.nextInt(3);
         for (int layerY = start; layerY <= end; layerY++) {
-            int centerY = Mth.clamp(layerY, y + height - 3, y + height);
+            int centerY = Math.clamp(layerY, y + height - 3, y + height);
             for (int leafX = x - 5; leafX <= x + 5; leafX++) {
                 for (int leafZ = z - 5; leafZ <= z + 5; leafZ++) {
                     double distanceX = leafX - x;
