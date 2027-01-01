@@ -271,7 +271,7 @@ public final class ThaumcraftCommand {
                         )
                 )
         );
-        dispatcher.register(Commands.literal("tc").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).redirect(root));
+        dispatcher.register(Commands.literal("tc").requires(source -> source.hasPermission(2)).redirect(root));
     }
 
     private static int researchList(CommandContext<CommandSourceStack> context) {
