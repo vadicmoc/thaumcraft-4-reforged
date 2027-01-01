@@ -2,6 +2,7 @@ package thaumcraft.platform.baubles;
 
 import java.util.ArrayList;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.server.level.ServerLevel;
@@ -55,6 +56,13 @@ public final class BaubleEvents {
                         bauble.onWornTick(stack, player);
                     }
                 }
+            }
+        });
+
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            boolean keepInventory = oldPlayer.level().getGameRules().get(GameRules.KEEP_INVENTORY);
+            if (alive || keepInventory) {
+                BaubleAttachments.copyToRespawnedPlayer(oldPlayer, newPlayer);
             }
         });
 
