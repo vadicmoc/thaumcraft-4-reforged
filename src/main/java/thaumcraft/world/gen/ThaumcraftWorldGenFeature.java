@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.tags.BiomeTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -107,7 +107,7 @@ public record ThaumcraftWorldGenFeature() implements Feature {
         int z = chunkZ * 16 + random.nextInt(16);
         int y = height(level, x, z);
         Holder<Biome> biome = level.getBiome(new BlockPos(x, y, z));
-        boolean sandy = biome.is(BiomeTags.IS_DESERT) || biome.is(BiomeTags.IS_BADLANDS);
+        boolean sandy = biome.is(ConventionalBiomeTags.IS_DESERT) || biome.is(ConventionalBiomeTags.IS_BADLANDS);
         if (sandy && biome.value().getBaseTemperature() > 1.0F && random.nextInt(30) == 0) {
             generateFlowers(level, random, x, y, z, ModBlocks.CINDERPEARL.get().defaultBlockState());
         }
