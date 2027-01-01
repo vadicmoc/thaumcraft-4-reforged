@@ -109,16 +109,19 @@ public class BannerBlock extends Block implements EntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        return InteractionResult.PASS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide() && player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof BannerBlockEntity banner && banner.getColor() >= 0) {
-            banner.setAspect(null);
-            banner.sync();
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
+        if (player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof BannerBlockEntity banner && banner.getColor() >= 0 && banner.getAspect() != null) {
+            if (!level.isClientSide()) {
+                banner.setAspect(null);
+                banner.sync();
+                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.PASS;
     }
 }
