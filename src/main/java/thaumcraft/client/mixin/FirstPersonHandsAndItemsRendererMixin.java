@@ -32,7 +32,7 @@ public abstract class FirstPersonHandsAndItemsRendererMixin {
         if (hand != InteractionHand.MAIN_HAND || !itemStack.is(ModItems.THAUMOMETER.get())) {
             return;
         }
-        ThaumometerHandRenderer.render(playerState, hands, attack, 1.0F - inverseArmHeight, poseStack, collector, lightCoords);
+        ThaumometerHandRenderer.render(playerState, hands, attack, poseStack, collector, lightCoords);
         callbackInfo.cancel();
     }
 }
