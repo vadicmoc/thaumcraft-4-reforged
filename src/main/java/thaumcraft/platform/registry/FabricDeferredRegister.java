@@ -89,6 +89,10 @@ public class FabricDeferredRegister<T> {
             return registerBlock(path, factory, UnaryOperator.identity());
         }
 
+        public PendingRegistryEntry<Block> registerSimpleBlock(String path, UnaryOperator<BlockBehaviour.Properties> properties) {
+            return registerBlock(path, Block::new, properties);
+        }
+
         private String namespace() {
             return namespaceValue();
         }
