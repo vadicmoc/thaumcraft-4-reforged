@@ -2,8 +2,7 @@ package thaumcraft.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.core.WritableRegistry;
+import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.fx.ClientFx;
 import thaumcraft.client.research.ResearchBrowserScreen;
@@ -36,19 +35,17 @@ public final class ThaumcraftClient implements ClientModInitializer {
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
         ThaumometerClient.register();
 
-        WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> screens =
-            (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
-        MenuScreens.register(screens, ModMenus.RESEARCH_TABLE.get(), ResearchTableScreen::new);
-        MenuScreens.register(screens, ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
-        MenuScreens.register(screens, ModMenus.DECONSTRUCTION_TABLE.get(), DeconstructionTableScreen::new);
-        MenuScreens.register(screens, ModMenus.ALCHEMICAL_FURNACE.get(), AlchemicalFurnaceScreen::new);
-        MenuScreens.register(screens, ModMenus.THAUMATORIUM.get(), ThaumatoriumScreen::new);
-        MenuScreens.register(screens, ModMenus.FOCAL_MANIPULATOR.get(), FocalManipulatorScreen::new);
-        MenuScreens.register(screens, ModMenus.FOCUS_POUCH.get(), FocusPouchScreen::new);
-        MenuScreens.register(screens, ModMenus.HOVER_HARNESS.get(), HoverHarnessScreen::new);
-        MenuScreens.register(screens, ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
-        MenuScreens.register(screens, ModMenus.ARCANE_SPA.get(), ArcaneSpaScreen::new);
-        MenuScreens.register(screens, ModMenus.PECH_TRADE.get(), PechTradeScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("research_table"), ResearchTableScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_workbench"), ArcaneWorkbenchScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("deconstruction_table"), DeconstructionTableScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("alchemical_furnace"), AlchemicalFurnaceScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("thaumatorium"), ThaumatoriumScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("focal_manipulator"), FocalManipulatorScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("focus_pouch"), FocusPouchScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("hover_harness"), HoverHarnessScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_bore"), ArcaneBoreScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("arcane_spa"), ArcaneSpaScreen::new);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("pech_trade"), PechTradeScreen::new);
 
     }
 
