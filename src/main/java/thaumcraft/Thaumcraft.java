@@ -113,6 +113,9 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.command.ThaumcraftCommand.register();
         thaumcraft.command.OuterLandsCommand.register();
         thaumcraft.world.dim.MazeHandler.register();
+        thaumcraft.eldritch.EldritchWandTriggers.register();
+        thaumcraft.wand.focus.BlockSwapper.register();
+        thaumcraft.world.village.VillageStructures.register();
     }
 
     public static Identifier id(String path) {
