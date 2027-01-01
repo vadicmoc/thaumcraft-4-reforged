@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -100,12 +100,12 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<PurifyingFluidBlock> PURIFYING_FLUID = BLOCKS.registerBlock(
         "purifying_fluid",
         properties -> new PurifyingFluidBlock(ModFluids.PURIFYING_FLUID.get(), properties),
-        properties -> properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 10).noLootTable().liquid().sound(SoundType.EMPTY)
+        properties -> properties.mapColor(MapColor.WATER).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 10).noLootTable().liquid().sound(BlockSoundSets.EMPTY)
     );
     public static final PendingRegistryEntry<LiquidDeathBlock> LIQUID_DEATH = BLOCKS.registerBlock(
         "liquid_death",
         properties -> new LiquidDeathBlock(ModFluids.LIQUID_DEATH.get(), properties),
-        properties -> properties.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 8).noLootTable().liquid().sound(SoundType.EMPTY)
+        properties -> properties.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F).pushReaction(PushReaction.POPPED).lightLevel(state -> 8).noLootTable().liquid().sound(BlockSoundSets.EMPTY)
     );
 
     public static final String[] CANDLE_COLORS = {
@@ -186,22 +186,22 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<TaintBlock> CRUSTED_TAINT = withItem(BLOCKS.registerBlock(
         "crusted_taint",
         properties -> new TaintBlock(TaintBlock.Kind.CRUST, properties),
-        properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(1.75F, 6.0F).sound(SoundType.GRAVEL)
+        properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(1.75F, 6.0F).sound(thaumcraft.taint.TaintBlock.GORE_SOUND)
     ));
     public static final PendingRegistryEntry<TaintBlock> TAINTED_SOIL = withItem(BLOCKS.registerBlock(
         "tainted_soil",
         properties -> new TaintBlock(TaintBlock.Kind.SOIL, properties),
-        properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).sound(SoundType.GRAVEL)
+        properties -> properties.mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 6.0F).sound(BlockSoundSets.GRAVEL)
     ));
     public static final PendingRegistryEntry<TaintBlock> FLESH_BLOCK = withItem(BLOCKS.registerBlock(
         "flesh_block",
         properties -> new TaintBlock(TaintBlock.Kind.FLESH, properties),
-        properties -> properties.mapColor(MapColor.COLOR_RED).strength(0.2F, 6.0F).sound(SoundType.SLIME_BLOCK)
+        properties -> properties.mapColor(MapColor.COLOR_RED).strength(0.2F, 6.0F).sound(thaumcraft.taint.TaintBlock.GORE_SOUND)
     ));
     public static final PendingRegistryEntry<TaintFibresBlock> FIBROUS_TAINT = withItem(BLOCKS.registerBlock(
         "fibrous_taint",
         properties -> new TaintFibresBlock(TaintFibresBlock.Kind.FIBRES, properties),
-        properties -> plant(properties).strength(1.0F, 3.0F)
+        properties -> plant(properties).strength(1.0F, 3.0F).sound(thaumcraft.taint.TaintBlock.GORE_SOUND)
     ));
     public static final PendingRegistryEntry<TaintFibresBlock> TAINTED_GRASS = withItem(BLOCKS.registerBlock(
         "tainted_grass",
@@ -211,7 +211,7 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<TaintFibresBlock> TAINTED_PLANT = withItem(BLOCKS.registerBlock(
         "tainted_plant",
         properties -> new TaintFibresBlock(TaintFibresBlock.Kind.PLANT, properties),
-        properties -> plant(properties).strength(1.0F, 3.0F).lightLevel(state -> 8)
+        properties -> plant(properties).strength(1.0F, 3.0F).lightLevel(state -> 8).sound(thaumcraft.taint.TaintBlock.GORE_SOUND)
     ));
     public static final PendingRegistryEntry<TaintFibresBlock> SPORE_STALK = withItem(BLOCKS.registerBlock(
         "spore_stalk",
@@ -221,7 +221,7 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<TaintFibresBlock> MATURE_SPORE_STALK = withItem(BLOCKS.registerBlock(
         "mature_spore_stalk",
         properties -> new TaintFibresBlock(TaintFibresBlock.Kind.MATURE_STALK, properties),
-        properties -> plant(properties).strength(1.0F, 3.0F).lightLevel(state -> 10)
+        properties -> plant(properties).strength(1.0F, 3.0F).lightLevel(state -> 10).sound(thaumcraft.taint.TaintBlock.GORE_SOUND)
     ));
 
     public static final PendingRegistryEntry<ManaPodBlock> MANA_POD = BLOCKS.registerBlock(
@@ -230,7 +230,7 @@ public final class ModBlocks {
         properties -> properties
             .mapColor(MapColor.PLANT)
             .strength(0.5F)
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .randomTicks()
             .noOcclusion()
             .pushReaction(PushReaction.POPPED)
@@ -259,11 +259,11 @@ public final class ModBlocks {
     ));
     public static final PendingRegistryEntry<Block> THAUMIUM_BLOCK = withItem(BLOCKS.registerSimpleBlock(
         "thaumium_block",
-        properties -> rock(properties, 4.0F, 20.0F).mapColor(MapColor.COLOR_PURPLE).sound(SoundType.METAL)
+        properties -> rock(properties, 4.0F, 20.0F).mapColor(MapColor.COLOR_PURPLE).sound(BlockSoundSets.METAL)
     ));
     public static final PendingRegistryEntry<Block> TALLOW_BLOCK = withItem(BLOCKS.registerSimpleBlock(
         "tallow_block",
-        properties -> rock(properties, 2.0F, 10.0F).mapColor(MapColor.TERRACOTTA_WHITE).sound(SoundType.WOOL)
+        properties -> rock(properties, 2.0F, 10.0F).mapColor(MapColor.TERRACOTTA_WHITE).sound(BlockSoundSets.WOOL)
     ));
     public static final PendingRegistryEntry<Block> ARCANE_STONE = withItem(BLOCKS.registerSimpleBlock("arcane_stone", properties -> rock(properties, 4.0F, 20.0F)));
     public static final PendingRegistryEntry<Block> ARCANE_STONE_BRICKS = withItem(BLOCKS.registerSimpleBlock("arcane_stone_bricks", properties -> rock(properties, 4.0F, 20.0F)));
@@ -401,7 +401,7 @@ public final class ModBlocks {
             .mapColor(MapColor.METAL)
             .requiresCorrectToolForDrops()
             .strength(3.0F, 17.0F)
-            .sound(SoundType.METAL)
+            .sound(BlockSoundSets.METAL)
             .noOcclusion()
             .lightLevel(state -> state.getValue(VisRelayBlock.CONNECTED) ? 10 : 2)
     ));
@@ -411,7 +411,7 @@ public final class ModBlocks {
         properties -> properties
             .mapColor(MapColor.NONE)
             .strength(0.3F)
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .noOcclusion()
             .lightLevel(state -> 11)
     );
@@ -518,7 +518,7 @@ public final class ModBlocks {
             .noLootTable()
             .randomTicks()
             .lightLevel(state -> state.getValue(FluxBlock.LEVEL) * 7 / 8)
-            .sound(SoundType.SLIME_BLOCK)
+            .sound(BlockSoundSets.SLIME_BLOCK)
             .pushReaction(PushReaction.POPPED)
     ));
     public static final PendingRegistryEntry<FocalManipulatorBlock> FOCAL_MANIPULATOR = withItem(BLOCKS.registerBlock(
@@ -534,7 +534,7 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<WardedBlock> WARDED_BLOCK = BLOCKS.registerBlock(
         "warded_block",
         WardedBlock::new,
-        properties -> properties.mapColor(MapColor.STONE).sound(SoundType.STONE).strength(-1.0F, 999.0F).noLootTable().isValidSpawn(Blocks::never).pushReaction(PushReaction.IMMOVEABLE)
+        properties -> properties.mapColor(MapColor.STONE).sound(BlockSoundSets.STONE).strength(-1.0F, 999.0F).noLootTable().isValidSpawn(Blocks::never).pushReaction(PushReaction.IMMOVEABLE)
     );
     public static final PendingRegistryEntry<FluxScrubberBlock> FLUX_SCRUBBER = withItem(BLOCKS.registerBlock(
         "flux_scrubber",
@@ -587,12 +587,12 @@ public final class ModBlocks {
     public static final PendingRegistryEntry<WardedGlassBlock> WARDED_GLASS = withItem(BLOCKS.registerBlock(
         "warded_glass",
         WardedGlassBlock::new,
-        properties -> properties.mapColor(MapColor.NONE).strength(-1.0F, 999.0F).sound(SoundType.STONE).noOcclusion()
+        properties -> properties.mapColor(MapColor.NONE).strength(-1.0F, 999.0F).sound(BlockSoundSets.STONE).noOcclusion()
     ));
     public static final PendingRegistryEntry<ArcaneDoorBlock> ARCANE_DOOR = BLOCKS.registerBlock(
         "arcane_door",
         ArcaneDoorBlock::new,
-        properties -> properties.mapColor(MapColor.METAL).strength(-1.0F, 999.0F).sound(SoundType.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
+        properties -> properties.mapColor(MapColor.METAL).strength(-1.0F, 999.0F).sound(BlockSoundSets.METAL).noOcclusion().pushReaction(PushReaction.IMMOVEABLE)
     );
     public static final PendingRegistryEntry<ArcaneDoorItem> ARCANE_DOOR_ITEM = ModItems.ITEMS.registerItem(
         "arcane_door",
@@ -606,7 +606,7 @@ public final class ModBlocks {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(-1.0F, 999.0F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .noCollision()
             .pushReaction(PushReaction.POPPED)
     ));
@@ -740,7 +740,7 @@ public final class ModBlocks {
                     .noCollision()
                     .noOcclusion()
                     .strength(0.1F)
-                    .sound(SoundType.WOOL)
+                    .sound(BlockSoundSets.WOOL)
                     .lightLevel(state -> 14)
                     .pushReaction(PushReaction.POPPED)
             )));
@@ -761,7 +761,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties metal(BlockBehaviour.Properties properties, float hardness, float resistance) {
-        return properties.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(hardness, resistance).sound(SoundType.METAL);
+        return properties.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(hardness, resistance).sound(BlockSoundSets.METAL);
     }
 
     private static BlockBehaviour.Properties metalDevice(BlockBehaviour.Properties properties) {
@@ -773,7 +773,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties jar(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 9)
+        return properties.mapColor(MapColor.NONE).strength(0.3F).sound(BlockSoundSets.GLASS).noOcclusion().lightLevel(state -> 9)
             .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos, box) -> false);
     }
 
@@ -782,7 +782,7 @@ public final class ModBlocks {
             .mapColor(MapColor.WOOD)
             .instrument(NoteBlockInstrument.BASS)
             .strength(2.5F)
-            .sound(SoundType.WOOD)
+            .sound(BlockSoundSets.WOOD)
             .noOcclusion()
             .ignitedByLava();
     }
@@ -820,7 +820,7 @@ public final class ModBlocks {
             .instrument(NoteBlockInstrument.BASEDRUM)
             .requiresCorrectToolForDrops()
             .strength(hardness, resistance)
-            .sound(SoundType.STONE);
+            .sound(BlockSoundSets.STONE);
     }
 
     private static BlockBehaviour.Properties noSpawn(BlockBehaviour.Properties properties) {
@@ -841,7 +841,7 @@ public final class ModBlocks {
             .noCollision()
             .noOcclusion()
             .strength(2.0F, 200.0F)
-            .sound(SoundType.WOOL)
+            .sound(BlockSoundSets.WOOL)
             .lightLevel(state -> 8)
             .randomTicks()
             .pushReaction(PushReaction.IMMOVEABLE)
@@ -855,7 +855,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties wood(BlockBehaviour.Properties properties, float hardness, float resistance) {
-        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(hardness, resistance).sound(SoundType.WOOD);
+        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(hardness, resistance).sound(BlockSoundSets.WOOD);
     }
 
     private static BlockBehaviour.Properties planks(BlockBehaviour.Properties properties) {
@@ -863,7 +863,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties log(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(SoundType.WOOD);
+        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F).sound(BlockSoundSets.WOOD);
     }
 
     private static BlockBehaviour.Properties leaves(BlockBehaviour.Properties properties) {
@@ -871,7 +871,7 @@ public final class ModBlocks {
             .mapColor(MapColor.PLANT)
             .strength(0.2F)
             .randomTicks()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .noOcclusion()
             .isSuffocating((state, level, pos) -> false)
             .isViewBlocking((state, level, pos, box) -> false)
@@ -884,7 +884,7 @@ public final class ModBlocks {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .sound(SoundType.GRASS)
+            .sound(BlockSoundSets.GRASS)
             .offsetType(BlockBehaviour.OffsetType.NONE)
             .pushReaction(PushReaction.POPPED);
     }
