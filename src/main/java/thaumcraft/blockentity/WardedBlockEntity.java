@@ -7,14 +7,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.registry.ModBlockEntities;
 
-public class WardedBlockEntity extends TcBlockEntity {
-    public static final ModelProperty<BlockState> DISGUISE = new ModelProperty<>();
-
+public class WardedBlockEntity extends TcBlockEntity implements net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity {
     private BlockState disguise = Blocks.STONE.defaultBlockState();
     private byte light;
     private @Nullable UUID owner;
@@ -28,6 +24,9 @@ public class WardedBlockEntity extends TcBlockEntity {
         this.light = (byte) light;
         this.owner = owner;
         sync();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
+        }
     }
 
     public BlockState getDisguise() {
@@ -47,8 +46,8 @@ public class WardedBlockEntity extends TcBlockEntity {
     }
 
     @Override
-    public ModelData getModelData() {
-        return ModelData.builder().with(DISGUISE, disguise).build();
+    public Object getRenderData() {
+        return disguise;
     }
 
     @Override
@@ -59,7 +58,6 @@ public class WardedBlockEntity extends TcBlockEntity {
         light = input.getByteOr("ll", (byte) 0);
         owner = input.read("owner", UUIDUtil.CODEC).orElse(null);
         if (level != null && level.isClientSide() && previous != disguise) {
-            requestModelDataUpdate();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
         }
     }
