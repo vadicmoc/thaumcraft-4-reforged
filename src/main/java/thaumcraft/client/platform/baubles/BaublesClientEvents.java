@@ -1,61 +1,51 @@
 package thaumcraft.client.platform.baubles;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ClientNetwork;
 import thaumcraft.platform.baubles.BaubleMenus;
 import thaumcraft.platform.baubles.OpenBaublesPayload;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class BaublesClientEvents {
     public static final KeyMapping OPEN_KEY = new KeyMapping("key.thaumcraft.baubles", InputConstants.KEY_B, KeyMapping.Category.INVENTORY);
 
     private BaublesClientEvents() {
     }
 
-    @SubscribeEvent
-    static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(BaubleMenus.EXPANDED.get(), BaublesScreen::new);
-    }
-
-    @SubscribeEvent
-    static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(OPEN_KEY);
-    }
-
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Post event) {
-        Minecraft minecraft = Minecraft.getInstance();
-        while (OPEN_KEY.consumeClick()) {
-            if (minecraft.player != null && minecraft.gui.screen() == null) {
-                ClientNetwork.sendToServer(new OpenBaublesPayload());
+    public static void register() {
+        KeyMappingHelper.registerKeyMapping(OPEN_KEY);
+        net.minecraft.core.Registry.register(
+            net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+            Thaumcraft.id("baubles"),
+            BaublesScreen::new
+        );
+        ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
+            while (OPEN_KEY.consumeClick()) {
+                if (minecraft.player != null && minecraft.gui.screen() == null) {
+                    ClientNetwork.sendToServer(new OpenBaublesPayload());
+                }
             }
-        }
-    }
-
-    @SubscribeEvent
-    static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (event.getScreen() instanceof InventoryScreen screen) {
-            event.addListener(new BaublesButton(screen, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
-        } else if (event.getScreen() instanceof BaublesScreen screen) {
-            event.addListener(new BaublesButton(screen, Component.translatable("button.thaumcraft.normal"), () -> {
-                Minecraft minecraft = Minecraft.getInstance();
-                minecraft.player.connection.send(new ServerboundContainerClosePacket(screen.getMenu().containerId));
-                minecraft.player.containerMenu = minecraft.player.inventoryMenu;
-                minecraft.gui.setScreen(new InventoryScreen(minecraft.player));
-            }));
-        }
+        });
+        ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+            if (screen instanceof InventoryScreen inventory) {
+                Screens.getWidgets(screen).add(new BaublesButton(inventory, Component.translatable("button.thaumcraft.baubles"), () -> ClientNetwork.sendToServer(new OpenBaublesPayload())));
+            } else if (screen instanceof BaublesScreen baubles) {
+                Screens.getWidgets(screen).add(new BaublesButton(baubles, Component.translatable("button.thaumcraft.normal"), () -> {
+                    Minecraft minecraft = Minecraft.getInstance();
+                    minecraft.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
+                    minecraft.player.containerMenu = minecraft.player.inventoryMenu;
+                    minecraft.setScreen(new InventoryScreen(minecraft.player));
+                }));
+            }
+        });
     }
 }
