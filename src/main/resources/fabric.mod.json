@@ -22,7 +22,11 @@
   "environment": "*",
   "accessWidener": "thaumcraft.accesswidener",
   "mixins": [
-    "thaumcraft.mixins.json"
+    "thaumcraft.mixins.json",
+    {
+      "config": "thaumcraft.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "entrypoints": {
     "main": [
