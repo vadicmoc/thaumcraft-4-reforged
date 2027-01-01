@@ -85,7 +85,7 @@ public class ElementalShovelItem extends Item implements Repairable, Architect {
     }
 
     private static void place(Level level, BlockPos target, BlockState state, ItemStack stack, Player player, InteractionHand hand) {
-        level.playSound(null, target, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 0.6F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+        level.playSound(null, target, state.getSounds(level).placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         level.setBlock(target, state, Block.UPDATE_ALL);
         stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
     }
