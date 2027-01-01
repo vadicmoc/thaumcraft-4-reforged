@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
@@ -47,7 +48,7 @@ public class WardedBlockModel implements BlockStateModel, FabricBlockStateModel 
     }
 
     @Override
-    public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@Nullable net.minecraft.core.Direction> cullTest) {
+    public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@Nullable Direction> cullTest) {
         BlockState disguise = disguise(level, pos);
         BlockStateModel model = model(disguise);
         ((FabricBlockStateModel) model).emitQuads(emitter, level, pos, disguise == null ? state : disguise, random, cullTest);
