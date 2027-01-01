@@ -61,6 +61,7 @@ public final class Thaumcraft implements ModInitializer {
         ModEffects.register();
         ModFluids.register();
         ModBlocks.register();
+        thaumcraft.platform.BlockFlammability.register();
         ModItems.register();
         ModBlockEntities.register();
         ModEntities.register();
