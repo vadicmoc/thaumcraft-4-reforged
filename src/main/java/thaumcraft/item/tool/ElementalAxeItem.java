@@ -104,7 +104,7 @@ public class ElementalAxeItem extends Item implements Repairable {
         BlockPos furthest = findFurthest(level, origin, block);
         boolean worked = ToolHarvest.destroyUnlessProtected(player, furthest, 10);
         ModNetwork.sendToNear(level, null, origin.getX(), origin.getY(), origin.getZ(), 32.0, new BlockBubbleFxPayload(origin, BUBBLE_COLOR));
-        level.playSound(null, origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, ModSounds.BUBBLE.value(), SoundSource.BLOCKS, 0.15F, 1.0F);
+        level.playSound(null, origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, ModSounds.BUBBLE.get(), SoundSource.BLOCKS, 0.15F, 1.0F);
         if (worked) {
             for (int offsetX = -3; offsetX <= 3; offsetX++) {
                 for (int offsetY = -3; offsetY <= 3; offsetY++) {
