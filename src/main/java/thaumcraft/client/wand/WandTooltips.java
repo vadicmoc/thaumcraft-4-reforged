@@ -9,32 +9,29 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandKeys;
 import thaumcraft.wand.Wands;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WandTooltips {
     private static final DecimalFormat FORMAT = new DecimalFormat("#######.##");
 
     private WandTooltips() {
     }
 
-    @SubscribeEvent
-    public static void onTooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItemStack();
+    public static void register() {
+        ItemTooltipCallback.EVENT.register(WandTooltips::onTooltip);
+    }
+
+    private static void onTooltip(ItemStack stack, ItemStack.TooltipContext tooltipContext, net.minecraft.world.item.TooltipFlag tooltipFlag, List<Component> lines) {
         if (!(stack.getItem() instanceof WandItem wand)) {
             return;
         }
-        Player player = event.getEntity();
+        Player player = net.minecraft.client.Minecraft.getInstance().player;
         boolean shift = Minecraft.getInstance().hasShiftDown();
-        List<Component> lines = event.getToolTip();
         List<Component> vis = new ArrayList<>();
         MutableComponent average = Component.empty();
         if (WandKeys.VIS.has(stack)) {
