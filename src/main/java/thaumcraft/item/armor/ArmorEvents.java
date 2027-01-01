@@ -178,7 +178,7 @@ public final class ArmorEvents {
 
     private static double defense(LivingEntity entity, EquipmentSlot slot) {
         double armor = 0.0;
-        for (var modifier : entity.getItemBySlot(slot).getAttributeModifiers().modifiers()) {
+        for (var modifier : entity.getItemBySlot(slot).getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY).modifiers()) {
             if (modifier.attribute().is(Attributes.ARMOR.unwrapKey().orElseThrow()) && modifier.slot().test(slot)) {
                 armor += modifier.modifier().amount();
             }
