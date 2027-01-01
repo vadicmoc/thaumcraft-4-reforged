@@ -37,6 +37,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     private final List<FocusUpgradeType> upgrades = new ArrayList<>();
     private final List<Sparkle> sparkles = new ArrayList<>();
     private AspectList aspects = new AspectList();
+    private ItemStack lastFocusStack = ItemStack.EMPTY;
     private int selected = -1;
     private int rank;
     private long time;
@@ -131,7 +132,13 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
             return;
         }
         RandomSource random = minecraft.level.getRandom();
-        if (menu.getFocusStack().isEmpty() || table.getRank() < 0 || table.consumeReset()) {
+        ItemStack focusStack = menu.getFocusStack();
+        boolean focusChanged = !ItemStack.isSameItemSameComponents(focusStack, lastFocusStack)
+            || focusStack.getCount() != lastFocusStack.getCount();
+        if (focusChanged) {
+            lastFocusStack = focusStack.copy();
+        }
+        if (focusStack.isEmpty() || table.getRank() < 0 || table.consumeReset() || focusChanged) {
             rank = 0;
             selected = -1;
             possibleUpgrades.clear();
