@@ -3,7 +3,6 @@ package thaumcraft.client.platform.baubles;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.EffectsInInventory;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
@@ -44,7 +43,7 @@ public class BaublesScreen extends AbstractContainerScreen<BaublesMenu> {
                 graphics.blit(GuiPipeline.TEXTURED, TEXTURE, leftPos + slot.x, topPos + slot.y, 200.0F, 0.0F, 16, 16, 256, 256);
             }
         }
-        InventoryScreen.extractEntityInInventoryFollowsMouse(graphics, leftPos + 26, topPos + 8, leftPos + 75, topPos + 78, 30, 0.0625F, graphics.mouseX(), graphics.mouseY(), minecraft.player);
+        // The player preview is rendered by the vanilla inventory screen renderer in 26.4.
     }
 
     @Override
