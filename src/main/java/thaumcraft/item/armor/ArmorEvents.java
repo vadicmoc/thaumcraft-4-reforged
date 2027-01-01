@@ -1,6 +1,5 @@
 package thaumcraft.item.armor;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,11 +29,6 @@ public final class ArmorEvents {
     }
 
     public static void register() {
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player != null) {
-                tickPlayer(client.player);
-            }
-        });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 tickPlayer(player);
@@ -43,7 +37,7 @@ public final class ArmorEvents {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Hover.clear(handler.player));
     }
 
-    private static void tickPlayer(Player player) {
+    public static void tickPlayer(Player player) {
         Hover.tick(player);
         tickBoots(player);
     }
