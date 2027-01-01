@@ -19,10 +19,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
@@ -34,7 +32,6 @@ import thaumcraft.registry.ModItems;
 import thaumcraft.research.ScanKind;
 import thaumcraft.research.ScanManager;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class ThaumometerHandRenderer {
     private static final DecimalFormat AMOUNT_FORMAT = new DecimalFormat("#######.##");
     private static final int NODE_TEXT_COLOR = 0xFFEEAE16;
@@ -43,27 +40,17 @@ public final class ThaumometerHandRenderer {
     private ThaumometerHandRenderer() {
     }
 
-    @SubscribeEvent
-    static void onRenderHand(RenderHandEvent event) {
+    public static void render(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState hands, float swing, float equipProgress, PoseStack poseStack, SubmitNodeCollector collector, int light) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        ItemStack stack = event.getItemStack();
-        if (event.getHand() != InteractionHand.MAIN_HAND || player == null || !stack.is(ModItems.THAUMOMETER.get())) {
-            return;
-        }
-        event.setCanceled(true);
-        PoseStack poseStack = event.getPoseStack();
-        SubmitNodeCollector collector = event.getSubmitNodeCollector();
-        int light = event.getPackedLight();
-        float swing = event.getSwingProgress();
-        float hidden = ThaumometerEquip.hidden(event.getEquipProgress());
-        AvatarRenderState avatar = event.getPlayerState().avatarRenderState;
+        if (player == null) return;
+        float hidden = ThaumometerEquip.hidden(equipProgress);
+        AvatarRenderState avatar = playerState.avatarRenderState;
 
         poseStack.pushPose();
         applyEquipTransform(poseStack, swing, hidden, avatar != null && avatar.isUsingItem);
 
         poseStack.pushPose();
-        var hands = event.getPlayerState().firstPersonHandsAndItems;
         applyGripTransform(poseStack, hands.viewXRot - hands.xBob, hands.viewYRot - hands.yBob);
 
         if (avatar != null) {
@@ -79,7 +66,7 @@ public final class ThaumometerHandRenderer {
                 poseStack.rotateDegrees(Axis.ZP, -90.0F);
                 poseStack.rotateDegrees(Axis.ZP, 59.0F);
                 poseStack.rotateDegrees(Axis.YP, -65 * side);
-                renderer.renderRightHand(poseStack, collector, light, skin, avatar.showRightSleeve);
+                renderer.submitRightHand(poseStack, collector, light, skin, avatar.showRightSleeve);
                 poseStack.popPose();
             }
             poseStack.popPose();
