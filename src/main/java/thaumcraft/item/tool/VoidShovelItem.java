@@ -21,7 +21,6 @@ public class VoidShovelItem extends Item implements Repairable, WarpingGear {
         super(properties);
     }
 
-    @Override
     public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, Entity owner, int slot, boolean selected) {
         SelfRepair.tick(stack, owner);
     }
