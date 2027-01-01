@@ -1,18 +1,11 @@
 package thaumcraft.client;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.fx.ClientFx;
 import thaumcraft.client.platform.IrisCompat;
@@ -36,50 +29,49 @@ import thaumcraft.device.MachineFx;
 import thaumcraft.fx.Fx;
 import thaumcraft.registry.ModMenus;
 import thaumcraft.research.ResearchClientHooks;
+import thaumcraft.client.platform.ClientNetwork;
 
-@Mod(value = Thaumcraft.MODID, dist = Dist.CLIENT)
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
-public final class ThaumcraftClient {
-    public ThaumcraftClient(IEventBus modEventBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+public final class ThaumcraftClient implements ClientModInitializer {
+    @Override
+    @SuppressWarnings("unchecked")
+    public void onInitializeClient() {
+        ClientConfig.load();
         ClientPayloadHandlers.register();
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
         ThaumometerClient.register();
-    }
 
-    @SubscribeEvent
-    static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(ModMenus.RESEARCH_TABLE.get(), ResearchTableScreen::new);
-        event.register(ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
-        event.register(ModMenus.DECONSTRUCTION_TABLE.get(), DeconstructionTableScreen::new);
-        event.register(ModMenus.ALCHEMICAL_FURNACE.get(), AlchemicalFurnaceScreen::new);
-        event.register(ModMenus.THAUMATORIUM.get(), ThaumatoriumScreen::new);
-        event.register(ModMenus.FOCAL_MANIPULATOR.get(), FocalManipulatorScreen::new);
-        event.register(ModMenus.FOCUS_POUCH.get(), FocusPouchScreen::new);
-        event.register(ModMenus.HOVER_HARNESS.get(), HoverHarnessScreen::new);
-        event.register(ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
-        event.register(ModMenus.ARCANE_SPA.get(), ArcaneSpaScreen::new);
-        event.register(ModMenus.PECH_TRADE.get(), PechTradeScreen::new);
-    }
+        WritableRegistry<MenuScreens.ScreenConstructor<?, ?>> screens =
+            (WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN;
+        MenuScreens.register(screens, ModMenus.RESEARCH_TABLE.get(), ResearchTableScreen::new);
+        MenuScreens.register(screens, ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
+        MenuScreens.register(screens, ModMenus.DECONSTRUCTION_TABLE.get(), DeconstructionTableScreen::new);
+        MenuScreens.register(screens, ModMenus.ALCHEMICAL_FURNACE.get(), AlchemicalFurnaceScreen::new);
+        MenuScreens.register(screens, ModMenus.THAUMATORIUM.get(), ThaumatoriumScreen::new);
+        MenuScreens.register(screens, ModMenus.FOCAL_MANIPULATOR.get(), FocalManipulatorScreen::new);
+        MenuScreens.register(screens, ModMenus.FOCUS_POUCH.get(), FocusPouchScreen::new);
+        MenuScreens.register(screens, ModMenus.HOVER_HARNESS.get(), HoverHarnessScreen::new);
+        MenuScreens.register(screens, ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
+        MenuScreens.register(screens, ModMenus.ARCANE_SPA.get(), ArcaneSpaScreen::new);
+        MenuScreens.register(screens, ModMenus.PECH_TRADE.get(), PechTradeScreen::new);
 
-    @SubscribeEvent
-    static void clientSetup(FMLClientSetupEvent event) {
-        if (ModList.get().isLoaded("iris")) {
-            event.enqueueWork(IrisCompat::register);
+        registerPipelines();
+        if (FabricLoader.getInstance().isModLoaded("iris")) {
+            IrisCompat.register();
         }
     }
 
-    @SubscribeEvent
-    static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ModRenderPipelines.ELDRITCH_PORTAL);
-        event.registerPipeline(ModRenderPipelines.ADDITIVE_PARTICLE);
-        event.registerPipeline(ModRenderPipelines.TRANSLUCENT_PARTICLE);
-        event.registerPipeline(ModRenderPipelines.GUI_ADDITIVE);
-        event.registerPipeline(ModRenderPipelines.GUI_TEXTURED_ADDITIVE);
-        NodeRenderTypes.forEachPipeline(event::registerPipeline);
-        NodeRenderTypes.forEachOitPipelineSet(event::registerOitPipelineSet);
+    private static void registerPipelines() {
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ELDRITCH_PORTAL);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ELDRITCH_SURFACE);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ADDITIVE_PARTICLE);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.TRANSLUCENT_PARTICLE);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ADDITIVE_NO_DEPTH);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.TRANSLUCENT_NO_DEPTH);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.GUI_ADDITIVE);
+        net.minecraft.client.renderer.RenderPipelines.register(ModRenderPipelines.GUI_TEXTURED_ADDITIVE);
+        NodeRenderTypes.forEachPipeline(net.minecraft.client.renderer.RenderPipelines::register);
     }
 }
