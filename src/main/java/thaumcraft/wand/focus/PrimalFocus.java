@@ -68,11 +68,16 @@ public class PrimalFocus extends FocusItem {
         if (!(level instanceof ServerLevel serverLevel)) {
             return InteractionResult.SUCCESS;
         }
-        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+        AspectList cost = this.getVisCost(wand);
+        if (!item.consumeAllVis(wand, player, cost, false, false)) {
             return InteractionResult.PASS;
         }
         PrimalOrb orb = PrimalOrb.create(serverLevel, player, this.isUpgradedWith(Wands.getFocusItem(wand), SEEKER));
         if (!serverLevel.addFreshEntity(orb)) {
+            return InteractionResult.PASS;
+        }
+        if (!item.consumeAllVis(wand, player, cost, true, false)) {
+            orb.discard();
             return InteractionResult.PASS;
         }
         serverLevel.playSound(null, orb.getX(), orb.getY(), orb.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.3F, 0.8F + serverLevel.getRandom().nextFloat() * 0.1F);
