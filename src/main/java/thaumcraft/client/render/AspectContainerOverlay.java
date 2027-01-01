@@ -14,10 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectContainer;
@@ -29,7 +27,6 @@ import thaumcraft.item.gear.Goggles;
 import thaumcraft.node.NodeView;
 import thaumcraft.research.Knowledge;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class AspectContainerOverlay {
     private static final Identifier UNKNOWN = Thaumcraft.id("textures/aspects/_unknown.png");
     private static final int LIGHT = 0xF000F0;
@@ -39,8 +36,11 @@ public final class AspectContainerOverlay {
     private AspectContainerOverlay() {
     }
 
-    @SubscribeEvent
-    static void onSubmit(SubmitCustomGeometryEvent event) {
+    public static void register() {
+        LevelRenderEvents.COLLECT_SUBMITS.register(AspectContainerOverlay::onSubmit);
+    }
+
+    private static void onSubmit(LevelSubmitContext event) {
         Minecraft minecraft = Minecraft.getInstance();
         var player = minecraft.player;
         if (player == null || minecraft.level == null || minecraft.gui.screen() != null
@@ -66,14 +66,14 @@ public final class AspectContainerOverlay {
             return;
         }
         List<Aspect> aspects = contents.getAspectsSorted();
-        Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
+        Vec3 camera = event.levelState().cameraRenderState.pos;
         boolean spaceAbove = minecraft.level.isEmptyBlock(pos.above());
         Direction side = spaceAbove ? Direction.UP : hit.getDirection();
         double x = pos.getX() + 0.5 + side.getStepX() * 0.6;
         double y = pos.getY() + 0.5 + side.getStepY() * 0.6 + (spaceAbove ? 0.3 : 0);
         double z = pos.getZ() + 0.5 + side.getStepZ() * 0.6;
         float yaw = (float) Math.toDegrees(Math.atan2(camera.x - x, camera.z - z));
-        PoseStack poseStack = event.getPoseStack();
+        PoseStack poseStack = event.poseStack();
         poseStack.pushPose();
         poseStack.translate(x - camera.x, y - camera.y, z - camera.z);
         poseStack.rotateDegrees(Axis.YP, yaw + 180.0F);
@@ -87,7 +87,7 @@ public final class AspectContainerOverlay {
             poseStack.translate((index % ROW_SIZE - (count - 1) / 2.0F) * 20.0F, -row * 22.0F, 0);
             Identifier texture = Knowledge.get(player).hasDiscoveredAspect(aspect) ? aspect.getImage() : UNKNOWN;
             int color = 0xC0000000 | (aspect.getColor() & 0xFFFFFF);
-            SeeThroughGeometry.submit(event.getSubmitNodeCollector(), poseStack, TcRenderTypes.translucentNoDepth(texture), (pose, buffer) -> {
+            SeeThroughGeometry.submit(event.submitNodeCollector(), poseStack, TcRenderTypes.translucentNoDepth(texture), (pose, buffer) -> {
                 EntityQuadSink sink = new EntityQuadSink(pose, buffer);
                 sink.vertex(-8, 8, 0, 0, 1, color, LIGHT);
                 sink.vertex(8, 8, 0, 1, 1, color, LIGHT);
