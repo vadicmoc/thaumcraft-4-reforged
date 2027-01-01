@@ -165,7 +165,7 @@ public class JarBlock extends Block implements EntityBlock, WandInteractable {
 
     private InteractionResult interact(Level level, BlockPos pos, Player player, ItemStack held, Direction side) {
         if (!(level.getBlockEntity(pos) instanceof JarBlockEntity jar)) {
-            return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
         }
         if (player.isShiftKeyDown() && jar.getAspectFilter() != null && side == jar.getFacing()) {
             if (!level.isClientSide()) {
@@ -181,13 +181,20 @@ public class JarBlock extends Block implements EntityBlock, WandInteractable {
                     new ItemStack(ModItems.JAR_LABEL.get())
                 ));
             }
-        } else if (player.isShiftKeyDown() && held.isEmpty()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player.isShiftKeyDown() && held.isEmpty()) {
+            if (jar.getAmount() <= 0) {
+                return InteractionResult.PASS;
+            }
             emptyJar(level, pos, jar);
-        } else if (!held.isEmpty() && jar.getAspectFilter() == null && held.is(ModItems.JAR_LABEL.get())) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!held.isEmpty() && jar.getAspectFilter() == null && held.is(ModItems.JAR_LABEL.get())) {
             AspectList labelAspects = AspectKeys.ASPECTS.get(held);
             boolean labelled = labelAspects != null && !labelAspects.isEmpty();
             if (jar.getAmount() == 0 && !labelled) {
-                return InteractionResult.SUCCESS;
+                return InteractionResult.PASS;
             }
             if (!level.isClientSide()) {
                 if (jar.getAmount() == 0) {
@@ -199,8 +206,9 @@ public class JarBlock extends Block implements EntityBlock, WandInteractable {
                 jar.sync();
                 level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 0.4F, 1.0F);
             }
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.PASS;
     }
 
     @Override
