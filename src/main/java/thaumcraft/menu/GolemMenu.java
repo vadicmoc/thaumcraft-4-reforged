@@ -28,15 +28,15 @@ public class GolemMenu extends AbstractContainerMenu {
         });
         if (golem != null && GolemBase.hasInventory(golem.getCore())) for (int slot = 0; slot < Math.min(6, filters.getContainerSize()); slot++) {
             final int visible = slot;
-            addSlot(new Slot(filters, slot, 100 + slot / 2 * 28, 16 + slot % 2 * 31) {
+            addSlot(new Slot(filters, slot, 100 + slot / 2 * 28, 16 + slot % 2 * 31, Slot.Section.CONTAINER) {
                 @Override public ItemStack getItem() { return client ? visibleFilters.getItem(visible) : filters.getItem(visible + scroll * 6); }
                 @Override public void set(ItemStack stack) { if (client) visibleFilters.setItem(visible, stack); else filters.setItem(visible + scroll * 6, stack); }
                 @Override public boolean mayPickup(Player player) { return false; }
                 @Override public boolean mayPlace(ItemStack stack) { return false; }
             });
         }
-        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+        for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
+        for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
     }
     public @Nullable GolemBase golem() { return golem; }
     public int currentScroll() { return scroll; }
