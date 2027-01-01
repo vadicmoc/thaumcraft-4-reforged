@@ -17,9 +17,9 @@ public final class ClientRecipes {
 
     public static void register() {
         ClientRecipeSynchronizedEvent.EVENT.register((client, synchronizedRecipes) -> {
-            recipes = RecipeMap.create(synchronizedRecipes.recipes());
+            recipes = RecipeMap.create(client.level.registryAccess().lookupOrThrow(Registries.RECIPE), synchronizedRecipes.recipes());
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> recipes = RecipeMap.create(java.util.List.of()));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> recipes = RecipeMap.EMPTY);
     }
 
     public static @Nullable RecipeHolder<?> get(Identifier id) {
