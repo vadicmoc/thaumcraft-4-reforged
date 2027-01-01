@@ -108,7 +108,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     private void play(SoundEvent sound, float volume, float pitch) {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, volume));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), pitch, volume));
     }
 
     private void playClick() {
