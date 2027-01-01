@@ -83,7 +83,7 @@ public class ResearchBrowserScreen extends Screen {
     public static void open() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
-            minecraft.setScreen(new ResearchBrowserScreen());
+            minecraft.gui.setScreen(new ResearchBrowserScreen());
         }
     }
 
