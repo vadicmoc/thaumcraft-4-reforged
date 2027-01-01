@@ -66,17 +66,23 @@ public class PechFocus extends FocusItem {
     @Override
     public InteractionResult onFocusRightClick(ItemStack wand, Level level, Player player, @Nullable HitResult hit) {
         WandItem item = (WandItem) wand.getItem();
-        if (level instanceof ServerLevel serverLevel && item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
-            PechBlast blast = PechBlast.create(
-                serverLevel,
-                player,
-                Wands.getFocusPotency(wand),
-                Wands.getFocusExtend(wand),
-                this.isUpgradedWith(Wands.getFocusItem(wand), NIGHTSHADE)
-            );
-            serverLevel.addFreshEntity(blast);
-            serverLevel.playSound(null, blast.getX(), blast.getY(), blast.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
         }
+        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+            return InteractionResult.PASS;
+        }
+        PechBlast blast = PechBlast.create(
+            serverLevel,
+            player,
+            Wands.getFocusPotency(wand),
+            Wands.getFocusExtend(wand),
+            this.isUpgradedWith(Wands.getFocusItem(wand), NIGHTSHADE)
+        );
+        if (!serverLevel.addFreshEntity(blast)) {
+            return InteractionResult.PASS;
+        }
+        serverLevel.playSound(null, blast.getX(), blast.getY(), blast.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
         return InteractionResult.SUCCESS;
     }
 
