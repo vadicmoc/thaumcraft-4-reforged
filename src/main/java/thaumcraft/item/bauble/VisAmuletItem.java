@@ -75,7 +75,7 @@ public class VisAmuletItem extends Item implements Bauble, RunicArmor {
         if (relay == null) {
             return;
         }
-        if (relay.isRemoved() || relay.getBlockPos().distToCenterSqr(player.position()) >= 26.0) {
+        if (relay.isRemoved() || relay.getLevel() != player.level() || relay.getBlockPos().distToCenterSqr(player.position()) >= 26.0) {
             VisRelayBlockEntity.NEARBY_PLAYERS.remove(player.getId());
             return;
         }
