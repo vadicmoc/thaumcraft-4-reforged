@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "type": "thaumcraft:warded",
+      "fabric:type": "thaumcraft:warded",
       "fallback": {
         "model": "minecraft:block/stone"
       }
