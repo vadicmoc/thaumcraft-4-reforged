@@ -3,6 +3,10 @@ package thaumcraft.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ArmorModels;
@@ -24,6 +28,8 @@ import thaumcraft.client.screen.PechTradeScreen;
 import thaumcraft.device.MachineFx;
 import thaumcraft.fx.Fx;
 import thaumcraft.registry.ModMenus;
+import thaumcraft.registry.ModItems;
+import thaumcraft.registry.ModSounds;
 import thaumcraft.research.ResearchClientHooks;
 
 public final class ThaumcraftClient implements ClientModInitializer {
@@ -74,6 +80,17 @@ public final class ThaumcraftClient implements ClientModInitializer {
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
         ResearchClientHooks.setBookOpener(ResearchBrowserScreen::open);
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!level.isClientSide()
+                || (!stack.is(ModItems.THAUMONOMICON.get()) && !stack.is(ModItems.THAUMONOMICON_CHEAT.get()))) {
+                return null;
+            }
+            Thaumcraft.LOGGER.info("Thaumonomicon client use callback invoked: hand={}, item={}", hand, stack.getItem());
+            level.playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
+            ResearchClientHooks.openBook();
+            return InteractionResult.SUCCESS;
+        });
         ThaumometerClient.register();
 
         thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("research_table"), ResearchTableScreen::new);
