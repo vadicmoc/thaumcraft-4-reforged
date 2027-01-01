@@ -28,7 +28,7 @@ public final class TaintPoisonEvents {
     }
 
     private static void carriedTaint(net.minecraft.server.level.ServerPlayer player) {
-        if (player.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || player.hasEffect(ModEffects.TAINT_POISON)) {
+        if (player.getType().builtInRegistryHolder().is(net.minecraft.tags.EntityTypeTags.UNDEAD) || player.hasEffect(ModEffects.TAINT_POISON)) {
             return;
         }
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
