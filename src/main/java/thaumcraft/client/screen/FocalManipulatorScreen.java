@@ -115,8 +115,12 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractBackground(graphics)
         time = System.currentTimeMillis();
         int k = leftPos;
         int l = topPos;
@@ -194,8 +198,12 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractRenderState(graphics)
         Iterator<Sparkle> iterator = sparkles.iterator();
         while (iterator.hasNext()) {
             Sparkle sparkle = iterator.next();
