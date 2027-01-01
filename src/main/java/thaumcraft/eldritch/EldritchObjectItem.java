@@ -70,7 +70,7 @@ public final class EldritchObjectItem extends Item {
                 return InteractionResult.PASS;
             }
             BlockPos base = pos.above();
-            for (int y = 0; y < 6; y++) {
+            for (int y = 0; y <= 6; y++) {
                 if (!level.getBlockState(base.above(y)).isAir()) {
                     return InteractionResult.FAIL;
                 }
