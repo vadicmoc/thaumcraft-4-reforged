@@ -3,13 +3,13 @@ package thaumcraft.item.armor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForgeMod;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectKeys;
@@ -23,7 +23,7 @@ import thaumcraft.registry.ModSounds;
 public final class Hover {
     public static final int EFFICIENCY = 360;
     private static final int BELT_SLOT = 3;
-    private static final AttributeModifier FLIGHT = new AttributeModifier(Thaumcraft.id("hover_flight"), 1.0, AttributeModifier.Operation.ADD_VALUE);
+    private static final Set<UUID> GRANTED_FLIGHT = ConcurrentHashMap.newKeySet();
 
     private Hover() {
     }
@@ -139,21 +139,25 @@ public final class Hover {
     }
 
     private static void updateFlight(Player player, boolean hover) {
-        AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
-        if (flight == null) {
-            return;
-        }
-        boolean active = flight.hasModifier(FLIGHT.id());
-        if (hover && !active) {
-            flight.addTransientModifier(FLIGHT);
-        } else if (!hover && active) {
-            flight.removeModifier(FLIGHT.id());
+        if (hover) {
+            if (!player.getAbilities().mayfly) {
+                player.getAbilities().mayfly = true;
+                GRANTED_FLIGHT.add(player.getUUID());
+                if (player instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.onUpdateAbilities();
+                }
+            }
+        } else if (GRANTED_FLIGHT.remove(player.getUUID())) {
+            player.getAbilities().mayfly = false;
             player.getAbilities().flying = false;
-            player.onUpdateAbilities();
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.onUpdateAbilities();
+            }
         }
-        if (hover && player.level().isClientSide() && player.isLocalPlayer()) {
-            player.getAbilities().flying = true;
-        }
+    }
+
+    public static void clear(Player player) {
+        GRANTED_FLIGHT.remove(player.getUUID());
     }
 
     private static void slowHorizontal(Player player, ItemStack armor) {
