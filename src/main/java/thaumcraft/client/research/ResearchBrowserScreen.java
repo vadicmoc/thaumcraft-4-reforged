@@ -81,6 +81,7 @@ public class ResearchBrowserScreen extends Screen {
     }
 
     public static void open() {
+        Thaumcraft.LOGGER.info("Thaumonomicon screen open handler invoked");
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {
             minecraft.setScreenAndShow(new ResearchBrowserScreen());
