@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import thaumcraft.aspect.Aspect;
@@ -70,7 +70,7 @@ public class BannerItem extends BlockItem {
     }
 
     public static void register() {
-        ItemGroupEvents.modifyEntriesEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, ModCreativeTabs.THAUMCRAFT.getId())).register(entries -> {
+        CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, ModCreativeTabs.THAUMCRAFT.getId())).register(entries -> {
             for (int color = 0; color < 16; color++) {
                 ItemStack banner = new ItemStack(ModBlocks.BANNER.get());
                 WardedKeys.BANNER_COLOR.set(banner, color);
