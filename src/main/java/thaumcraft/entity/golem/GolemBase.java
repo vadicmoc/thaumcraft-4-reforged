@@ -36,7 +36,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
+import thaumcraft.platform.FluidStack;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
@@ -406,7 +406,7 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
     public ItemStack toItem(boolean dismantle) {
         ItemStack stack = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Thaumcraft.id(getGolemType().itemId())));
         GolemKeys.STATE.set(stack, dismantle ? new GolemSnapshot(-1, isAdvanced(), List.of(), "", List.of(), ItemContainerContents.EMPTY, List.of(), 0) : snapshot());
-        if (!fluidCarried.isEmpty()) GolemKeys.FLUID.set(stack, java.util.Optional.of(net.neoforged.neoforge.fluids.FluidStackTemplate.fromNonEmptyStack(fluidCarried)));
+        if (!fluidCarried.isEmpty()) GolemKeys.FLUID.set(stack, java.util.Optional.of(fluidCarried));
         if (essentia != null && essentiaAmount > 0) {
             GolemKeys.ESSENTIA.set(stack, essentia.getTag());
             GolemKeys.ESSENTIA_AMOUNT.set(stack, essentiaAmount);
@@ -454,7 +454,7 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
         output.putInt("HomeFacing", getHomeFacing().ordinal());
         if (owner != null) output.store("Owner", UUIDUtil.CODEC, owner);
         output.store("Carried", ItemStack.OPTIONAL_CODEC, getCarried());
-        output.store("Fluid", FluidStack.OPTIONAL_CODEC, fluidCarried);
+        output.store("Fluid", FluidStack.CODEC, fluidCarried);
         if (essentia != null) output.putString("Essentia", essentia.getTag());
         output.putInt("EssentiaAmount", essentiaAmount);
     }
@@ -466,7 +466,7 @@ public class GolemBase extends PathfinderMob implements MenuProvider, GolemConta
         setHome(input.read("Home", BlockPos.CODEC).orElse(blockPosition()), Direction.values()[Math.clamp(input.getIntOr("HomeFacing", 1), 0, 5)]);
         owner = input.read("Owner", UUIDUtil.CODEC).orElse(null);
         setCarried(input.read("Carried", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
-        setFluidCarried(input.read("Fluid", FluidStack.OPTIONAL_CODEC).orElse(FluidStack.EMPTY));
+        setFluidCarried(input.read("Fluid", FluidStack.CODEC).orElse(FluidStack.EMPTY));
         setEssentia(Aspect.getAspect(input.getStringOr("Essentia", "")), input.getIntOr("EssentiaAmount", 0));
     }
 
