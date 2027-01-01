@@ -67,9 +67,9 @@ public class VisSparkleFx extends WorldFx {
             dy /= distance;
             dz /= distance;
         }
-        motionX = Mth.clamp((float) (motionX + dx * 0.1F), -0.1F, 0.1F);
-        motionY = Mth.clamp((float) (motionY + dy * 0.1F), -0.1F, 0.1F);
-        motionZ = Mth.clamp((float) (motionZ + dz * 0.1F), -0.1F, 0.1F);
+        motionX = Math.clamp((float) (motionX + dx * 0.1F), -0.1F, 0.1F);
+        motionY = Math.clamp((float) (motionY + dy * 0.1F), -0.1F, 0.1F);
+        motionZ = Math.clamp((float) (motionZ + dz * 0.1F), -0.1F, 0.1F);
     }
 
     @Override
