@@ -9,6 +9,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.registry.ModBlockEntities;
+import thaumcraft.block.WardedBlock;
 
 public class WardedBlockEntity extends TcBlockEntity implements net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity {
     private BlockState disguise = Blocks.STONE.defaultBlockState();
@@ -23,6 +24,7 @@ public class WardedBlockEntity extends TcBlockEntity implements net.fabricmc.fab
         this.disguise = disguise;
         this.light = (byte) light;
         this.owner = owner;
+        updateLightState();
         sync();
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
@@ -34,7 +36,18 @@ public class WardedBlockEntity extends TcBlockEntity implements net.fabricmc.fab
     }
 
     public int getLight() {
-        return light;
+        return Byte.toUnsignedInt(light);
+    }
+
+    private void updateLightState() {
+        if (level == null) return;
+        BlockState current = level.getBlockState(worldPosition);
+        if (current.hasProperty(WardedBlock.LIGHT_LEVEL)) {
+            int value = Math.clamp(Byte.toUnsignedInt(light), 0, 15);
+            if (current.getValue(WardedBlock.LIGHT_LEVEL) != value) {
+                level.setBlock(worldPosition, current.setValue(WardedBlock.LIGHT_LEVEL, value), 2);
+            }
+        }
     }
 
     public boolean hasSameOwner(WardedBlockEntity other) {
@@ -57,6 +70,7 @@ public class WardedBlockEntity extends TcBlockEntity implements net.fabricmc.fab
         disguise = input.read("disguise", BlockState.CODEC).orElse(Blocks.STONE.defaultBlockState());
         light = input.getByteOr("ll", (byte) 0);
         owner = input.read("owner", UUIDUtil.CODEC).orElse(null);
+        updateLightState();
         if (level != null && level.isClientSide() && previous != disguise) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
         }
