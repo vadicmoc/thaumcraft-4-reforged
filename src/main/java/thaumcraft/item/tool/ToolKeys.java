@@ -11,6 +11,9 @@ public final class ToolKeys {
     public static final DataKey<Boolean> FOLLOWING = DataKey.builder("following_item", () -> false)
         .syncToAll(ByteBufCodecs.BOOL)
         .build();
+    public static final DataKey<Boolean> SAVED_GRAVITY = DataKey.builder("following_item_gravity", () -> false)
+        .codec(Codec.BOOL)
+        .build();
 
     private ToolKeys() {
     }
