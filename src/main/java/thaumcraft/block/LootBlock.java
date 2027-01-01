@@ -3,21 +3,22 @@ package thaumcraft.block;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import thaumcraft.loot.TcLoot;
-import thaumcraft.registry.ModSounds;
+import thaumcraft.Thaumcraft;
 
 public class LootBlock extends Block {
     public enum Tier implements StringRepresentable {
@@ -41,12 +42,12 @@ public class LootBlock extends Block {
     private static final VoxelShape URN_SHAPE = Block.box(2.0, 1.0, 2.0, 14.0, 13.0, 14.0);
     private static final VoxelShape CRATE_SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
 
-    private static SoundType urnSounds;
+    private static final ResourceKey<net.minecraft.world.level.block.sounds.BlockSoundSet> URN_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Thaumcraft.id("urn"));
 
     private final Kind kind;
 
     public LootBlock(Kind kind, Properties properties) {
-        super(properties);
+        super(kind == Kind.URN ? properties.sound(URN_SOUND) : properties.sound(BlockSoundSets.WOOD));
         this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(TIER, Tier.COMMON));
     }
@@ -84,17 +85,6 @@ public class LootBlock extends Block {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return kind == Kind.URN ? URN_SHAPE : CRATE_SHAPE;
-    }
-
-    @Override
-    protected SoundType getSoundType(BlockState state) {
-        if (kind != Kind.URN) {
-            return super.getSoundType(state);
-        }
-        if (urnSounds == null) {
-            urnSounds = new SoundType(1.0F, 0.7F, ModSounds.URNBREAK.get(), SoundEvents.STONE_STEP, SoundEvents.STONE_PLACE, SoundEvents.STONE_HIT, SoundEvents.STONE_FALL);
-        }
-        return urnSounds;
     }
 
     @Override
