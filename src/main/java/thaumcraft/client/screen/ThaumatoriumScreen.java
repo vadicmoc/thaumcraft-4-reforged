@@ -67,7 +67,7 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     private void sheet(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int u, int v, int color) {
