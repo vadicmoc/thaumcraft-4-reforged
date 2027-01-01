@@ -10,10 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.network.BlockSparkleFxPayload;
@@ -24,7 +20,6 @@ import thaumcraft.research.ResearchGate;
 import thaumcraft.wand.WandItem;
 import thaumcraft.wand.WandTriggers;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class AlchemyTriggers {
     private static final int[][][] FURNACE_BLUEPRINT = {
         {{4, 4, 4}, {4, 3, 4}, {4, 4, 4}},
@@ -34,16 +29,13 @@ public final class AlchemyTriggers {
     private AlchemyTriggers() {
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            WandTriggers.register(state -> state.is(BlockTags.CAULDRONS), AlchemyTriggers::createCrucible);
-            WandTriggers.register(state -> state.is(ModBlocks.ALCHEMICAL_CONSTRUCT.get()), AlchemyTriggers::createThaumatorium);
-            WandTriggers.register(
-                state -> state.is(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get()) || state.is(ModBlocks.ALCHEMICAL_CONSTRUCT.get()),
-                AlchemyTriggers::createAdvancedAlchemicalFurnace
-            );
-        });
+    public static void register() {
+        WandTriggers.register(state -> state.is(BlockTags.CAULDRONS), AlchemyTriggers::createCrucible);
+                    WandTriggers.register(state -> state.is(ModBlocks.ALCHEMICAL_CONSTRUCT.get()), AlchemyTriggers::createThaumatorium);
+                    WandTriggers.register(
+                        state -> state.is(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get()) || state.is(ModBlocks.ALCHEMICAL_CONSTRUCT.get()),
+                        AlchemyTriggers::createAdvancedAlchemicalFurnace
+                    );
     }
 
     private static boolean consume(Player player, ItemStack wand, AspectList cost) {
