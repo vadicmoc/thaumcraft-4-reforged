@@ -413,8 +413,8 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
         }
         if (this.getMainHandItem().is(Items.BOW) || this.getMainHandItem().getItem() instanceof WandItem) {
             this.combatGoal = this.getMainHandItem().is(Items.BOW)
-                ? new RangedAttackGoal(this, 0.6, 20, 50, 15.0F)
-                : new RangedAttackGoal(this, 0.6, 20, 30, 15.0F);
+                ? new RangedAttackGoal(this, 0.6, () -> 20, () -> 50, 15.0F)
+                : new RangedAttackGoal(this, 0.6, () -> 20, () -> 30, 15.0F);
         } else {
             this.combatGoal = new MeleeAttackGoal(this, 0.6, false);
         }
