@@ -184,7 +184,7 @@ public final class FocusRadial {
                 .map(Component::getVisualOrderText)
                 .map(ClientTooltipComponent::create)
                 .toList();
-            graphics.tooltip(minecraft.font, lines, -4, 20, DefaultTooltipPositioner.INSTANCE, null);
+            graphics.tooltip(minecraft.font, lines, -4, 20, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
         graphics.pose().popMatrix();
     }
