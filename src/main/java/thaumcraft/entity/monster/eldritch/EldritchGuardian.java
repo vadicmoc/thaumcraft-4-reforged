@@ -256,7 +256,7 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, thaumc
         private final EldritchGuardian guardian;
 
         private LongRangeAttackGoal(EldritchGuardian guardian) {
-            super(guardian, 1.0, 20, 40, 24.0F);
+            super(guardian, 1.0, () -> 20, () -> 40, 24.0F);
             this.guardian = guardian;
         }
 
