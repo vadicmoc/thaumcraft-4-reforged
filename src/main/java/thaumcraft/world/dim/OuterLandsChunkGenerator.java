@@ -70,7 +70,9 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heightAccessor, RandomState randomState) {
-        return new NoiseColumn(heightAccessor.getMinY(), heightAccessor.getHeight(), Blocks.AIR.defaultBlockState());
+        BlockState[] states = new BlockState[heightAccessor.getHeight()];
+        java.util.Arrays.fill(states, Blocks.AIR.defaultBlockState());
+        return new NoiseColumn(heightAccessor.getMinY(), states);
     }
 
     @Override
