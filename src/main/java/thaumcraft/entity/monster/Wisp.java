@@ -103,11 +103,6 @@ public class Wisp extends Mob implements Enemy {
     }
 
     @Override
-    public boolean onClimbable() {
-        return false;
-    }
-
-    @Override
     protected Entity.MovementEmission getMovementEmission() {
         return Entity.MovementEmission.NONE;
     }
