@@ -34,7 +34,8 @@ public class HandMirrorItem extends Item {
     }
 
     @Override
-    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+    public InteractionResult useOn(UseOnContext context) {
+        ItemStack stack = context.getItemInHand();
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();
@@ -78,13 +79,11 @@ public class HandMirrorItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+    public void appendHandMirrorTooltip(ItemStack stack, java.util.List<Component> lines) {
         GlobalPos link = MirrorKeys.LINK.get(stack);
         if (link != null) {
-            builder.accept(Component.translatable("tc.handmirrorlinkedto").append(" ").append(MirrorLinks.describe(link)).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("tc.handmirrorlinkedto").append(" ").append(MirrorLinks.describe(link)).withStyle(ChatFormatting.GRAY));
         }
-        super.appendHoverText(stack, context, display, builder, flag);
     }
 
     private static void breakLink(ItemStack mirror, Player player, Level level) {
