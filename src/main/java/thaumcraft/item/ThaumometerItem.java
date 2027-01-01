@@ -7,7 +7,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import thaumcraft.research.ScanClientHooks;
 
 public class ThaumometerItem extends Item {
     public ThaumometerItem(Properties properties) {
@@ -27,13 +26,6 @@ public class ThaumometerItem extends Item {
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity user) {
         return 72000;
-    }
-
-    @Override
-    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int ticksRemaining) {
-        if (level.isClientSide()) {
-            ScanClientHooks.useTick(level, entity, stack, ticksRemaining);
-        }
     }
 
     @Override
