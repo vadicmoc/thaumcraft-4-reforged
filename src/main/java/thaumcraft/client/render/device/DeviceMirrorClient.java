@@ -16,7 +16,7 @@ public final class DeviceMirrorClient {
     public static void register() {
         thaumcraft.client.platform.ClientRendererRegistry.blockEntity(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.MAGIC_MIRROR.get()), MirrorRenderer::new);
         thaumcraft.client.platform.ClientRendererRegistry.blockEntity(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlockEntities.ESSENTIA_MIRROR.get()), MirrorRenderer::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("hand_mirror"), HandMirrorScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("hand_mirror"), HandMirrorScreen::new);
         Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Thaumcraft.id("sinister_lodestone_active"), SinisterLodestoneActive.MAP_CODEC);
         ClientTickEvents.END_CLIENT_TICK.register(client -> SinisterNodes.tick(Minecraft.getInstance()));
     }
