@@ -1,5 +1,6 @@
 package thaumcraft.client.research;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
