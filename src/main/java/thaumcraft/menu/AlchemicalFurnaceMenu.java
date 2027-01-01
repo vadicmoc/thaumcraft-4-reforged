@@ -29,7 +29,7 @@ public class AlchemicalFurnaceMenu extends AbstractContainerMenu {
         super(ModMenus.ALCHEMICAL_FURNACE.get(), containerId);
         this.pos = pos;
         this.furnace = inventory.player.level().getBlockEntity(pos) instanceof AlchemicalFurnaceBlockEntity entity ? entity : null;
-        this.container = furnace != null ? furnace : new SimpleContainer(FURNACE_SLOTS);
+        this.container = furnace != null && !inventory.player.level().isClientSide() ? furnace : new SimpleContainer(FURNACE_SLOTS);
         this.data = furnace != null && !inventory.player.level().isClientSide() ? furnace.getData() : new SimpleContainerData(5);
         addSlot(new Slot(container, AlchemicalFurnaceBlockEntity.INPUT_SLOT, 80, 8, Slot.Section.CONTAINER) {
             @Override
