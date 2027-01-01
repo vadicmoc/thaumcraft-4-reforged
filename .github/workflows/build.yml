@@ -47,6 +47,7 @@ jobs:
           chmod +x gradlew
           ./gradlew build
 
+      # Catch common-side registry, mixin and startup failures beyond Java compilation.
       - name: Dedicated server smoke test
         timeout-minutes: 3
         run: |
