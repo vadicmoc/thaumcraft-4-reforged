@@ -46,7 +46,7 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractBackground(graphics)
+        super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
         ArcaneSpaBlockEntity spa = menu.spa();
         if (spa == null) {
@@ -78,7 +78,7 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
         int mouseY = graphics.mouseY();
         float partialTick = graphics.partialTicks();
         
-        super.extractRenderState(graphics)
+        super.extractRenderState(graphics);
         ArcaneSpaBlockEntity spa = menu.spa();
         if (spa == null) {
             return;
