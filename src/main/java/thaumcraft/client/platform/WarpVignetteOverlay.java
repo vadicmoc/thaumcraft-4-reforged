@@ -1,7 +1,7 @@
 package thaumcraft.client.platform;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import thaumcraft.Thaumcraft;
 
@@ -14,7 +14,7 @@ public final class WarpVignetteOverlay {
     public static void draw(GuiGraphicsExtractor graphics, int strength) {
         int brightness = Math.clamp(strength, 0, 255);
         graphics.blit(
-            RenderPipelines.VIGNETTE,
+            GuiPipeline.VIGNETTE,
             TEXTURE,
             0,
             0,
