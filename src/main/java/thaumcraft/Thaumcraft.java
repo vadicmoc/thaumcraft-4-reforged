@@ -85,6 +85,10 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.entity.AspectOrbEvents.register();
         thaumcraft.device.WardedPearlEvents.register();
         thaumcraft.effect.TaintPoisonEvents.register();
+        thaumcraft.vis.VisNetEvents.register();
+        thaumcraft.research.ResearchEvents.register();
+        thaumcraft.item.gear.RepairEvents.register();
+        thaumcraft.research.WarpEvents.register();
     }
 
     public static Identifier id(String path) {
