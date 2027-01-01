@@ -37,6 +37,10 @@ public class ThaumonomiconItem extends Item {
         return properties.stacksTo(1).rarity(Rarity.EPIC);
     }
 
+    public boolean isCheat() {
+        return cheat;
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         thaumcraft.Thaumcraft.LOGGER.info("Thaumonomicon use invoked: side={}, player={}, hand={}, cheat={}",
