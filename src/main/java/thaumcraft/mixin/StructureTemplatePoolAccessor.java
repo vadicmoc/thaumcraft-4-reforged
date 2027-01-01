@@ -2,6 +2,7 @@ package thaumcraft.mixin;
 
 import com.mojang.datafixers.util.Pair;
 import java.util.List;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,5 +17,5 @@ public interface StructureTemplatePoolAccessor {
     void thaumcraft$setRawTemplates(List<Pair<StructurePoolElement, Integer>> templates);
 
     @Accessor("templates")
-    List<StructurePoolElement> thaumcraft$getTemplates();
+    ObjectArrayList<StructurePoolElement> thaumcraft$getTemplates();
 }
