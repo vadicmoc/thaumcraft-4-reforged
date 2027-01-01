@@ -133,7 +133,6 @@ public final class ThaumometerHandRenderer {
         poseStack.translate(0.0F, 0.0F, -0.01F);
         Component text = Component.literal("?");
         AspectList aspects = null;
-        boolean scanned = ScanManager.hasBeenScanned(player, target);
         if (target.kind() == ScanKind.ENTITY) {
             Entity entity = level.getEntity(hit.entityId());
             if (entity != null) {
