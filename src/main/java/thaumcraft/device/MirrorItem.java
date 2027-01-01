@@ -51,12 +51,11 @@ public class MirrorItem extends BlockItem {
         return InteractionResult.PASS;
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder) {
+    public void appendMirrorTooltip(ItemStack stack, TooltipContext context, java.util.List<Component> lines) {
         GlobalPos link = MirrorKeys.LINK.get(stack);
         if (link != null) {
             MirrorLinks.appendLink(link, builder);
         }
-        super.appendHoverText(stack, context, display, builder);
+        
     }
 }
