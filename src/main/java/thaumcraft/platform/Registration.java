@@ -80,7 +80,7 @@ public final class Registration {
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
-        HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+        HolderGetter<Block> blocks = BuiltInRegistries.BLOCK.asLookup();
         Tool tool = new Tool(
             List.of(
                 Tool.Rule.deniesDrops(blocks.getOrThrow(material.incorrectForDrops())),
