@@ -133,6 +133,11 @@ public final class ResearchManager {
         }
         knowledge.setStarted(true);
         Knowledge.sync(player);
+        // Send the initial totals explicitly as well. This keeps the research
+        // screen correct even if the player attachment snapshot is still pending.
+        for (Aspect aspect : Aspect.getPrimalAspects()) {
+            ModNetwork.sendToPlayer(player, new AspectPoolPayload(aspect, 0, knowledge.getAspectPool(aspect)));
+        }
     }
 
     public static boolean addAspectPool(ServerPlayer player, Aspect aspect, int amount) {
