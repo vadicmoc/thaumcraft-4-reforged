@@ -1,12 +1,12 @@
 package thaumcraft.client.platform;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public final class GuiBlit {
     public static void sparkle(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int frame, int color) {
-        graphics.blit(ModRenderPipelines.GUI_TEXTURED_ADDITIVE, texture, x - 4, y - 4, frame * 16.0F, 112.0F,
+        graphics.blit(ModGuiPipeline.TEXTURED_ADDITIVE, texture, x - 4, y - 4, frame * 16.0F, 112.0F,
             8, 8, 16, 16, 256, 256, color);
     }
 
@@ -18,7 +18,7 @@ public final class GuiBlit {
     }
 
     public static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, int color) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight, color);
     }
 
     public static void blit(
@@ -36,6 +36,6 @@ public final class GuiBlit {
         int textureHeight,
         int argb
     ) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, (float) u, (float) v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, argb);
+        graphics.blit(GuiPipeline.TEXTURED, texture, x, y, (float) u, (float) v, width, height, regionWidth, regionHeight, textureWidth, textureHeight, argb);
     }
 }
