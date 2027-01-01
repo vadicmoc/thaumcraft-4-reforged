@@ -1,11 +1,11 @@
 package thaumcraft.client.platform;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthTest;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.pipeline.RenderPipelines.ParticleParameters;
 import net.minecraft.client.renderer.pipeline.variant.ParticleRenderPipelineVariant;
@@ -36,7 +36,7 @@ public final class NodeRenderTypes {
                 .withFragmentShader(Thaumcraft.id("core/node"))
                 .withCull(false)
                 .withColorTargetState(new ColorTargetState(translucent ? BlendFunction.TRANSLUCENT : BlendFunction.LIGHTNING))
-                .withDepthStencilState(new DepthStencilState(depthIgnore ? DepthTest.ALWAYS_PASS : DepthTest.GREATER_THAN_OR_EQUAL, false))
+                .withDepthStencilState(new DepthStencilState(depthIgnore ? CompareOp.ALWAYS_PASS : CompareOp.GREATER_THAN_OR_EQUAL, false))
                 .build();
         }
     }
