@@ -19,7 +19,7 @@ public class HoverHarnessScreen extends AbstractContainerScreen<HoverHarnessMenu
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     @Override
