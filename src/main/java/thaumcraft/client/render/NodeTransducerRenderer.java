@@ -45,7 +45,6 @@ public class NodeTransducerRenderer implements BlockEntityRenderer<NodeTransduce
         NodeDeviceRendering.transducer(collector, poseStack, state.ambient, state.status, state.count, state.viewerTicks, true);
     }
 
-    @Override
     public AABB getRenderBoundingBox(NodeTransducerBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(1.0);
     }
