@@ -2,7 +2,7 @@ package thaumcraft.entity.monster;
 
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 
 
 import thaumcraft.Config;
@@ -14,12 +14,10 @@ public final class SpawnToggles {
     }
 
     public static void register() {
-        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            if (entity instanceof net.minecraft.world.entity.Mob mob
-                && (mob.getSpawnType() == EntitySpawnReason.NATURAL || mob.getSpawnType() == EntitySpawnReason.CHUNK_GENERATION)
-                && !isEnabled(entity.getType())) {
-                entity.discard();
-            }
+        ServerEntityEvents.ALLOW_LOAD.register((entity, level, spawnReason, loadedFromDisk) -> {
+            if (loadedFromDisk || !(entity instanceof net.minecraft.world.entity.Mob)) return true;
+            return (spawnReason != EntitySpawnReason.NATURAL && spawnReason != EntitySpawnReason.CHUNK_GENERATION)
+                || isEnabled(entity.getType());
         });
     }
 
