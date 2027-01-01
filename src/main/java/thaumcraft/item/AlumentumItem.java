@@ -16,14 +16,16 @@ public class AlumentumItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.getAbilities().instabuild) {
-            player.getItemInHand(hand).shrink(1);
-        }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.3F,
             0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
         if (!level.isClientSide()) {
             AlumentumProjectile projectile = new AlumentumProjectile(level, player);
-            level.addFreshEntity(projectile);
+            if (!level.addFreshEntity(projectile)) {
+                return InteractionResult.PASS;
+            }
+        }
+        if (!player.getAbilities().instabuild) {
+            player.getItemInHand(hand).shrink(1);
         }
         return InteractionResult.SUCCESS;
     }
