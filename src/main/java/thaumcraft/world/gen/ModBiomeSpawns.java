@@ -9,7 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.level.LevelStem;
+import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.biome.Biome;
 import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModEntities;
