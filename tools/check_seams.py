@@ -9,6 +9,7 @@ PLATFORM = ("platform/", "client/platform/")
 CLIENT_PLATFORM = ("client/platform/",)
 GEOM = "client/geom/"
 CLIENT = "client/"
+CLIENT_MIXINS = ("mixin/client/",)
 
 OUTSIDE_PLATFORM = [
     "net.neoforged.neoforge.network.*",
@@ -58,7 +59,7 @@ def matches_any(imported, patterns):
 def violated_rule(relative, imported):
     in_platform = relative.startswith(PLATFORM)
     in_client_platform = relative.startswith(CLIENT_PLATFORM)
-    in_client = relative.startswith(CLIENT)
+    in_client = relative.startswith(CLIENT) or relative.startswith(CLIENT_MIXINS)
     if not in_platform and matches_any(imported, OUTSIDE_PLATFORM):
         return "outside platform/ and client/platform/"
     if not in_client_platform and matches_any(imported, OUTSIDE_CLIENT_PLATFORM):
