@@ -129,7 +129,7 @@ public class DeconstructionTableBlockEntity extends TcBlockEntity implements Wor
     public ItemStack removeItem(int slot, int amount) {
         ItemStack result = ContainerHelper.removeItem(items, slot, amount);
         if (!result.isEmpty()) {
-            setChanged();
+            contentsChanged();
         }
         return result;
     }
@@ -143,7 +143,15 @@ public class DeconstructionTableBlockEntity extends TcBlockEntity implements Wor
     public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack);
         stack.limitSize(getMaxStackSize(stack));
-        setChanged();
+        contentsChanged();
+    }
+
+    private void contentsChanged() {
+        if (level != null && !level.isClientSide()) {
+            sync();
+        } else {
+            setChanged();
+        }
     }
 
     @Override
