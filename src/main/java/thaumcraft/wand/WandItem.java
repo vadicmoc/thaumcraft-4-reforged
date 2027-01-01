@@ -144,7 +144,6 @@ public class WandItem extends Item implements Architect {
         };
     }
 
-    @Override
     public ItemAttributeModifiers getDefaultAttributeModifiers(ItemStack stack) {
         return Wands.isStaff(stack) ? STAFF_MODIFIERS : ItemAttributeModifiers.EMPTY;
     }
