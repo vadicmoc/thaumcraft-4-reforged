@@ -125,7 +125,6 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
         poseStack.popPose();
     }
 
-    @Override
     public AABB getRenderBoundingBox(ResearchTableBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(1.0, 0.0, 1.0).expandTowards(0.0, 1.0, 0.0);
     }
