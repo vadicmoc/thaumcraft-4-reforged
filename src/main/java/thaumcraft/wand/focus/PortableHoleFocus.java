@@ -59,7 +59,9 @@ public class PortableHoleFocus extends FocusItem {
     }
 
     private static boolean isBlocked(Level level, BlockPos pos, BlockState state) {
-        return state.is(FocusUtils.PORTABLE_HOLE_BLACKLIST)
+        return level.getBlockEntity(pos) != null
+            || state.canBeReplaced()
+            || state.is(FocusUtils.PORTABLE_HOLE_BLACKLIST)
             || state.is(Blocks.BEDROCK)
             || state.is(ModBlocks.HOLE.get())
             || state.isAir()
@@ -75,10 +77,11 @@ public class PortableHoleFocus extends FocusItem {
             Fx.get().blockSparkle(level, pos, HoleBlockEntity.SPARKLE_COLOR, 1);
             return true;
         }
-        if (level.setBlock(pos, ModBlocks.HOLE.get().defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS)
-            && level.getBlockEntity(pos) instanceof HoleBlockEntity hole) {
-            hole.setup(state, (short) max, count, (byte) side);
+        if (!level.setBlock(pos, ModBlocks.HOLE.get().defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS)
+            || !(level.getBlockEntity(pos) instanceof HoleBlockEntity hole)) {
+            return false;
         }
+        hole.setup(state, (short) max, count, (byte) side);
         return true;
     }
 
@@ -105,13 +108,21 @@ public class PortableHoleFocus extends FocusItem {
             }
             pos = pos.relative(step);
         }
+        if (distance == 0) {
+            return InteractionResult.PASS;
+        }
         AspectList cost = getVisCost(wand);
         for (Aspect aspect : cost.getAspects()) {
             cost.merge(aspect, cost.getAmount(aspect) * distance);
         }
-        if (((WandItem) wand.getItem()).consumeAllVis(wand, player, cost, true, false)) {
+        WandItem wandItem = (WandItem) wand.getItem();
+        if (wandItem.consumeAllVis(wand, player, cost, false, false)) {
             int extend = getUpgradeLevel(Wands.getFocusItem(wand), FocusUpgradeType.EXTEND);
-            createHole(level, origin, side.get3DDataValue(), (byte) (distance + 1), (short) (120 + 60 * extend));
+            if (createHole(level, origin, side.get3DDataValue(), (byte) (distance + 1), (short) (120 + 60 * extend))) {
+                wandItem.consumeAllVis(wand, player, cost, true, false);
+            } else {
+                return InteractionResult.PASS;
+            }
         }
         if (!level.isClientSide()) {
             level.playSound(null, origin, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
