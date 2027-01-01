@@ -42,17 +42,18 @@ public final class VillageStructures {
     }
 
     private static void inject(StructureTemplatePool pool, String location, Holder<StructureProcessorList> processors, int weight) {
-        for (Pair<StructurePoolElement, Integer> entry : pool.rawTemplates) {
+        var accessor = (thaumcraft.mixin.StructureTemplatePoolAccessor) (Object) pool;
+        for (Pair<StructurePoolElement, Integer> entry : accessor.thaumcraft$getRawTemplates()) {
             if (entry.getFirst() instanceof LegacySinglePoolElement single && single.toString().contains(location)) {
                 return;
             }
         }
         StructurePoolElement element = StructurePoolElement.legacy(location, processors).apply(StructureTemplatePool.Projection.RIGID);
-        List<Pair<StructurePoolElement, Integer>> raw = new ArrayList<>(pool.rawTemplates);
+        List<Pair<StructurePoolElement, Integer>> raw = new ArrayList<>(accessor.thaumcraft$getRawTemplates());
         raw.add(Pair.of(element, weight));
-        pool.rawTemplates = raw;
+        accessor.thaumcraft$setRawTemplates(raw);
         for (int index = 0; index < weight; index++) {
-            pool.templates.add(element);
+            accessor.thaumcraft$getTemplates().add(element);
         }
     }
 }
