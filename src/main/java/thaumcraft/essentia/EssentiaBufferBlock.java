@@ -76,7 +76,8 @@ public class EssentiaBufferBlock extends Block implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (context.isHoldingItem(ModItems.WAND.get()) && level.getBlockEntity(pos) instanceof EssentiaBufferBlockEntity buffer) {
+        net.minecraft.world.item.Item wand = ModItems.WAND.getOrNull();
+        if (wand != null && context.isHoldingItem(wand) && level.getBlockEntity(pos) instanceof EssentiaBufferBlockEntity buffer) {
             return TubeArms.traceShape(buffer.traceBoxes());
         }
         return TubeArms.shape(state, 0.25, 0.75);
