@@ -13,13 +13,8 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
-import thaumcraft.Thaumcraft;
 import thaumcraft.entity.projectile.PrimalArrow;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class BowEvents {
     private BowEvents() {
     }
@@ -38,19 +33,18 @@ public final class BowEvents {
         return -1;
     }
 
-    @SubscribeEvent
-    static void onArrowLoose(ArrowLooseEvent event) {
-        Player player = event.getEntity();
-        ItemStack bow = event.getBow();
-        Level level = event.getLevel();
+    public static boolean onArrowLoose(ItemStack bow, Level level, net.minecraft.world.entity.LivingEntity entity, int charge) {
+        if (!(entity instanceof Player player)) {
+            return false;
+        }
         int slot = findArrowSlot(player.getInventory());
         if (slot < 0 || !(bow.getItem() instanceof BowItem)) {
-            return;
+            return false;
         }
         boolean bone = bow.getItem() instanceof BoneBowItem;
-        float pow = bone ? BoneBowItem.getBonePowerForTime(event.getCharge()) : BowItem.getPowerForTime(event.getCharge());
+        float pow = bone ? BoneBowItem.getBonePowerForTime(charge) : BowItem.getPowerForTime(charge);
         if (pow < 0.1) {
-            return;
+            return false;
         }
         float damage = bone ? 2.5F : 2.0F;
         int type = ((PrimalArrowItem) player.getInventory().getItem(slot).getItem()).getArrowType();
@@ -81,6 +75,6 @@ public final class BowEvents {
             level.addFreshEntity(arrow);
         }
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F) + pow * 0.5F);
-        event.setCanceled(true);
+        return true;
     }
 }
