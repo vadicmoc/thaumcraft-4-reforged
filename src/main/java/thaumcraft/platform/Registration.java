@@ -8,7 +8,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.CookingFuel;
@@ -77,7 +76,7 @@ public final class Registration {
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
-        TagKey<Block> mineable = TagKey.create(net.minecraft.core.registries.Registries.BLOCK, thaumcraft.Thaumcraft.id("mineable/pickaxe_and_shovel"));
+        TagKey<net.minecraft.world.level.block.Block> mineable = TagKey.create(net.minecraft.core.registries.Registries.BLOCK, thaumcraft.Thaumcraft.id("mineable/pickaxe_and_shovel"));
         return convert(material).applyToolProperties(properties, mineable, attackDamage, attackSpeed, 0.0F);
     }
 
