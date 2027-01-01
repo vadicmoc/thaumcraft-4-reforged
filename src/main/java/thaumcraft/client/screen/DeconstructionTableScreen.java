@@ -27,7 +27,7 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     private boolean overAspect(double mouseX, double mouseY) {
