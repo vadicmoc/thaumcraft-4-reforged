@@ -125,7 +125,7 @@ public final class ModEntities {
     private static <T extends Mob> RegistryEntry<EntityType<T>> mob(String name, EntityType.EntityFactory<T> factory, float width, float height, int range, int interval, boolean fireImmune, SpawnPlacements.SpawnPredicate<T> predicate, float eyeHeight) {
         EntityType.Builder<T> builder;
         if (predicate != null) {
-            builder = FabricEntityType.Builder.<T>createMob(factory, MobCategory.MONSTER, mobBuilder ->
+            builder = FabricEntityType.Builder.createMob(factory, MobCategory.MONSTER, mobBuilder ->
                 mobBuilder.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, predicate)
             );
         } else {
