@@ -1,0 +1,20 @@
+accessWidener v2 named
+accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;
+mutable field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool rawTemplates Ljava/util/List;
+accessible field net/minecraft/world/level/levelgen/structure/pools/StructureTemplatePool templates Ljava/util/List;
+accessible field net/minecraft/server/network/ServerGamePacketListenerImpl aboveGroundTickCount I
+accessible field net/minecraft/world/entity/LivingEntity attackStrengthTicker I
+accessible field net/minecraft/world/entity/LivingEntity lastHurt F
+accessible field net/minecraft/world/entity/ExperienceOrb count I
+accessible field net/minecraft/world/entity/Entity vehicle Lnet/minecraft/world/entity/Entity;
+accessible method net/minecraft/world/entity/Entity addPassenger (Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/Entity couldAcceptPassenger ()Z
+accessible method net/minecraft/world/entity/animal/equine/AbstractHorse addPassenger (Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/animal/happyghast/HappyGhast addPassenger (Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/OminousItemSpawner addPassenger (Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/OminousItemSpawner couldAcceptPassenger ()Z
+accessible method net/minecraft/world/entity/Marker addPassenger (Lnet/minecraft/world/entity/Entity;)V
+accessible method net/minecraft/world/entity/Marker couldAcceptPassenger ()Z
+accessible method net/minecraft/world/entity/Mob serverAiStep ()V
+accessible field net/minecraft/world/entity/item/ItemEntity age I
+accessible field net/minecraft/world/entity/item/ItemEntity pickupDelay I
