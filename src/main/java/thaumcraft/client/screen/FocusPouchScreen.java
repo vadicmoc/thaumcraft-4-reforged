@@ -19,7 +19,7 @@ public class FocusPouchScreen extends AbstractContainerScreen<FocusPouchMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
     }
 
     @Override
