@@ -419,7 +419,7 @@ public class PechTradeMenu extends AbstractContainerMenu {
 
     private static final class OutputSlot extends Slot {
         private OutputSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.RESULT);
         }
 
         @Override
