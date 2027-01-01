@@ -103,10 +103,13 @@ public class HellbatFocus extends FocusItem {
             bat.setOwner(player);
             bat.setVampire(true);
         }
-        if (item.consumeAllVis(wand, player, this.getVisCost(wand), true, false) && serverLevel.addFreshEntity(bat)) {
+        AspectList cost = this.getVisCost(wand);
+        if (item.consumeAllVis(wand, player, cost, false, false) && serverLevel.addFreshEntity(bat)
+            && item.consumeAllVis(wand, player, cost, true, false)) {
             serverLevel.levelEvent(2004, BlockPos.containing(x, y, z), 0);
             serverLevel.playSound(null, bat.getX(), bat.getY(), bat.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.2F, 0.95F + serverLevel.getRandom().nextFloat() * 0.1F);
         } else {
+            bat.discard();
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WANDFAIL.get(), SoundSource.PLAYERS, 0.1F, 0.8F + serverLevel.getRandom().nextFloat() * 0.1F);
         }
         return InteractionResult.SUCCESS;
