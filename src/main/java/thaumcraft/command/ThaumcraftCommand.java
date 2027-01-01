@@ -43,6 +43,8 @@ import thaumcraft.world.tree.GreatwoodTreeGenerator;
 import thaumcraft.world.tree.SilverwoodTreeGenerator;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.network.chat.Component;
@@ -104,7 +106,7 @@ public final class ThaumcraftCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         LiteralCommandNode<CommandSourceStack> root = dispatcher.register(
             Commands.literal(Thaumcraft.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("help").executes(ThaumcraftCommand::help))
                 .then(
                     Commands.literal("fx")
@@ -270,7 +272,7 @@ public final class ThaumcraftCommand {
                         )
                 )
         );
-        dispatcher.register(Commands.literal("tc").requires(source -> source.hasPermission(2)).redirect(root));
+        dispatcher.register(Commands.literal("tc").requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER))).redirect(root));
     }
 
     private static int researchList(CommandContext<CommandSourceStack> context) {
