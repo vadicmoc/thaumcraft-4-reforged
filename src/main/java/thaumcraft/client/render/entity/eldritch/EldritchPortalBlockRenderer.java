@@ -47,8 +47,8 @@ public final class EldritchPortalBlockRenderer implements BlockEntityRenderer<El
         if (state.count < 0) {
             return;
         }
-        float width = Mth.clamp(state.count / 5.0F, 0.0F, 1.0F);
-        float height = Mth.clamp(state.count / 30.0F, 0.0F, 1.0F);
+        float width = Math.clamp(state.count / 5.0F, 0.0F, 1.0F);
+        float height = Math.clamp(state.count / 30.0F, 0.0F, 1.0F);
         if (width == 0.0F || height == 0.0F) {
             return;
         }
