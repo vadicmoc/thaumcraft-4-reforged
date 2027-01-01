@@ -34,7 +34,7 @@ public final class OuterLandsData extends SavedData {
         Codec.unboundedMap(Codec.STRING, Codec.STRING).fieldOf("aliases").forGetter(data -> data.aliases),
         Codec.INT.fieldOf("boss_count").forGetter(data -> data.bossCount)
     ).apply(instance, OuterLandsData::new));
-    public static final SavedDataType<OuterLandsData> TYPE = new SavedDataType<>(Thaumcraft.id("outer_lands"), OuterLandsData::new, CODEC);
+    public static final SavedDataType<OuterLandsData> TYPE = new SavedDataType<OuterLandsData>(Thaumcraft.id("outer_lands"), () -> new OuterLandsData(), CODEC, null);
 
     private final Map<String, MazeState> mazes;
     private final Map<String, String> aliases;
