@@ -105,7 +105,7 @@ public class BannerBlock extends Block implements EntityBlock {
                     stack.shrink(1);
                 }
                 banner.sync();
-                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.WOOL_STEP, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }
@@ -117,7 +117,7 @@ public class BannerBlock extends Block implements EntityBlock {
         if (!level.isClientSide() && player.isShiftKeyDown() && level.getBlockEntity(pos) instanceof BannerBlockEntity banner && banner.getColor() >= 0) {
             banner.setAspect(null);
             banner.sync();
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.BLOCK_WOOL_STEP, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
