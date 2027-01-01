@@ -1,13 +1,10 @@
 package thaumcraft.platform;
 
-import java.util.List;
 import java.util.Map;
-import java.util.stream.StreamSupport;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -89,17 +86,8 @@ public final class Registration {
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
-        Tool tool = new Tool(
-            List.of(
-                Tool.Rule.deniesDrops(blockTag(material.incorrectForDrops())),
-                Tool.Rule.minesAndDrops(blockTag(BlockTags.MINEABLE_WITH_PICKAXE), material.miningSpeed()),
-                Tool.Rule.minesAndDrops(blockTag(BlockTags.MINEABLE_WITH_SHOVEL), material.miningSpeed())
-            ),
-            1.0F,
-            1,
-            true
-        );
-        return properties.pickaxe(convert(material), attackDamage, attackSpeed).component(DataComponents.TOOL, tool);
+        TagKey<Block> mineable = TagKey.create(net.minecraft.core.registries.Registries.BLOCK, thaumcraft.Thaumcraft.id("mineable/pickaxe_and_shovel"));
+        return convert(material).applyToolProperties(properties, mineable, attackDamage, attackSpeed, 0.0F);
     }
 
     public static Item.Properties axe(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
