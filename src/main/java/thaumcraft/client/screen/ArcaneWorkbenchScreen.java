@@ -8,7 +8,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import thaumcraft.Thaumcraft;
-import thaumcraft.arcane.ArcaneWorkbenchBlockEntity;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectList;
 import thaumcraft.client.aspect.AspectRenderer;
@@ -63,8 +62,7 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
             }
         }
         if (wand != null && hasCost && !wand.consumeAllVisCrafting(wandStack, minecraft.player, cost, false)) {
-            ArcaneWorkbenchBlockEntity workbench = menu.workbench();
-            ArcaneCrafting.Match match = workbench == null ? null : ArcaneCrafting.find(workbench.getGrid(), minecraft.player);
+            ArcaneCrafting.Match match = ArcaneCrafting.find(menu.getGrid(), minecraft.player);
             if (match != null && !match.result().isEmpty()) {
                 graphics.item(match.result(), leftPos + 160, topPos + 64);
                 graphics.fill(leftPos + 160, topPos + 64, leftPos + 176, topPos + 80, 0xA8000000);
