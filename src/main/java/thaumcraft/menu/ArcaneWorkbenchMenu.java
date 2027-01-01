@@ -57,16 +57,16 @@ public class ArcaneWorkbenchMenu extends AbstractContainerMenu {
         addSlot(new SlotLimitedByWand(table, ArcaneWorkbenchBlockEntity.WAND_SLOT, 160, 24));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 3; column++) {
-                addSlot(new Slot(table, column + row * 3, 40 + column * 24, 40 + row * 24));
+                addSlot(new Slot(table, column + row * 3, 40 + column * 24, 40 + row * 24, Slot.Section.INPUT));
             }
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 16 + column * 18, 151 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 16 + column * 18, 151 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 16 + column * 18, 209));
+            addSlot(new Slot(inventory, column, 16 + column * 18, 209, Slot.Section.HOTBAR));
         }
         if (workbench != null) {
             workbench.addMenu(this);
