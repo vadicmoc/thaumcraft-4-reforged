@@ -60,7 +60,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.Tags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Thaumcraft;
 import thaumcraft.aspect.Aspect;
@@ -153,7 +153,7 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
         RandomSource random
     ) {
         Holder<Biome> biome = level.getBiome(pos);
-        if (!biome.is(Tags.Biomes.IS_MAGICAL) || biome.is(TAINTED_LAND)) {
+        if (!biome.is(ConventionalBiomeTags.IS_MAGICAL) || biome.is(TAINTED_LAND)) {
             return false;
         }
         if (level.getLevel().dimension() != Level.OVERWORLD && !biome.is(MAGICAL_FOREST) && !biome.is(EERIE)) {
