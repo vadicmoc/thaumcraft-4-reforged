@@ -78,7 +78,7 @@ public final class ArchitectOverlay {
             new HashSet<>(blocks),
             architect.showAxis(stack, context.level(), player, side, Direction.Axis.X),
             architect.showAxis(stack, context.level(), player, side, Direction.Axis.Y),
-            architect.showAxis(stack, event.getLevel(), player, side, Direction.Axis.Z),
+            architect.showAxis(stack, context.level(), player, side, Direction.Axis.Z),
             player.tickCount
         );
         context.levelState().blockOutlineRenderState = null;
@@ -90,11 +90,11 @@ public final class ArchitectOverlay {
         if (current == null) {
             return;
         }
-        Vec3 camera = context.levelState().cameraRenderState.pos;
-        PoseStack poseStack = context.poseStack();
+        Vec3 camera = event.levelState().cameraRenderState.pos;
+        PoseStack poseStack = event.poseStack();
         TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
         SeeThroughGeometry.submit(
-            context.submitNodeCollector(),
+            event.submitNodeCollector(),
             poseStack,
             TcRenderTypes.additiveNoDepth(atlas.location()),
             (pose, buffer) -> {
