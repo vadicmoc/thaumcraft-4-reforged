@@ -7,6 +7,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.sounds.SoundSource;
 import thaumcraft.item.ThaumonomiconItem;
 import thaumcraft.network.CrimsonRitesUsePayload;
+import thaumcraft.network.ThaumonomiconUsePayload;
 import thaumcraft.client.platform.ClientNetwork;
 import thaumcraft.registry.EldritchContent;
 import thaumcraft.registry.ModSounds;
@@ -58,6 +59,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
                     client.level.playLocalSound(client.player.getX(), client.player.getY(), client.player.getZ(),
                         ModSounds.PAGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F, false);
                     ResearchClientHooks.openBook();
+                    ClientNetwork.sendToServer(new ThaumonomiconUsePayload());
                 } else if (hasCrimsonRites) {
                     Thaumcraft.LOGGER.info("Crimson Rites input fallback invoked");
                     ClientNetwork.sendToServer(new CrimsonRitesUsePayload());
