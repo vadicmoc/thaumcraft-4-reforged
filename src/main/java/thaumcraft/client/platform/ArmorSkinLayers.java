@@ -1,7 +1,6 @@
 package thaumcraft.client.platform;
 
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import thaumcraft.client.render.armor.ArmorModels;
 
 public final class ArmorSkinLayers {
     private ArmorSkinLayers() {
