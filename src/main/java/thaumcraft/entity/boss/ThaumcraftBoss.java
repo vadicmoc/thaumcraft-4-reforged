@@ -122,13 +122,6 @@ public abstract class ThaumcraftBoss extends Monster {
         return this.getSpawnTimer() > 0;
     }
 
-    @Override
-    protected void serverAiStep() {
-        if (!this.shouldPauseBossGoals()) {
-            super.serverAiStep();
-        }
-    }
-
     private void updateAggroTargetAndScaling() {
         LivingEntity current = this.getTarget();
         if (current == null) {
