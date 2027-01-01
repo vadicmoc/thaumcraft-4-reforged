@@ -17,7 +17,7 @@ public final class ClientRecipes {
 
     public static void register() {
         ClientRecipeSynchronizedEvent.EVENT.register((client, synchronizedRecipes) -> {
-            recipes = RecipeMap.create(client.level.registryAccess().lookupOrThrow(Registries.RECIPE), synchronizedRecipes.recipes());
+            recipes = RecipeMap.createClient(java.util.List.copyOf(synchronizedRecipes.recipes()));
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> recipes = RecipeMap.EMPTY);
     }
