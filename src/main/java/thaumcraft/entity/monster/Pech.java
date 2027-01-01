@@ -581,7 +581,7 @@ public class Pech extends Monster implements RangedAttackMob, net.minecraft.worl
         return source.getEntity() instanceof net.minecraft.world.entity.LivingEntity killer
             ? net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(
                 this.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(net.minecraft.world.item.enchantment.Enchantments.LOOTING),
-                killer
+                killer.getMainHandItem()
             )
             : 0;
     }
