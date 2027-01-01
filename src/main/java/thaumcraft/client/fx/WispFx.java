@@ -78,9 +78,9 @@ public class WispFx extends ParticleFx {
             double dz = target.getZ() - z;
             double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
             if (length > 0.0) {
-                motionX = Mth.clamp(motionX + dx / length * 0.2, -0.2, 0.2);
-                motionY = Mth.clamp(motionY + dy / length * 0.2, -0.2, 0.2);
-                motionZ = Mth.clamp(motionZ + dz / length * 0.2, -0.2, 0.2);
+                motionX = Math.clamp(motionX + dx / length * 0.2, -0.2, 0.2);
+                motionY = Math.clamp(motionY + dy / length * 0.2, -0.2, 0.2);
+                motionZ = Math.clamp(motionZ + dz / length * 0.2, -0.2, 0.2);
             }
         } else {
             motionX *= 0.98F;
