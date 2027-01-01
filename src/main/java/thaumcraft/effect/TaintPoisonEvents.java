@@ -24,7 +24,7 @@ public final class TaintPoisonEvents {
                 }
             }
         });
-        ServerLivingEntityEvents.AFTER_DEATH.register(TaintPoisonEvents::onLivingDeath);
+        ServerLivingEntityEvents.ALLOW_DEATH.register(TaintPoisonEvents::onLivingDeath);
     }
 
     private static void carriedTaint(net.minecraft.server.level.ServerPlayer player) {
@@ -42,20 +42,23 @@ public final class TaintPoisonEvents {
         }
     }
 
-    private static void onLivingDeath(LivingEntity original, net.minecraft.world.damagesource.DamageSource source) {
+    private static boolean onLivingDeath(LivingEntity original, net.minecraft.world.damagesource.DamageSource source, float damageAmount) {
         if (!(original.level() instanceof ServerLevel level) || original instanceof TaintedMob || !original.hasEffect(ModEffects.TAINT_POISON)) {
-            return;
+            return true;
         }
         Entity replacement = TaintMobFactory.createReplacement(original);
         if (replacement != null) {
             if (level.addFreshEntity(replacement)) {
                 original.discard();
+                return false;
             }
-            return;
+            return true;
         }
         int size = (int) (1.0F + Math.min(original.getMaxHealth() / 10.0F, 6.0F));
         if (AlchemyHooks.spawnThaumicSlime(level, new Vec3(original.getX(), original.getY(), original.getZ()), size)) {
             original.discard();
+            return false;
         }
+        return true;
     }
 }
