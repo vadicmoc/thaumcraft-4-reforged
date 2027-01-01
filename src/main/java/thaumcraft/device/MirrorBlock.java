@@ -151,12 +151,14 @@ public class MirrorBlock extends Block implements EntityBlock {
     protected InteractionResult useItemOn(
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
-        return InteractionResult.SUCCESS;
+        // Let the held item handle the interaction. In particular, HandMirrorItem
+        // must receive useOn() when linking to this block.
+        return InteractionResult.PASS;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        return InteractionResult.SUCCESS;
+        return InteractionResult.PASS;
     }
 
     @Override
