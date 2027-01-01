@@ -155,7 +155,7 @@ public class ManaBeanItem extends Item {
         }
         BlockPos podPos = logPos.below();
         if (!level.isEmptyBlock(podPos)) {
-            return InteractionResult.SUCCESS;
+            return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
             BlockState pod = ModBlocks.MANA_POD.get().defaultBlockState();
