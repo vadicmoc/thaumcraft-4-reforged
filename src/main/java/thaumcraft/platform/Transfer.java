@@ -77,11 +77,11 @@ public final class Transfer {
             onChanged.run();
         }
 
-        public int getAmount() {
+        public int getAmountMillibuckets() {
             return (int) (amount / DROPLETS_PER_MILLIBUCKET);
         }
 
-        public int getCapacity() {
+        public int getCapacityMillibuckets() {
             return capacityMillibuckets;
         }
 
