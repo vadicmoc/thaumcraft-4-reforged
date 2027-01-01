@@ -21,13 +21,13 @@ public class ArcaneBoreMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.bore = inventory.player.level().getBlockEntity(pos) instanceof ArcaneBoreBlockEntity entity ? entity : null;
         Container container = bore != null ? bore : new SimpleContainer(2);
-        addSlot(new Slot(container, ArcaneBoreBlockEntity.FOCUS_SLOT, 26, 18) {
+        addSlot(new Slot(container, ArcaneBoreBlockEntity.FOCUS_SLOT, 26, 18, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.getItem() instanceof ExcavationFocus;
             }
         });
-        addSlot(new Slot(container, ArcaneBoreBlockEntity.PICKAXE_SLOT, 74, 18) {
+        addSlot(new Slot(container, ArcaneBoreBlockEntity.PICKAXE_SLOT, 74, 18, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return ArcaneBoreBlockEntity.isPickaxe(stack);
@@ -35,11 +35,11 @@ public class ArcaneBoreMenu extends AbstractContainerMenu {
         });
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 59 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 59 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 117));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 117, Slot.Section.HOTBAR));
         }
     }
 
