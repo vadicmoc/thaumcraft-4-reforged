@@ -21,6 +21,10 @@ public final class RegistryEntry<T> implements Supplier<T> {
         return value;
     }
 
+    public T value() {
+        return value;
+    }
+
     public Identifier getId() {
         return id;
     }
