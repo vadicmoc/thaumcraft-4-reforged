@@ -95,7 +95,8 @@ public final class ThaumometerHandRenderer {
         if (!usingItem) {
             poseStack.translate(-swingSqrt * 0.4F, Mth.sin(Mth.sqrt(swing) * Mth.PI * 2.0F) * 0.2F, -Mth.sin(swing * Mth.PI) * 0.2F);
         }
-        poseStack.translate(0.7F * 0.8F, -0.65F * 0.8F, -0.9F * 0.8F);
+        // Raise the resting two-handed pose so the thaumometer stays in view between scans.
+        poseStack.translate(0.7F * 0.8F, -0.45F * 0.8F, -0.9F * 0.8F);
         poseStack.rotateDegrees(Axis.YP, 45.0F);
         poseStack.rotateDegrees(Axis.YP, -Mth.sin(swing * swing * Mth.PI) * 20.0F);
         poseStack.rotateDegrees(Axis.ZP, -swingSqrt * 20.0F);
