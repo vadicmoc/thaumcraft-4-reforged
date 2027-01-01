@@ -13,7 +13,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import thaumcraft.platform.FluidStack;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.GuiBlit;
 import thaumcraft.client.platform.GuiSprites;
@@ -55,7 +57,7 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
         if (spa.getTank().getAmount() > 0 && !fluid.isEmpty()) {
             FluidModel model = minecraft.getModelManager().getFluidStateModelSet().get(fluid.getFluid().defaultFluidState());
             TextureAtlasSprite sprite = model.stillMaterial().sprite();
-            int tint = model.fluidTintSource() != null ? model.fluidTintSource().colorAsStack(fluid) : -1;
+            int tint = FluidVariantRendering.getColor(FluidVariant.of(fluid.getFluid(), fluid.getComponentsPatch()));
             int color = ARGB.opaque(tint);
             float bar = (float) spa.getTank().getAmount() / spa.getTank().getCapacity();
             for (int cell = 0; cell < 6; cell++) {
@@ -79,7 +81,7 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
             FluidStack fluid = spa.getTank().getFluid();
             if (!fluid.isEmpty()) {
                 List<Component> lines = new ArrayList<>();
-                lines.add(fluid.getHoverName());
+                lines.addAll(FluidVariantRendering.getTooltip(FluidVariant.of(fluid.getFluid(), fluid.getComponentsPatch())));
                 lines.add(Component.translatable("tc.spa.mb", fluid.getAmount()));
                 graphics.setTooltipForNextFrame(font, lines, java.util.Optional.empty(), mouseX, mouseY);
             }
