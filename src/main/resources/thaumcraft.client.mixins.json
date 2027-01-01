@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AvatarRendererMixin",
-    "FirstPersonHandsAndItemsRendererMixin"
+    "FirstPersonHandsAndItemsRendererMixin",
+    "AbstractContainerScreenAccessor",
+    "EntityRenderDispatcherAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
