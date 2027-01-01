@@ -34,6 +34,7 @@ public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalF
         
         super.extractBackground(graphics);
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
+        graphics.nextStratum();
         if (menu.getBurnTime() > 0) {
             int burn = menu.getBurnTimeRemainingScaled(20);
             sheet(graphics, leftPos + 80, topPos + 26 + 20 - burn, 16, burn, 176, 20 - burn);
