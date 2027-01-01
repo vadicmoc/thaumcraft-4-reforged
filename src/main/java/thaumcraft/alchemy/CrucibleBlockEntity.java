@@ -81,11 +81,11 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
     }
 
     public int getWaterAmount() {
-        return tank.getAmount();
+        return tank.getAmountMillibuckets();
     }
 
     public boolean isBoiling() {
-        return tank.getAmount() > 0 && heat > BOIL_HEAT;
+        return tank.getAmountMillibuckets() > 0 && heat > BOIL_HEAT;
     }
 
     public int tagAmount() {
@@ -93,12 +93,12 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
     }
 
     public void fillWater(int amount) {
-        int total = Math.min(TANK_CAPACITY, tank.getAmount() + amount);
+        int total = Math.min(TANK_CAPACITY, tank.getAmountMillibuckets() + amount);
         tank.setFluid(new FluidStack(Fluids.WATER, total));
     }
 
     private void drainWater(int amount) {
-        int remaining = tank.getAmount() - amount;
+        int remaining = tank.getAmountMillibuckets() - amount;
         tank.setFluid(remaining > 0 ? new FluidStack(Fluids.WATER, remaining) : FluidStack.EMPTY);
     }
 
@@ -116,7 +116,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
     }
 
     public float getFluidHeight() {
-        float base = 0.3F + 0.5F * ((float) tank.getAmount() / TANK_CAPACITY);
+        float base = 0.3F + 0.5F * ((float) tank.getAmountMillibuckets() / TANK_CAPACITY);
         float out = base + tagAmount() / 100.0F * (1.0F - base);
         if (out > 1.0F) {
             out = 1.001F;
@@ -138,7 +138,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
         if (crucible.bellows < 0) {
             crucible.bellows = BellowsBlockEntity.getBellows(level, pos, Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new));
         }
-        if (crucible.tank.getAmount() <= 0) {
+        if (crucible.tank.getAmountMillibuckets() <= 0) {
             if (crucible.heat > 0) {
                 crucible.heat--;
             }
@@ -182,7 +182,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
     }
 
     public static void clientTick(Level level, BlockPos pos, CrucibleBlockEntity crucible) {
-        if (crucible.tank.getAmount() > 0) {
+        if (crucible.tank.getAmountMillibuckets() > 0) {
             crucible.drawEffects(level, pos);
         }
     }
@@ -252,7 +252,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
         if (level == null) {
             return;
         }
-        if (tank.getAmount() > 0 || aspects.visSize() > 0) {
+        if (tank.getAmountMillibuckets() > 0 || aspects.visSize() > 0) {
             tank.setFluid(FluidStack.EMPTY);
             int count = aspects.visSize() / 2;
             for (int index = 0; index < count; index++) {
@@ -305,7 +305,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
         int total = stackSize;
         for (int index = 0; index < total; index++) {
             CrucibleRecipe recipe = CrucibleCrafting.find(player, aspects, item);
-            if (recipe != null && tank.getAmount() > 0) {
+            if (recipe != null && tank.getAmountMillibuckets() > 0) {
                 ItemStack output = recipe.result().create();
                 if (player != null) {
                     if (player instanceof ServerPlayer serverPlayer) {
@@ -444,7 +444,7 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putShort("Heat", heat);
-        output.putInt("Water", tank.getAmount());
+        output.putInt("Water", tank.getAmountMillibuckets());
         output.store("Aspects", AspectList.CODEC, aspects);
     }
 }
