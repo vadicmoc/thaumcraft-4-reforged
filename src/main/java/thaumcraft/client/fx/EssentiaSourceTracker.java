@@ -6,15 +6,11 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.fx.Fx;
 import thaumcraft.infusion.InfusionMatrixBlockEntity;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class EssentiaSourceTracker {
     private static final Map<String, Source> SOURCES = new LinkedHashMap<>();
     private static int tickCount;
@@ -33,9 +29,11 @@ public final class EssentiaSourceTracker {
         }
     }
 
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Pre event) {
-        Minecraft minecraft = Minecraft.getInstance();
+    public static void register() {
+        ClientTickEvents.START_CLIENT_TICK.register(EssentiaSourceTracker::onClientTick);
+    }
+
+    private static void onClientTick(Minecraft minecraft) {
         Level level = minecraft.level;
         if (level == null) {
             SOURCES.clear();
