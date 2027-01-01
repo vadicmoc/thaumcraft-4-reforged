@@ -31,6 +31,7 @@ public final class ThaumcraftClient implements ClientModInitializer {
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
         ClientConfig.load();
+        thaumcraft.client.render.block.BlockModels.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player != null) {
                 thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
