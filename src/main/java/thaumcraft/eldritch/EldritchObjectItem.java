@@ -45,11 +45,16 @@ public final class EldritchObjectItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
-        if (this.kind == 1 && player instanceof ServerPlayer serverPlayer && !ResearchManager.isComplete(player, "CRIMSON")) {
+        if (this.kind != 1) {
+            return InteractionResult.PASS;
+        }
+        if (player instanceof ServerPlayer serverPlayer && !ResearchManager.isComplete(player, "CRIMSON")) {
             ResearchManager.complete(serverPlayer, "CRIMSON");
             level.playSound(null, player.blockPosition(), thaumcraft.registry.ModSounds.LEARN.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.75F, 1.0F);
         }
-        return InteractionResult.PASS;
+        // SUCCESS on the client is required to send the use action to the server.
+        // Returning PASS here prevented the server-side research unlock from running.
+        return InteractionResult.SUCCESS;
     }
 
     @Override
