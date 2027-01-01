@@ -43,7 +43,7 @@ public final class BaublesClientEvents {
                     Minecraft minecraft = Minecraft.getInstance();
                     minecraft.player.connection.send(new ServerboundContainerClosePacket(baubles.getMenu().containerId));
                     minecraft.player.containerMenu = minecraft.player.inventoryMenu;
-                    minecraft.setScreen(new InventoryScreen(minecraft.player));
+                    minecraft.setScreenAndShow(new InventoryScreen(minecraft.player));
                 }));
             }
         });
