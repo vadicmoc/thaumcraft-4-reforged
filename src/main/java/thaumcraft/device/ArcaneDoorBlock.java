@@ -66,7 +66,7 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(ModBlocks.ARCANE_DOOR_ITEM.get());
     }
 
@@ -96,11 +96,9 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
     private static void playDoorSound(Level level, BlockPos pos) {
         boolean open = Math.random() < 0.5;
         level.playSound(
-            null,
-            pos.getX() + 0.5,
-            pos.getY() + 0.5,
-            pos.getZ() + 0.5,
-            open ? BlockSetType.DEFAULT_WOOD.doorOpen() : BlockSetType.OAK.doorClose(),
+            (Player) null,
+            pos,
+            open ? BlockSetType.DEFAULT_WOOD.doorOpen() : BlockSetType.DEFAULT_WOOD.doorClose(),
             SoundSource.BLOCKS,
             1.0F,
             level.getRandom().nextFloat() * 0.1F + 0.9F
@@ -159,15 +157,6 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack stack) {
-    }
-
-    @Override
-    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
-        return false;
-    }
-
-    @Override
-    public void onBlockExploded(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion) {
     }
 
     @Override
