@@ -1,30 +1,29 @@
 package thaumcraft.client.platform;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.util.context.ContextKey;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
-import thaumcraft.Thaumcraft;
+import thaumcraft.client.platform.TcRenderTypes;
+import thaumcraft.client.platform.VertexQuadSink;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WorldFxRenderer {
-    private static final ContextKey<Frame> DATA_KEY = new ContextKey<>(Thaumcraft.id("world_fx"));
     private static final List<WorldFx> EFFECTS = new ArrayList<>();
     private static final Queue<WorldFx> PENDING = new ConcurrentLinkedQueue<>();
     private static boolean ticking;
 
     private WorldFxRenderer() {
+    }
+
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> tick());
+        WorldRenderEvents.AFTER_ENTITIES.register(context -> render(context));
     }
 
     public static void add(WorldFx fx) {
@@ -35,8 +34,7 @@ public final class WorldFxRenderer {
         }
     }
 
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Post event) {
+    private static void tick() {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null) {
             EFFECTS.clear();
@@ -66,35 +64,19 @@ public final class WorldFxRenderer {
         }
     }
 
-    @SubscribeEvent
-    static void onExtract(ExtractLevelRenderStateEvent event) {
-        if (!EFFECTS.isEmpty()) {
-            event.getRenderState().setRenderData(DATA_KEY, new Frame(List.copyOf(EFFECTS), event.getDeltaTracker().getGameTimeDeltaPartialTick(false)));
-        }
-    }
-
-    @SubscribeEvent
-    static void onSubmit(SubmitCustomGeometryEvent event) {
-        Frame frame = event.getLevelRenderState().getRenderData(DATA_KEY);
-        if (frame == null) {
+    private static void render(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
+        if (EFFECTS.isEmpty() || context.world() == null || context.consumers() == null || context.matrixStack() == null) {
             return;
         }
-        Vec3 camera = event.getLevelRenderState().cameraRenderState.pos;
-        float yaw = event.getLevelRenderState().cameraRenderState.yRot;
-        float pitch = event.getLevelRenderState().cameraRenderState.xRot;
-        PoseStack poseStack = event.getPoseStack();
-        SubmitNodeCollector collector = event.getSubmitNodeCollector();
-        for (WorldFx fx : frame.effects()) {
-            SeeThroughGeometry.submit(
-                collector,
-                poseStack,
-                TcRenderTypes.byBlend(fx.texture(), fx.blendMode(), fx.depthTest()),
-                !fx.depthTest(),
-                (pose, buffer) -> fx.render(new VertexQuadSink(pose, buffer), frame.partialTick(), camera, yaw, pitch)
-            );
+        Vec3 camera = context.camera().getPosition();
+        float yaw = context.camera().getYRot();
+        float pitch = context.camera().getXRot();
+        float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(false);
+        var pose = context.matrixStack().last();
+        for (WorldFx fx : List.copyOf(EFFECTS)) {
+            RenderType renderType = TcRenderTypes.byBlend(fx.texture(), fx.blendMode(), fx.depthTest());
+            var buffer = context.consumers().getBuffer(renderType);
+            fx.render(new VertexQuadSink(pose, buffer), partialTick, camera, yaw, pitch);
         }
-    }
-
-    private record Frame(List<WorldFx> effects, float partialTick) {
     }
 }
