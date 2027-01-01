@@ -13,6 +13,7 @@ import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.ClientNetwork;
 import thaumcraft.platform.baubles.BaubleMenus;
+import thaumcraft.platform.baubles.BaublesMenu;
 import thaumcraft.platform.baubles.OpenBaublesPayload;
 
 public final class BaublesClientEvents {
@@ -23,10 +24,9 @@ public final class BaublesClientEvents {
 
     public static void register() {
         KeyMappingHelper.registerKeyMapping(OPEN_KEY);
-        net.minecraft.core.Registry.register(
-            net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+        thaumcraft.client.platform.ClientRendererRegistry.menu(
             Thaumcraft.id("baubles"),
-            (menu, inventory, title) -> new BaublesScreen(menu, inventory, title)
+            (net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<BaublesMenu, BaublesScreen>) BaublesScreen::new
         );
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             while (OPEN_KEY.consumeClick()) {
