@@ -4,17 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.platform.WarpPostEffects;
 import thaumcraft.client.platform.WarpVignetteOverlay;
@@ -22,7 +18,6 @@ import thaumcraft.network.WarpEventPayload;
 import thaumcraft.registry.ModEffects;
 import thaumcraft.registry.ModSounds;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class WarpEffectClient {
     private static final Identifier DEATH_GAZE_SHADER = Thaumcraft.id("desaturatetc");
     private static final Identifier BLURRED_VISION_SHADER = Thaumcraft.id("blurtc");
@@ -57,8 +52,12 @@ public final class WarpEffectClient {
         return fogTicks;
     }
 
-    @SubscribeEvent
-    static void clientTick(ClientTickEvent.Post event) {
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> clientTick());
+        HudElementRegistry.attachElementAfter(VanillaHudElements.CAMERA_OVERLAYS, Thaumcraft.id("warp_vignette"), (graphics, deltaTracker) -> renderWarpVignette(graphics));
+    }
+
+    private static void clientTick() {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player != null) {
             boolean changedLevel = lastLevel != null && lastLevel != player.level();
@@ -100,23 +99,18 @@ public final class WarpEffectClient {
         }
     }
 
-    @SubscribeEvent
-    static void renderWarpVignette(RenderGuiLayerEvent.Post event) {
-        if (warpVignetteTicks <= 0 || !event.getName().equals(VanillaGuiLayers.CAMERA_OVERLAYS)) {
+    private static void renderWarpVignette(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
+        if (warpVignetteTicks <= 0) {
             return;
         }
         int alpha = Math.min(255, warpVignetteTicks * 255 / 20);
-        WarpVignetteOverlay.draw(event, alpha);
+        WarpVignetteOverlay.draw(graphics, alpha);
     }
 
-    @SubscribeEvent
-    static void renderWarpFog(ViewportEvent.RenderFog event) {
-        if (fogTarget > 0.0F && Minecraft.getInstance().player != null) {
-            float distanceScale = 1.0F - fogTarget * 8.0F;
-            event.scaleNearPlaneDistance(distanceScale);
-            event.scaleFarPlaneDistance(distanceScale);
-        }
+    public static float fogTarget() {
+        return fogTarget;
     }
+
 
     private static void syncPostEffects(LocalPlayer player) {
         List<Identifier> active = new ArrayList<>(4);
