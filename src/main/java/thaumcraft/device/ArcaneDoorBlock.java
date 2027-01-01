@@ -100,7 +100,7 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
             pos.getX() + 0.5,
             pos.getY() + 0.5,
             pos.getZ() + 0.5,
-            open ? BlockSetType.OAK.doorOpen() : BlockSetType.OAK.doorClose(),
+            open ? BlockSetType.DEFAULT_WOOD.doorOpen() : BlockSetType.OAK.doorClose(),
             SoundSource.BLOCKS,
             1.0F,
             level.getRandom().nextFloat() * 0.1F + 0.9F
