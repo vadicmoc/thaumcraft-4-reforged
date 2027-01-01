@@ -70,7 +70,7 @@ public final class NoteOverlay {
         int light = 0xF000F0;
         event.submitNodeCollector().submitText(poseStack, 1 - width / 2, 1, text.getVisualOrderText(), false, Font.DisplayMode.NORMAL, light, SHADOW_COLOR, 0, 0);
         poseStack.translate(0.0, 0.0, -0.1);
-        event.getSubmitNodeCollector().submitText(poseStack, -width / 2, 0, text.getVisualOrderText(), false, Font.DisplayMode.NORMAL, light, TEXT_COLOR, 0, 0);
+        event.submitNodeCollector().submitText(poseStack, -width / 2, 0, text.getVisualOrderText(), false, Font.DisplayMode.NORMAL, light, TEXT_COLOR, 0, 0);
         poseStack.popPose();
     }
 }
