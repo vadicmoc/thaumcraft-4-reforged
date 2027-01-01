@@ -1,6 +1,7 @@
 package thaumcraft.client.research;
 
 import java.util.List;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;
@@ -38,8 +39,20 @@ public final class ThaumometerClient implements ScanClientHooks.Scanner {
     private boolean attempted;
 
     public static void register() {
-        ScanClientHooks.setScanner(new ThaumometerClient());
+        ThaumometerClient scanner = new ThaumometerClient();
+        ScanClientHooks.setScanner(scanner);
         ScanClientHooks.setLocalPlayer(() -> Minecraft.getInstance().player);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            Player player = client.player;
+            if (player == null) {
+                return;
+            }
+            if (player.isUsingItem() && player.getUseItem().is(thaumcraft.registry.ModItems.THAUMOMETER.get())) {
+                scanner.useTick(player.level(), player, player.getUseItem(), 0);
+            } else {
+                scanner.stopUsing(player);
+            }
+        });
     }
 
     @Override
