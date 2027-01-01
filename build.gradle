@@ -47,12 +47,15 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
+def resolvedModVersion = project.version.toString()
+def brandingResources = layout.projectDirectory
+
 tasks.named('processResources', ProcessResources).configure {
-    inputs.property 'version', project.version
+    inputs.property 'version', resolvedModVersion
     filesMatching('fabric.mod.json') {
-        expand 'version': project.version
+        expand 'version': resolvedModVersion
     }
-    from(project.layout.projectDirectory) {
+    from(brandingResources) {
         include 'icon.png', 'poster.png'
         into 'assets/thaumcraft/textures/gui/branding'
     }
