@@ -30,8 +30,7 @@ public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity, Ba
         return new State();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(BannerBlockEntity banner) {
+        public AABB getRenderBoundingBox(BannerBlockEntity banner) {
         return new AABB(banner.getBlockPos()).expandTowards(0.0, 1.0, 0.0);
     }
 
