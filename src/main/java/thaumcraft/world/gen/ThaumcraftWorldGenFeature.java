@@ -9,13 +9,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.neoforged.neoforge.common.Tags;
+
 import thaumcraft.Thaumcraft;
 import thaumcraft.registry.ModBlocks;
 import thaumcraft.Config;
@@ -23,6 +27,7 @@ import thaumcraft.world.tree.GreatwoodTreeGenerator;
 import thaumcraft.world.tree.SilverwoodTreeGenerator;
 
 public record ThaumcraftWorldGenFeature() implements Feature {
+    private static final TagKey<Biome> MAGICAL_BIOMES = TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath("c", "is_magical"));
     public static final MapCodec<ThaumcraftWorldGenFeature> CODEC = MapCodec.unit(ThaumcraftWorldGenFeature::new);
 
     @Override
@@ -102,7 +107,7 @@ public record ThaumcraftWorldGenFeature() implements Feature {
         int z = chunkZ * 16 + random.nextInt(16);
         int y = height(level, x, z);
         Holder<Biome> biome = level.getBiome(new BlockPos(x, y, z));
-        boolean sandy = biome.is(Tags.Biomes.IS_DESERT) || biome.is(Tags.Biomes.IS_BADLANDS);
+        boolean sandy = biome.is(BiomeTags.IS_DESERT) || biome.is(BiomeTags.IS_BADLANDS);
         if (sandy && biome.value().getBaseTemperature() > 1.0F && random.nextInt(30) == 0) {
             generateFlowers(level, random, x, y, z, ModBlocks.CINDERPEARL.get().defaultBlockState());
         }
@@ -122,7 +127,7 @@ public record ThaumcraftWorldGenFeature() implements Feature {
     }
 
     public static boolean supportsSilverwood(Holder<Biome> biome) {
-        if (biome.is(Tags.Biomes.IS_MAGICAL)) {
+        if (biome.is(MAGICAL_BIOMES)) {
             return !biome.is(Thaumcraft.id("magical_forest")) && !biome.is(Thaumcraft.id("tainted_land"));
         }
         return biome.is(Biomes.WINDSWEPT_FOREST) || biome.is(Biomes.OLD_GROWTH_BIRCH_FOREST);
