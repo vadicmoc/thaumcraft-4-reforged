@@ -114,7 +114,7 @@ public class ArcaneKeyItem extends Item {
             BlockPos pos = link.pos();
             lines.add(styled(Component.translatable("tc.key9")));
             lines.add(styled(Component.translatable(link.type() == 0 ? "tc.key10" : "tc.key11")));
-            builder.accept(styled(Component.literal("x " + pos.getX() + ", z " + pos.getZ() + ", y " + pos.getY())));
+            lines.add(styled(Component.literal("x " + pos.getX() + ", z " + pos.getZ() + ", y " + pos.getY())));
         }
     }
 
