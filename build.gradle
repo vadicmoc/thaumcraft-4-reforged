@@ -38,6 +38,7 @@ sourceSets.main.java {
     // Optional recipe-viewer and shader integrations are ported separately.
     exclude 'thaumcraft/client/jei/**'
     exclude 'thaumcraft/client/rei/**'
+    exclude 'thaumcraft/client/platform/JeiWandSubtypes.java'
     exclude 'thaumcraft/compat/rei/**'
     exclude 'thaumcraft/client/platform/IrisCompat.java'
 }
