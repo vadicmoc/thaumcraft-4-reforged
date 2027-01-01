@@ -15,9 +15,9 @@ public final class GolemClientEvents {
     }
 
     public static void register() {
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GOLEM.getId(), GolemRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.TRAVELING_TRUNK.getId(), TravelingTrunkRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.GOLEM_BOBBER.getId(), GolemBobberRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.GOLEM.get()), GolemRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.TRAVELING_TRUNK.get()), TravelingTrunkRenderer::new);
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.GOLEM_BOBBER.get()), GolemBobberRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(GolemModelLayers.GOLEM, GolemModelLayers::golem);
         ModelLayerRegistry.registerModelLayer(GolemModelLayers.ACCESSORIES, GolemModelLayers::accessories);
