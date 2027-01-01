@@ -5,17 +5,15 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
 import thaumcraft.Thaumcraft;
 import thaumcraft.entity.golem.GolemKeys;
 import thaumcraft.entity.golem.GolemSnapshot;
 import thaumcraft.item.golem.GolemItems;
 import thaumcraft.item.golem.GolemPlacerItem;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class GolemItemTooltips {
     private static final String[] DECORATIONS = {"top_hat", "spectacles", "bowtie", "fez", "dart_launcher", "visor", "iron_plating", "mace_arm"};
     private static final String[] FLAGS = {"H", "G", "B", "F", "R", "V", "P", "M"};
@@ -23,10 +21,11 @@ public final class GolemItemTooltips {
     private GolemItemTooltips() {
     }
 
-    @SubscribeEvent
-    static void onTooltip(ItemTooltipEvent event) {
-        ItemStack stack = event.getItemStack();
-        List<Component> lines = event.getToolTip();
+    public static void register() {
+        ItemTooltipCallback.EVENT.register(GolemItemTooltips::onTooltip);
+    }
+
+    private static void onTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
         if (stack.getItem() instanceof GolemPlacerItem) {
             addGolem(lines, GolemKeys.snapshot(stack));
         }
