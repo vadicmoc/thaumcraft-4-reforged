@@ -25,7 +25,7 @@ public class BaublesButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         setPosition(screen.getLeftPos() + 66, screen.getTopPos() + 9);
         if (isHovered()) {
             graphics.blit(RenderPipelines.GUI_TEXTURED, BaublesScreen.TEXTURE, getX(), getY(), 210.0F, 48.0F, 10, 10, 256, 256);
