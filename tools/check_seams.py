@@ -36,6 +36,7 @@ OUTSIDE_CLIENT_PLATFORM = [
 GEOM_ALLOWED = ["java.*", "org.joml.*", "thaumcraft.client.geom.*"]
 
 OUTSIDE_CLIENT = [
+    "net.fabricmc.fabric.api.client.*",
     "net.minecraft.client.*",
     "thaumcraft.client.*",
     "com.mojang.blaze3d.*",
