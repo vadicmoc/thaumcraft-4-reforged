@@ -80,12 +80,11 @@ public final class Registration {
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
-        HolderGetter<Block> blocks = BuiltInRegistries.BLOCK.asLookup();
         Tool tool = new Tool(
             List.of(
-                Tool.Rule.deniesDrops(blocks.getOrThrow(material.incorrectForDrops())),
-                Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE), material.miningSpeed()),
-                Tool.Rule.minesAndDrops(blocks.getOrThrow(BlockTags.MINEABLE_WITH_SHOVEL), material.miningSpeed())
+                Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getTagOrEmpty(material.incorrectForDrops())),
+                Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getTagOrEmpty(BlockTags.MINEABLE_WITH_PICKAXE), material.miningSpeed()),
+                Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getTagOrEmpty(BlockTags.MINEABLE_WITH_SHOVEL), material.miningSpeed())
             ),
             1.0F,
             1,
