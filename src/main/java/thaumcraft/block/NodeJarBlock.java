@@ -91,7 +91,7 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
             }
         }
         level.levelEvent(2001, pos, Block.getId(defaultBlockState()));
-        level.playSound(player, pos, BuiltInRegistries.SOUND_EVENT.get(Identifier.fromNamespaceAndPath("minecraft", "block.glass.break")), SoundSource.BLOCKS, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
+        level.playSound(player, pos, BuiltInRegistries.SOUND_EVENT.getHolderOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.SOUND_EVENT, Identifier.fromNamespaceAndPath("minecraft", "block.glass.break"))).value(), SoundSource.BLOCKS, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         return InteractionResult.SUCCESS;
     }
 
