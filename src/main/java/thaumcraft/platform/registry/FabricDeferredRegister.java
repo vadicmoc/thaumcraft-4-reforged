@@ -46,9 +46,9 @@ public class FabricDeferredRegister<T> {
         return Identifier.fromNamespaceAndPath(this.namespace, path);
     }
 
-    public PendingRegistryEntry<T> register(String path, Supplier<? extends T> factory) {
+    public <V extends T> PendingRegistryEntry<V> register(String path, Supplier<? extends V> factory) {
         Identifier id = id(path);
-        PendingRegistryEntry<T> entry = new PendingRegistryEntry<>(id);
+        PendingRegistryEntry<V> entry = new PendingRegistryEntry<>(id);
         this.pending.add(() -> entry.bind(Registry.register(this.registry, id, factory.get())));
         return entry;
     }
