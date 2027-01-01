@@ -58,17 +58,17 @@ public class PechTradeMenu extends AbstractContainerMenu {
         if (this.pech != null) {
             this.pech.setTrading(true);
         }
-        addSlot(new Slot(tradeInventory, INPUT_SLOT, 36, 29));
+        addSlot(new Slot(tradeInventory, INPUT_SLOT, 36, 29, Slot.Section.INPUT));
         for (int index = 0; index < 4; index++) {
             addSlot(new OutputSlot(tradeInventory, OUTPUT_START + index, 106 + index % 2 * 18, 20 + index / 2 * 18));
         }
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142, Slot.Section.HOTBAR));
         }
     }
 
