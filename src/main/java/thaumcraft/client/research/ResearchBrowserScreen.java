@@ -629,7 +629,7 @@ public class ResearchBrowserScreen extends Screen {
                 if (localX >= 0 && localX < 24 && localY >= 0 && localY < 24) {
                     selectedCategory = tabs.get(index).key();
                     updateResearch();
-                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.CAMERACLACK.get(), 1.0F, 0.4F));
+                    minecraft.getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.CAMERACLACK.get()), 1.0F, 0.4F));
                     break;
                 }
             }
