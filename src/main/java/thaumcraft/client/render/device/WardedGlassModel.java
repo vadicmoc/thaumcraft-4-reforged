@@ -14,13 +14,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
+import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.client.render.ArchitectOverlay;
 import thaumcraft.registry.ModBlocks;
 
-public class WardedGlassModel implements DynamicBlockStateModel {
+public class WardedGlassModel implements BlockStateModel, FabricBlockStateModel {
     private final List<BlockStateModel> models;
     private final Material.Baked particle;
     @BakedQuad.MaterialFlags
@@ -89,7 +91,6 @@ public class WardedGlassModel implements DynamicBlockStateModel {
         return null;
     }
 
-    @Override
     @SuppressWarnings("unchecked")
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
         List<BakedQuad>[] faces = new List[6];
@@ -98,7 +99,7 @@ public class WardedGlassModel implements DynamicBlockStateModel {
         for (Direction direction : Direction.values()) {
             scratch.clear();
             random.setSeed(seed);
-            models.get(spriteIndex(level, pos, direction)).collectParts(level, pos, state, random, scratch);
+            models.get(spriteIndex(level, pos, direction)).collectParts(random, scratch);
             List<BakedQuad> quads = new ArrayList<>();
             for (BlockStateModelPart part : scratch) {
                 quads.addAll(part.getQuads(direction));
@@ -106,6 +107,20 @@ public class WardedGlassModel implements DynamicBlockStateModel {
             faces[direction.get3DDataValue()] = quads;
         }
         parts.add(new Part(faces, particle, flags));
+    }
+
+    @Override
+    public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
+        models.get(0).collectParts(random, parts);
+    }
+
+    @Override
+    public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, java.util.function.Predicate<@Nullable Direction> cullTest) {
+        List<BlockStateModelPart> parts = new ArrayList<>();
+        collectParts(level, pos, state, random, parts);
+        for (BlockStateModelPart part : parts) {
+            ((FabricBlockStateModelPart) part).emitQuads(emitter, cullTest);
+        }
     }
 
     @Override
@@ -124,7 +139,7 @@ public class WardedGlassModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+    public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         return flags;
     }
 
