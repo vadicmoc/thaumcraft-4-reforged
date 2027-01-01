@@ -98,7 +98,7 @@ public class WardingFocus extends FocusItem implements Architect {
                 }
                 if (level.getBlockEntity(pos) == null && isSolid(level, pos)) {
                     BlockState state = level.getBlockState(pos);
-                    int light = state.getLightEmission(level, pos);
+                    int light = state.getLightEmission();
                     level.setBlock(pos, ModBlocks.WARDED_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
                     if (level.getBlockEntity(pos) instanceof WardedBlockEntity warded) {
                         warded.ward(state, light, player.getUUID());
