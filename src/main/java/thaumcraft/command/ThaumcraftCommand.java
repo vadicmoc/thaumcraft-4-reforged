@@ -104,7 +104,7 @@ public final class ThaumcraftCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         LiteralCommandNode<CommandSourceStack> root = dispatcher.register(
             Commands.literal(Thaumcraft.MODID)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(source -> source.hasPermission(2))
                 .then(Commands.literal("help").executes(ThaumcraftCommand::help))
                 .then(
                     Commands.literal("fx")
@@ -133,7 +133,7 @@ public final class ThaumcraftCommand {
                         .then(Commands.literal("missing").executes(ThaumcraftCommand::aspectsMissing))
                         .then(
                             Commands.literal("item")
-                                .then(Commands.argument("item", ItemArgument.item(buildContext)).executes(ThaumcraftCommand::aspectsItem))
+                                .then(Commands.argument("item", ItemArgument.item()).executes(ThaumcraftCommand::aspectsItem))
                         )
                         .then(
                             Commands.literal("entity")
@@ -218,7 +218,7 @@ public final class ThaumcraftCommand {
                                                 .executes(context -> nodePlace(context, StringArgumentType.getString(context, "type"), null))
                                                 .then(
                                                     Commands.argument("modifier", StringArgumentType.word())
-                                                        .suggests((context, builder) -> SharedSuggestionProvider.suggest(nodeModifierNames(), builder))
+                                                        .suggests((context, builder) -> suggest(nodeModifierNames(), builder))
                                                         .executes(context -> nodePlace(
                                                             context,
                                                             StringArgumentType.getString(context, "type"),
