@@ -14,7 +14,6 @@ import thaumcraft.item.ResearchNotesItem;
 import thaumcraft.item.ScribingToolsItem;
 import thaumcraft.research.ResearchNote;
 import thaumcraft.research.ResearchNoteKeys;
-import thaumcraft.item.ScribingToolsItem;
 import thaumcraft.registry.ModMenus;
 
 public class ResearchTableMenu extends AbstractContainerMenu {
