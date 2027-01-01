@@ -19,3 +19,4 @@ accessible method net/minecraft/world/entity/Mob serverAiStep ()V
 accessible field net/minecraft/world/entity/item/ItemEntity age I
 accessible field net/minecraft/world/entity/item/ItemEntity pickupDelay I
 accessible field net/minecraft/client/renderer/entity/EntityRenderDispatcher equipmentAssets Lnet/minecraft/client/resources/model/EquipmentAssetManager;
+accessible field net/minecraft/world/entity/LivingEntity lastHurt F;
