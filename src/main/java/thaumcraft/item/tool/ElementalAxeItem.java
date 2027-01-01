@@ -89,7 +89,7 @@ public class ElementalAxeItem extends Item implements Repairable {
             Vec3 motion = item.getDeltaMovement().subtract(pull);
             item.setDeltaMovement(
                 Math.clamp(motion.x, -PULL_LIMIT, PULL_LIMIT),
-                Mth.clamp(motion.y, -PULL_LIMIT, PULL_LIMIT),
+                Math.clamp(motion.y, -PULL_LIMIT, PULL_LIMIT),
                 Mth.clamp(motion.z, -PULL_LIMIT, PULL_LIMIT)
             );
             item.needsSync = true;
