@@ -228,7 +228,7 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     private void drawLine(GuiGraphicsExtractor graphics, double x, double y, double x2, double y2) {
-        float alpha = Mth.clamp(0.3F + Mth.sin((float) (minecraft.player.tickCount + x)) * 0.3F + 0.3F, 0.0F, 1.0F);
+        float alpha = Math.clamp(0.3F + Mth.sin((float) (minecraft.player.tickCount + x)) * 0.3F + 0.3F, 0.0F, 1.0F);
         int color = ARGB.colorFromFloat(alpha, 0.0F, 0.6F, 0.8F);
         GuiLines.strip(graphics, new float[] {(float) x, (float) x2}, new float[] {(float) y, (float) y2}, new int[] {color, color}, true);
     }
