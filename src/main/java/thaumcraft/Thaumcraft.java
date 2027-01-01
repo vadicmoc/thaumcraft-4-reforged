@@ -92,6 +92,7 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.wand.WandEvents.register();
         thaumcraft.effect.WarpEffectEvents.register();
         thaumcraft.device.FluidItemEvents.register();
+        thaumcraft.device.NoteEvents.register();
     }
 
     public static Identifier id(String path) {
