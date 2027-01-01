@@ -4,15 +4,12 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.network.AspectTagsPayload;
 import thaumcraft.platform.ModNetwork;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class AspectSync {
     private static final List<Consumer<AspectRegistry>> REGISTRARS = new CopyOnWriteArrayList<>();
 
@@ -23,19 +20,18 @@ public final class AspectSync {
         REGISTRARS.add(registrar);
     }
 
-    @SubscribeEvent
-    public static void onServerStarted(ServerStartedEvent event) {
-        rebuild(event.getServer());
+    public static void register() {
+        ServerLifecycleEvents.SERVER_STARTED.register(AspectSync::rebuild);
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resourceManager, success) -> {
+            if (success) rebuild(server);
+        });
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> send(handler.player));
     }
 
-    @SubscribeEvent
-    public static void onDatapackSync(OnDatapackSyncEvent event) {
-        if (event.getPlayer() == null) {
-            rebuild(event.getPlayerList().getServer());
-        }
+    private static void send(net.minecraft.server.level.ServerPlayer player) {
         AspectRegistry registry = AspectRegistry.active();
         AspectTagsPayload payload = new AspectTagsPayload(registry.exportTags(), registry.exportEntities());
-        event.getRelevantPlayers().forEach(player -> ModNetwork.sendToPlayer(player, payload));
+        ModNetwork.sendToPlayer(player, payload);
     }
 
     public static void rebuild(MinecraftServer server) {
