@@ -4,7 +4,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -43,7 +42,7 @@ public final class TcRenderTypes {
     public static RenderType eldritchPortal(Identifier texture) {
         return ELDRITCH_PORTAL.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_eldritch_portal",
-            RenderSetup.builder(ModRenderPipelines.ELDRITCH_PORTAL)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.ELDRITCH_PORTAL)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .sortOnUpload()
@@ -54,7 +53,7 @@ public final class TcRenderTypes {
     public static RenderType eldritchSurface(Identifier texture) {
         return ELDRITCH.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_eldritch_surface",
-            RenderSetup.builder(ModRenderPipelines.ELDRITCH_SURFACE)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.ELDRITCH_SURFACE)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .createRenderSetup()
@@ -64,8 +63,7 @@ public final class TcRenderTypes {
     public static RenderType additive(Identifier texture) {
         return ADDITIVE.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_additive",
-            RenderSetup.builder(ModRenderPipelines.ADDITIVE_PARTICLE)
-                .setOitPipelines(ModRenderPipelines.OIT_ADDITIVE_PARTICLE)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.ADDITIVE_PARTICLE)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .createRenderSetup()
@@ -75,8 +73,7 @@ public final class TcRenderTypes {
     public static RenderType translucent(Identifier texture) {
         return TRANSLUCENT.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_translucent",
-            RenderSetup.builder(ModRenderPipelines.TRANSLUCENT_PARTICLE)
-                .setOitPipelines(RenderPipelines.OIT_PARTICLE)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.TRANSLUCENT_PARTICLE)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .createRenderSetup()
@@ -86,7 +83,7 @@ public final class TcRenderTypes {
     public static RenderType additiveNoDepth(Identifier texture) {
         return ADDITIVE_NO_DEPTH.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_additive_no_depth",
-            RenderSetup.builder(ModRenderPipelines.ADDITIVE_NO_DEPTH)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.ADDITIVE_NO_DEPTH)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .createRenderSetup()
@@ -96,7 +93,7 @@ public final class TcRenderTypes {
     public static RenderType translucentNoDepth(Identifier texture) {
         return TRANSLUCENT_NO_DEPTH.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_translucent_no_depth",
-            RenderSetup.builder(ModRenderPipelines.TRANSLUCENT_NO_DEPTH)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.TRANSLUCENT_NO_DEPTH)
                 .withTexture("Sampler0", key, () -> RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR))
                 .useLightmap()
                 .createRenderSetup()
@@ -137,8 +134,7 @@ public final class TcRenderTypes {
     public static RenderType entityTranslucentNoDepth(Identifier texture) {
         return ENTITY_TRANSLUCENT_NO_DEPTH.computeIfAbsent(texture, key -> RenderType.create(
             "thaumcraft_entity_translucent_no_depth",
-            RenderSetup.builder(ModRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH)
-                .setOitPipelines(RenderPipelines.OIT_ENTITY)
+            RenderSetup.nonOitBuilder(ModRenderPipelines.ENTITY_TRANSLUCENT_NO_DEPTH)
                 .withTexture("Sampler0", key)
                 .useLightmap()
                 .useOverlay()
