@@ -76,14 +76,21 @@ public class ShockFocus extends FocusItem {
         WandItem item = (WandItem) wand.getItem();
         ItemStack focus = Wands.getFocusItem(wand);
         if (this.isUpgradedWith(focus, EARTHSHOCK)) {
-            if (!item.consumeAllVis(wand, player, this.getVisCost(wand), !level.isClientSide(), false)) {
+            AspectList cost = this.getVisCost(wand);
+            if (!item.consumeAllVis(wand, player, cost, false, false)) {
                 return InteractionResult.PASS;
             }
             if (level instanceof ServerLevel serverLevel) {
                 ShockOrb orb = ShockOrb.create(serverLevel, player);
                 orb.area += this.getUpgradeLevel(focus, FocusUpgradeType.ENLARGE) * 2;
                 orb.damage = (int) (orb.damage + Wands.getFocusPotency(wand) * 1.33);
-                serverLevel.addFreshEntity(orb);
+                if (!serverLevel.addFreshEntity(orb)) {
+                    return InteractionResult.PASS;
+                }
+                if (!item.consumeAllVis(wand, player, cost, true, false)) {
+                    orb.discard();
+                    return InteractionResult.PASS;
+                }
                 serverLevel.playSound(
                     null,
                     orb.getX(),
