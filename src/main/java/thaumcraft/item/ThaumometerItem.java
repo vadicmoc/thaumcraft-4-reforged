@@ -37,9 +37,10 @@ public class ThaumometerItem extends Item {
     }
 
     @Override
-    public void onStopUsing(ItemStack stack, LivingEntity entity, int remainingTime) {
-        if (entity.level().isClientSide()) {
+    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTime) {
+        if (level.isClientSide()) {
             ScanClientHooks.stopUsing(entity);
         }
+        return false;
     }
 }
