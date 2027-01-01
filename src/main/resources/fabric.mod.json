@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "thaumcraft",
+  "version": "${version}",
+  "name": "Thaumcraft 4: Reforged",
+  "description": "Adding a touch of magic to Minecraft. Unofficial port of Thaumcraft 4.2.3.5.",
+  "authors": [
+    "Azanor (original)",
+    "overseas (port)"
+  ],
+  "contributors": [
+    "CovertJaguar",
+    "Dan Scott",
+    "Lorc",
+    "bonemouse",
+    "Scott Killen",
+    "Rorax",
+    "chicken_bones"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/thaumcraft/textures/gui/branding/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "thaumcraft.Thaumcraft"
+    ],
+    "client": [
+      "thaumcraft.client.ThaumcraftClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": ">=0.169.4+26.4"
+  },
+  "suggests": {
+    "jei": "*",
+    "roughlyenoughitems": "*",
+    "iris": "*"
+  }
+}
