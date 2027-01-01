@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -13,28 +12,25 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.client.resources.model.EquipmentClientInfo;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import org.jspecify.annotations.Nullable;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.fx.BoltRenderer;
 import thaumcraft.client.geom.LightningBolt;
@@ -42,11 +38,9 @@ import thaumcraft.item.armor.Hover;
 import thaumcraft.item.armor.HoverHarnessItem;
 import thaumcraft.registry.ModItems;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class HoverHarnessEffects {
     private static final ModelLayerLocation LAYER = new ModelLayerLocation(Thaumcraft.id("armor_hover_harness"), "main");
     private static final Map<Integer, Long> SHOCK_TIMES = new HashMap<>();
-    private static @Nullable HumanoidModel<HumanoidRenderState> model;
 
     private HoverHarnessEffects() {
     }
@@ -64,38 +58,29 @@ public final class HoverHarnessEffects {
         return LayerDefinition.create(mesh, 64, 32);
     }
 
-    @SubscribeEvent
-    static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(LAYER, HoverHarnessEffects::createLayer);
-    }
-
-    @SubscribeEvent
-    static void addLayers(EntityRenderersEvent.AddLayers event) {
-        model = new HumanoidModel<>(event.getEntityModels().bakeLayer(LAYER));
-        for (PlayerModelType skin : event.getSkins()) {
-            AvatarRenderer<AbstractClientPlayer> renderer = event.getPlayerRenderer(skin);
-            if (renderer != null) {
-                renderer.addLayer(new HoverHarnessLayer(renderer));
+    public static void register() {
+        ModelLayerRegistry.registerModelLayer(LAYER, HoverHarnessEffects::createLayer);
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
+            if (renderer instanceof AvatarRenderer<?> avatarRenderer) {
+                helper.register(new HoverHarnessLayer(avatarRenderer));
             }
-        }
-    }
-
-    @SubscribeEvent
-    static void registerExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new IClientItemExtensions() {
-            @Override
-            public Model getHumanoidArmorModel(ItemStack stack, EquipmentClientInfo.LayerType layerType, Model original) {
-                if (model == null) {
-                    model = new HumanoidModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(LAYER));
-                }
-                return layerType == EquipmentClientInfo.LayerType.HUMANOID_BABY ? original : model;
-            }
+        });
+        ArmorRenderer.register(context -> {
+            HumanoidModel<HumanoidRenderState> harnessModel = new HumanoidModel<>(context.getModelSet().bakeLayer(LAYER));
+            return (poseStack, collector, stack, state, slot, light, contextModel) -> {
+                if (slot != EquipmentSlot.CHEST) return;
+                ArmorRenderer.submitTransformCopyingModel(
+                    contextModel, state, harnessModel, state, true,
+                    (OrderedSubmitNodeCollector) collector, poseStack,
+                    thaumcraft.client.platform.TcRenderTypes.entityCutout(Thaumcraft.id("textures/model/hoverharness2.png")),
+                    light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF
+                );
+            };
         }, ModItems.HOVER_HARNESS.get());
+        ClientTickEvents.END_CLIENT_TICK.register(HoverHarnessEffects::onClientTick);
     }
 
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Post event) {
-        Minecraft minecraft = Minecraft.getInstance();
+    private static void onClientTick(Minecraft minecraft) {
         ClientLevel level = minecraft.level;
         if (level == null || minecraft.isPaused()) {
             SHOCK_TIMES.clear();
