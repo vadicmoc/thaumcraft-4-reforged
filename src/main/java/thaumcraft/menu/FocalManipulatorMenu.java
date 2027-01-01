@@ -54,7 +54,7 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
     }
 
     public ItemStack getFocusStack() {
-        return getSlot(0).getItem();
+        return slots.get(0).getItem();
     }
 
     @Override
