@@ -348,7 +348,7 @@ public final class ModItems {
     }
 
     private static PendingRegistryEntry<SpawnEggItem> spawnEgg(String name, RegistryEntry<? extends EntityType<?>> entityType) {
-        return ITEMS.registerItem(name, SpawnEggItem::new, properties -> properties.spawnEgg(entityType.get()));
+        return ITEMS.registerItem(name, SpawnEggItem::new, properties -> properties.spawns(entityType.get()));
     }
 
     public static void register() {
