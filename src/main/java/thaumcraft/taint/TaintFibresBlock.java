@@ -108,8 +108,4 @@ public class TaintFibresBlock extends Block {
         super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
-    @Override
-    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return 0;
-    }
 }
