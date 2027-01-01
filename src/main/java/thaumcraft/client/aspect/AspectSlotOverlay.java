@@ -5,24 +5,27 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.ClientConfig;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectHelper;
 import thaumcraft.aspect.AspectList;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class AspectSlotOverlay {
     private AspectSlotOverlay() {
     }
 
-    @SubscribeEvent
-    public static void onScreenRender(ScreenEvent.Render.Post event) {
-        if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) {
+    public static void register() {
+        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
+            if (screen instanceof AbstractContainerScreen<?>) {
+                ScreenEvents.afterExtract(screen).register(AspectSlotOverlay::onScreenRender);
+            }
+        });
+    }
+
+    private static void onScreenRender(net.minecraft.client.gui.screens.Screen eventScreen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickProgress) {
+        if (!(eventScreen instanceof AbstractContainerScreen<?> screen)) {
             return;
         }
         if (Minecraft.getInstance().hasShiftDown() == ClientConfig.showTags()) {
@@ -40,12 +43,11 @@ public final class AspectSlotOverlay {
         if (aspects.size() == 0) {
             return;
         }
-        GuiGraphicsExtractor graphics = event.getGuiGraphics();
         graphics.nextStratum();
         int index = 0;
         for (Aspect aspect : aspects.getAspectsSortedAmount()) {
-            int x = event.getMouseX() + 17 + index * 18 - 8;
-            int y = event.getMouseY() + 7 - 33 - 8;
+            int x = mouseX + 17 + index * 18 - 8;
+            int y = mouseY + 7 - 33 - 8;
             AspectRenderer.drawBack(graphics, x, y);
             if (AspectVisibility.isKnown(aspect)) {
                 AspectRenderer.drawTag(graphics, x, y, aspect, aspects.getAmount(aspect));
