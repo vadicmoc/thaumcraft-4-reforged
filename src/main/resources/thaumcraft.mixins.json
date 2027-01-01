@@ -10,7 +10,9 @@
     "BlockMixin",
     "BowItemMixin",
     "ResultSlotMixin",
-    "MobMixin"
+    "MobMixin",
+    "LivingEntityAccessor",
+    "ServerGamePacketListenerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
