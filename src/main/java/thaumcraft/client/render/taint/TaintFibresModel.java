@@ -167,7 +167,7 @@ public class TaintFibresModel implements BlockStateModel, FabricBlockStateModel 
             new Vector3f(quad.position2()).add(x, y, z),
             new Vector3f(quad.position3()).add(x, y, z),
             quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(),
-            quad.direction(), quad.materialInfo(), quad.bakedNormals(), quad.bakedColors()
+            quad.direction(), quad.materialInfo()
         );
     }
 
@@ -189,13 +189,12 @@ public class TaintFibresModel implements BlockStateModel, FabricBlockStateModel 
             material.itemGlintSpecialRenderType(),
             material.tintIndex(),
             material.shadeDirectionOverride(),
-            OVERLAY_LIGHT,
-            false
+            OVERLAY_LIGHT
         );
         return new BakedQuad(
             quad.position0(), quad.position1(), quad.position2(), quad.position3(),
             quad.packedUV0(), quad.packedUV1(), quad.packedUV2(), quad.packedUV3(),
-            quad.direction(), overlayMaterial, quad.bakedNormals(), quad.bakedColors()
+            quad.direction(), overlayMaterial
         );
     }
 
