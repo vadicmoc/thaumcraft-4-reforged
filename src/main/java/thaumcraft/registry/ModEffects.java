@@ -26,8 +26,8 @@ public final class ModEffects {
     private static Holder<MobEffect> register(String name, WarpMobEffect.Kind kind, int color) {
         var id = Thaumcraft.id(name);
         ResourceKey<MobEffect> key = ResourceKey.create(Registries.MOB_EFFECT, id);
-        Registry.register(BuiltInRegistries.MOB_EFFECT, id, new WarpMobEffect(kind, color));
-        return BuiltInRegistries.MOB_EFFECT.getHolderOrThrow(key);
+        MobEffect effect = Registry.register(BuiltInRegistries.MOB_EFFECT, id, new WarpMobEffect(kind, color));
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(effect);
     }
 
     public static void register() {
