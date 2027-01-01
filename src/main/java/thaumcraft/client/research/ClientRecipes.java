@@ -1,28 +1,28 @@
 package thaumcraft.client.research;
 
-import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeMap;
+import net.minecraft.world.item.crafting.RecipeManager;
 import org.jspecify.annotations.Nullable;
 
 public final class ClientRecipes {
-    private static RecipeMap recipes = RecipeMap.EMPTY;
+    private static @Nullable RecipeManager recipes;
 
     private ClientRecipes() {
     }
 
     public static void register() {
-        ClientRecipeSynchronizedEvent.EVENT.register((client, synchronizedRecipes) -> {
-            recipes = RecipeMap.createClient(java.util.List.copyOf(synchronizedRecipes.recipes()));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            recipes = client.level == null ? null : client.level.getRecipeManager();
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> recipes = RecipeMap.EMPTY);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> recipes = null);
     }
 
     public static @Nullable RecipeHolder<?> get(Identifier id) {
-        return recipes.byKey(ResourceKey.create(Registries.RECIPE, id));
+        RecipeManager manager = recipes;
+        return manager == null ? null : manager.byKey(ResourceKey.create(Registries.RECIPE, id)).orElse(null);
     }
 }
