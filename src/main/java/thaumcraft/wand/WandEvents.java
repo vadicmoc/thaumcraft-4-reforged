@@ -27,7 +27,10 @@ public final class WandEvents {
         if (focus == null || WandManager.isOnCooldown(player)) {
             return InteractionResult.PASS;
         }
-        WandManager.setCooldown(player, focus.getActivationCooldown(Wands.getFocusItem(stack)));
-        return focus.onFocusBlockStartBreak(stack, pos, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        if (focus.onFocusBlockStartBreak(stack, pos, player)) {
+            WandManager.setCooldown(player, focus.getActivationCooldown(Wands.getFocusItem(stack)));
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
     }
 }
