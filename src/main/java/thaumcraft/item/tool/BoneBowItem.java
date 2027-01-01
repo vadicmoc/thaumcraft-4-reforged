@@ -11,7 +11,6 @@ import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.EventHooks;
 import thaumcraft.item.gear.Repairable;
 
 public class BoneBowItem extends BowItem implements Repairable {
@@ -43,7 +42,7 @@ public class BoneBowItem extends BowItem implements Repairable {
         if (projectile.isEmpty()) {
             return false;
         }
-        int timeHeld = EventHooks.onArrowLoose(stack, level, player, getUseDuration(stack, entity) - remainingTime, true);
+        int timeHeld = getUseDuration(stack, entity) - remainingTime;
         if (timeHeld < 0) {
             return false;
         }
