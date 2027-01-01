@@ -89,7 +89,10 @@ public class CrucibleBlock extends Block implements EntityBlock {
             return InteractionResult.PASS;
         }
         if (stack.is(Items.WATER_BUCKET) && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible) {
-            if (!level.isClientSide() && crucible.getWaterAmount() + 1000 <= CrucibleBlockEntity.TANK_CAPACITY) {
+            if (crucible.getWaterAmount() + 1000 > CrucibleBlockEntity.TANK_CAPACITY) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide()) {
                 crucible.fillWater(1000);
                 player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
                 RandomSource random = level.getRandom();
@@ -97,7 +100,9 @@ public class CrucibleBlock extends Block implements EntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        // Unhandled items (food, other buckets, scrolls, etc.) must be allowed
+        // to continue to their own use/useOn implementation.
+        return InteractionResult.PASS;
     }
 
     @Override
