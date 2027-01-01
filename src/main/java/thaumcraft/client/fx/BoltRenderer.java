@@ -1,29 +1,20 @@
 package thaumcraft.client.fx;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import thaumcraft.Thaumcraft;
 import thaumcraft.client.geom.LightningBolt;
 import thaumcraft.client.geom.LightningGeometry;
 import thaumcraft.client.platform.TcRenderTypes;
 import thaumcraft.client.platform.VertexQuadSink;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID, value = Dist.CLIENT)
 public final class BoltRenderer {
-    private static final ContextKey<Frame> DATA_KEY = new ContextKey<>(Thaumcraft.id("lightning_bolts"));
     private static final Identifier LARGE = Thaumcraft.id("textures/misc/p_large.png");
     private static final Identifier SMALL = Thaumcraft.id("textures/misc/p_small.png");
     private static final float[][] OUTER_COLORS = {
@@ -50,86 +41,53 @@ public final class BoltRenderer {
     private BoltRenderer() {
     }
 
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(BoltRenderer::tick);
+        WorldRenderEvents.AFTER_ENTITIES.register(BoltRenderer::render);
+    }
+
     public static void add(LightningBolt bolt) {
         BOLTS.add(bolt.finalizeBolt());
     }
 
-    @SubscribeEvent
-    static void onClientTick(ClientTickEvent.Post event) {
-        Minecraft minecraft = Minecraft.getInstance();
+    private static void tick(Minecraft minecraft) {
         if (minecraft.level == null) {
             BOLTS.clear();
             return;
         }
-        if (minecraft.isPaused()) {
-            return;
-        }
+        if (minecraft.isPaused()) return;
         BOLTS.removeIf(bolt -> {
             bolt.tick();
             return bolt.isDead();
         });
     }
 
-    @SubscribeEvent
-    static void onExtract(ExtractLevelRenderStateEvent event) {
-        if (BOLTS.isEmpty()) {
-            return;
-        }
-        List<Snapshot> snapshots = new ArrayList<>(BOLTS.size());
-        for (LightningBolt bolt : BOLTS) {
-            snapshots.add(new Snapshot(bolt, bolt.age()));
-        }
-        event.getRenderState().setRenderData(DATA_KEY, new Frame(snapshots, event.getDeltaTracker().getGameTimeDeltaPartialTick(false)));
-    }
-
-    @SubscribeEvent
-    static void onSubmit(SubmitCustomGeometryEvent event) {
-        Frame frame = event.getLevelRenderState().getRenderData(DATA_KEY);
-        if (frame == null) {
-            return;
-        }
-        CameraRenderState camera = event.getLevelRenderState().cameraRenderState;
-        Vec3 look = Vec3.directionFromRotation(camera.xRot, camera.yRot);
-        PoseStack poseStack = event.getPoseStack();
-        SubmitNodeCollector collector = event.getSubmitNodeCollector();
-        for (Snapshot snapshot : frame.bolts()) {
-            LightningBolt bolt = snapshot.bolt();
-            if (camera.pos.distanceTo(new Vec3(bolt.startX(), bolt.startY(), bolt.startZ())) > VISIBLE_DISTANCE) {
-                continue;
-            }
+    private static void render(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context) {
+        if (BOLTS.isEmpty() || context.world() == null || context.consumers() == null || context.matrixStack() == null) return;
+        Vec3 camera = context.camera().getPosition();
+        Vec3 look = Vec3.directionFromRotation(context.camera().getXRot(), context.camera().getYRot());
+        float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(false);
+        var pose = context.matrixStack().last();
+        for (LightningBolt bolt : List.copyOf(BOLTS)) {
+            if (camera.distanceTo(new Vec3(bolt.startX(), bolt.startY(), bolt.startZ())) > VISIBLE_DISTANCE) continue;
             int type = Math.clamp(bolt.type(), 0, OUTER_COLORS.length - 1);
             boolean translucent = type == 5 || type == 6;
-            submitPass(collector, poseStack, LARGE, translucent, snapshot, frame.partialTick(), camera.pos, look, OUTER_COLORS[type], 0);
-            submitPass(collector, poseStack, SMALL, translucent, snapshot, frame.partialTick(), camera.pos, look, INNER_COLORS[type], 1);
+            submitPass(context, pose, LARGE, translucent, bolt, partialTick, camera, look, OUTER_COLORS[type], 0);
+            submitPass(context, pose, SMALL, translucent, bolt, partialTick, camera, look, INNER_COLORS[type], 1);
         }
     }
 
-    private static void submitPass(SubmitNodeCollector collector, PoseStack poseStack, Identifier texture, boolean translucent, Snapshot snapshot, float partialTick, Vec3 cameraPos, Vec3 look, float[] color, int pass) {
-        collector.submitCustomGeometry(
-            poseStack,
-            TcRenderTypes.of(translucent ? TcRenderTypes.Kind.TRANSLUCENT : TcRenderTypes.Kind.ADDITIVE, texture),
-            (pose, buffer) -> LightningGeometry.render(
-                snapshot.bolt(),
-                snapshot.age(),
-                partialTick,
-                (float) cameraPos.x,
-                (float) cameraPos.y,
-                (float) cameraPos.z,
-                (float) look.x,
-                (float) look.y,
-                (float) look.z,
-                color[0],
-                color[1],
-                color[2],
-                pass,
-                new VertexQuadSink(pose, buffer)
-            )
+    private static void submitPass(net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext context,
+                                   com.mojang.blaze3d.vertex.PoseStack.Pose pose, Identifier texture,
+                                   boolean translucent, LightningBolt bolt, float partialTick, Vec3 camera,
+                                   Vec3 look, float[] color, int pass) {
+        RenderType renderType = TcRenderTypes.of(translucent ? TcRenderTypes.Kind.TRANSLUCENT : TcRenderTypes.Kind.ADDITIVE, texture);
+        LightningGeometry.render(
+            bolt, bolt.age(), partialTick,
+            (float) camera.x, (float) camera.y, (float) camera.z,
+            (float) look.x, (float) look.y, (float) look.z,
+            color[0], color[1], color[2], pass,
+            new VertexQuadSink(pose, context.consumers().getBuffer(renderType))
         );
-    }
-
-    private record Snapshot(LightningBolt bolt, int age) {
-    }
-
-    private record Frame(List<Snapshot> bolts, float partialTick) {
     }
 }
