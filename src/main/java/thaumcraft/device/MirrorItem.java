@@ -57,6 +57,6 @@ public class MirrorItem extends BlockItem {
         if (link != null) {
             MirrorLinks.appendLink(link, builder);
         }
-        super.appendHoverText(stack, context, display, builder, flag);
+        super.appendHoverText(stack, context, display, builder);
     }
 }
