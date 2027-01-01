@@ -89,6 +89,7 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.research.ResearchEvents.register();
         thaumcraft.item.gear.RepairEvents.register();
         thaumcraft.research.WarpEvents.register();
+        thaumcraft.wand.WandEvents.register();
     }
 
     public static Identifier id(String path) {
