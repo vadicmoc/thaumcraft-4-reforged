@@ -54,7 +54,7 @@ public final class WarpEffectClient {
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> clientTick());
-        HudElementRegistry.attachElementAfter(VanillaHudElements.CAMERA_OVERLAYS, Thaumcraft.id("warp_vignette"), (graphics, deltaTracker) -> renderWarpVignette(graphics));
+        HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Thaumcraft.id("warp_vignette"), (graphics, deltaTracker) -> renderWarpVignette(graphics));
     }
 
     private static void clientTick() {
