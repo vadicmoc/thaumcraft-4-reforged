@@ -23,7 +23,7 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
         super(ModMenus.FOCAL_MANIPULATOR.get(), containerId);
         this.pos = pos;
         this.table = inventory.player.level().getBlockEntity(pos) instanceof FocalManipulatorBlockEntity entity ? entity : null;
-        Container container = table != null ? table : new SimpleContainer(1);
+        Container container = table != null && !inventory.player.level().isClientSide() ? table : new SimpleContainer(1);
         addSlot(new Slot(container, 0, 88, 60, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -51,6 +51,10 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
 
     public @Nullable FocalManipulatorBlockEntity table() {
         return table;
+    }
+
+    public ItemStack getFocusStack() {
+        return getSlot(0).getItem();
     }
 
     @Override
