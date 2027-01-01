@@ -1,38 +1,23 @@
 package thaumcraft.research;
 
-import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import thaumcraft.Thaumcraft;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 
-@EventBusSubscriber(modid = Thaumcraft.MODID)
 public final class ResearchEvents {
     private ResearchEvents() {
     }
 
-    @SubscribeEvent
-    static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            if (!Knowledge.get(player).isStarted()) {
-                ResearchManager.grantStartingPool(player);
-            }
-            ResearchManager.grantAutoUnlock(player);
-            Knowledge.sync(player);
-        }
+    public static void register() {
+        ServerPlayerEvents.JOIN.register(ResearchEvents::onLogin);
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> Knowledge.sync(newPlayer));
+        ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> Knowledge.sync(player));
     }
 
-    @SubscribeEvent
-    static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            Knowledge.sync(player);
+    private static void onLogin(net.minecraft.server.level.ServerPlayer player) {
+        if (!Knowledge.get(player).isStarted()) {
+            ResearchManager.grantStartingPool(player);
         }
-    }
-
-    @SubscribeEvent
-    static void onChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) {
-            Knowledge.sync(player);
-        }
+        ResearchManager.grantAutoUnlock(player);
+        Knowledge.sync(player);
     }
 }
