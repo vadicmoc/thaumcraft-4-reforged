@@ -244,8 +244,7 @@ public abstract class NodeRenderer<T extends BlockEntity> implements BlockEntity
         return true;
     }
 
-    @Override
-    public AABB getRenderBoundingBox(T entity) {
+        public AABB getRenderBoundingBox(T entity) {
         return new AABB(entity.getBlockPos()).inflate(8.0);
     }
 }
