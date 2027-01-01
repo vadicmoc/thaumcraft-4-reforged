@@ -64,7 +64,7 @@ public class Thaumcraft {
         thaumcraft.device.MirrorKeys.init();
         Platform.register();
         ModEffects.register();
-        ModFluids.register(modEventBus);
+        ModFluids.register();
         ModBlocks.register();
         ModItems.register();
         ModBlockEntities.register();
