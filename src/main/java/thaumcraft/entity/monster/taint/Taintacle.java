@@ -239,7 +239,7 @@ public class Taintacle extends Monster implements TaintedMob {
 
     private void faceTarget(Entity target) {
         float targetYaw = (float) (Math.atan2(target.getZ() - this.getZ(), target.getX() - this.getX()) * 180.0 / Math.PI) - 90.0F;
-        this.setYRot(this.getYRot() + Mth.clamp(Mth.wrapDegrees(targetYaw - this.getYRot()), -5.0F, 5.0F));
+        this.setYRot(this.getYRot() + Math.clamp(Mth.wrapDegrees(targetYaw - this.getYRot()), -5.0F, 5.0F));
     }
 
     private static boolean verticalOverlap(Entity left, Entity right) {
