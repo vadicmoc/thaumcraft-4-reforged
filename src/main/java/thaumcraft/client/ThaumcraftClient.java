@@ -51,6 +51,9 @@ public final class ThaumcraftClient implements ClientModInitializer {
         thaumcraft.client.color.ClientColorRegistration.register();
         thaumcraft.client.render.ItemRenderers.register();
         thaumcraft.client.render.WorldRenderers.register();
+        thaumcraft.client.platform.WorldFxRenderer.register();
+        thaumcraft.client.golem.GolemMarkerOverlay.register();
+        thaumcraft.client.WarpEffectClient.register();
         ArmorModels.register();
         Fx.set(new ClientFx());
         MachineFx.set(new MachineClientFx());
