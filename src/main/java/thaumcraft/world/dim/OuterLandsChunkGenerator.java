@@ -9,7 +9,6 @@ import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -19,7 +18,7 @@ import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
-import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
@@ -53,7 +52,6 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
         Blender blender,
         RandomState randomState,
         StructureManager structureManager,
-        BiomeManager biomeManager,
         @Nullable WorldGenRegion carverBiomeRegion,
         Set<Holder<Biome>> possibleBiomes
     ) {
@@ -71,18 +69,11 @@ public final class OuterLandsChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor heightAccessor, RandomState randomState) {
-        return heightAccessor.getMinY();
-    }
-
-    @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor heightAccessor, RandomState randomState) {
-        BlockState[] blocks = new BlockState[heightAccessor.getHeight()];
-        java.util.Arrays.fill(blocks, Blocks.AIR.defaultBlockState());
-        return new NoiseColumn(heightAccessor.getMinY(), blocks);
+        return new NoiseColumn(heightAccessor.getMinY(), heightAccessor.getHeight(), Blocks.AIR.defaultBlockState());
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
+    public void addDebugScreenInfo(BiConsumer<String, String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
     }
 }
