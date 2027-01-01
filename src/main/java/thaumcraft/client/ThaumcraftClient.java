@@ -1,6 +1,7 @@
 package thaumcraft.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.core.Registry;
 import thaumcraft.Thaumcraft;
@@ -30,6 +31,11 @@ public final class ThaumcraftClient implements ClientModInitializer {
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
         ClientConfig.load();
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.player != null) {
+                thaumcraft.item.armor.ArmorEvents.tickPlayer(client.player);
+            }
+        });
         ClientPayloadHandlers.register();
         thaumcraft.client.gear.GearTooltips.register();
         thaumcraft.client.wand.WandTooltips.register();
