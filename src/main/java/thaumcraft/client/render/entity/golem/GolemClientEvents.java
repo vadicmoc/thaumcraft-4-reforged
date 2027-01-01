@@ -24,8 +24,8 @@ public final class GolemClientEvents {
         ModelLayerRegistry.registerModelLayer(GolemModelLayers.MARKER, GolemModelLayers::marker);
         ModelLayerRegistry.registerModelLayer(GolemModelLayers.TRUNK, GolemModelLayers::trunk);
 
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("golem"), GolemScreen::new);
-        Registry.register(BuiltInClientRegistries.MENU_SCREEN, Thaumcraft.id("traveling_trunk"), TravelingTrunkScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("golem"), GolemScreen::new);
+        thaumcraft.client.platform.ClientRendererRegistry.menu(Thaumcraft.id("traveling_trunk"), TravelingTrunkScreen::new);
 
         Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Thaumcraft.id("golem_advanced"), GolemAdvancedProperty.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Thaumcraft.id("golem_has_core"), GolemHasCoreProperty.MAP_CODEC);
