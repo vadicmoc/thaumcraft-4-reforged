@@ -3,6 +3,7 @@ package thaumcraft.entity.projectile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
@@ -43,7 +44,7 @@ public class BottleTaint extends ThrowableItemProjectile {
         }
         AABB area = getBoundingBox().inflate(5.0);
         for (LivingEntity living : serverLevel.getEntitiesOfClass(LivingEntity.class, area)) {
-            if (!(living instanceof TaintedMob) && !living.getType().getTags().anyMatch(net.minecraft.tags.EntityTypeTags.UNDEAD::equals)) {
+            if (!(living instanceof TaintedMob) && !living.getType().is(EntityTypeTags.UNDEAD)) {
                 EffectHooks.applyTaintPoison(living, 100, 0);
             }
         }
