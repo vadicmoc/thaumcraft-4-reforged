@@ -150,7 +150,7 @@ public class WandItem extends Item implements Architect {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
+    public void inventoryTick(ItemStack stack, Level level, Entity owner, int slot, boolean selected) {
         if (owner instanceof Player player) {
             RodUpdate update = Wands.getRod(stack).onUpdate();
             if (update != null) {
