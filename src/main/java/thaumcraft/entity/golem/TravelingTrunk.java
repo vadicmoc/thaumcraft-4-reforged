@@ -111,7 +111,7 @@ public class TravelingTrunk extends Mob implements MenuProvider {
     }
 
     private void setAnger(int anger) {
-        entityData.set(ANGER, Mth.clamp(anger, 0, 32767));
+        entityData.set(ANGER, Math.clamp(anger, 0, 32767));
     }
 
     public float getLidOpen(float partialTick) {
@@ -279,7 +279,7 @@ public class TravelingTrunk extends Mob implements MenuProvider {
         if (!onGround() && getDeltaMovement().y < 0 && !isInWater()) lidRotation += 0.015F;
         if ((onGround() || isInWater()) && !isOpen()) lidRotation = Math.max(0, lidRotation - 0.1F);
         if (isOpen()) lidRotation += 0.035F;
-        lidRotation = Mth.clamp(lidRotation, 0, isOpen() ? 0.5F : 0.2F);
+        lidRotation = Math.clamp(lidRotation, 0, isOpen() ? 0.5F : 0.2F);
     }
 
     private @Nullable Entity resolveOwner() {
