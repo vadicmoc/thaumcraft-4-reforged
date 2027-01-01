@@ -10,7 +10,7 @@ import net.minecraft.world.item.crafting.RecipeMap;
 import org.jspecify.annotations.Nullable;
 
 public final class ClientRecipes {
-    private static RecipeMap recipes = RecipeMap.create(java.util.List.of());
+    private static RecipeMap recipes = RecipeMap.EMPTY;
 
     private ClientRecipes() {
     }
