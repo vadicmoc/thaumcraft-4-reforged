@@ -88,7 +88,7 @@ public final class EldritchContent {
 
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity> RegistryEntry<BlockEntityType<T>> registerBlockEntity(String id, net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier<T> factory, Block... blocks) {
         Identifier key = Thaumcraft.id(id);
-        return new RegistryEntry<>(key, Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, FabricBlockEntityTypeBuilder.create(factory, blocks).build()));
+        return new RegistryEntry<>(key, Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, key, FabricBlockEntityTypeBuilder.create((pos, state) -> factory.create(pos, state), blocks).build()));
     }
 
     public static void register() {
