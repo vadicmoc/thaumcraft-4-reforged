@@ -11,7 +11,7 @@ public class BaubleSlot extends Slot {
     private final BaubleType type;
 
     public BaubleSlot(BaubleInventory baubles, BaubleType type, int index, int x, int y) {
-        super(baubles, index, x, y);
+        super(baubles, index, x, y, Slot.Section.EQUIPMENT);
         this.baubles = baubles;
         this.type = type;
     }
