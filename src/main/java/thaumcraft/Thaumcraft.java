@@ -43,6 +43,9 @@ public final class Thaumcraft implements ModInitializer {
     public void onInitialize() {
         Config.load();
         StartupConfig.load();
+        // Register player attachments and their network/menu hooks before
+        // any player data can be decoded by the game.
+        Platform.register();
         thaumcraft.entity.golem.GolemKeys.init();
         AspectKeys.init();
         WandKeys.init();
@@ -57,7 +60,6 @@ public final class Thaumcraft implements ModInitializer {
         WardedKeys.init();
         ChampionKeys.init();
         thaumcraft.device.MirrorKeys.init();
-        Platform.register();
         thaumcraft.item.tool.ToolAttackEvents.register();
         thaumcraft.item.tool.PlayerItemTickEvents.register();
         ModEffects.register();
