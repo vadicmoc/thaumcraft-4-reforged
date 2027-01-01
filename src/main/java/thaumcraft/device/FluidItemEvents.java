@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
@@ -38,7 +37,7 @@ public final class FluidItemEvents {
     }
 
     private static void onLivingDeath(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
-        if (!source.is(ModDamageTypes.DISSOLVE) || !entity.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+        if (!source.is(ModDamageTypes.DISSOLVE)) {
             return;
         }
         AspectList aspects = ScanManager.entityAspects(entity);
