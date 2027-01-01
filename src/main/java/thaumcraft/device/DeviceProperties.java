@@ -1,7 +1,10 @@
 package thaumcraft.device;
 
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import thaumcraft.Thaumcraft;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -9,19 +12,11 @@ import net.minecraft.world.level.material.PushReaction;
 import thaumcraft.registry.ModSounds;
 
 public final class DeviceProperties {
-    private DeviceProperties() {
-    }
+    public static final ResourceKey<BlockSoundSet> AIRY_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Thaumcraft.id("airy"));
+    public static final ResourceKey<BlockSoundSet> CRYSTAL_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Thaumcraft.id("crystal"));
+    public static final ResourceKey<BlockSoundSet> MIRROR_SOUND = ResourceKey.create(Registries.BLOCK_SOUND_SET, Thaumcraft.id("mirror"));
 
-    private static SoundType airySound() {
-        return new SoundType(
-            0.0F,
-            1.0F,
-            SoundEvents.WOOL_BREAK,
-            SoundEvents.WOOL_STEP,
-            SoundEvents.WOOL_PLACE,
-            SoundEvents.WOOL_HIT,
-            SoundEvents.WOOL_FALL
-        );
+    private DeviceProperties() {
     }
 
     private static BlockBehaviour.Properties airy(BlockBehaviour.Properties properties) {
@@ -29,7 +24,7 @@ public final class DeviceProperties {
             .mapColor(MapColor.NONE)
             .noCollision()
             .noOcclusion()
-            .sound(airySound())
+            .sound(AIRY_SOUND)
             .isValidSpawn((state, level, pos, type) -> false)
             .isSuffocating((state, level, pos) -> false)
             .isViewBlocking((state, level, pos, box) -> false);
@@ -48,28 +43,19 @@ public final class DeviceProperties {
     }
 
     public static BlockBehaviour.Properties metalDevice(BlockBehaviour.Properties properties) {
-        return properties.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 17.0F).sound(SoundType.METAL).noOcclusion();
+        return properties.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 17.0F).sound(BlockSoundSets.METAL).noOcclusion();
     }
 
     public static BlockBehaviour.Properties woodDevice(BlockBehaviour.Properties properties, float resistance) {
-        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F, resistance).sound(SoundType.WOOD);
+        return properties.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.5F, resistance).sound(BlockSoundSets.WOOD);
     }
 
     public static BlockBehaviour.Properties crystal(BlockBehaviour.Properties properties) {
-        SoundType sound = new SoundType(
-            1.0F,
-            1.0F,
-            ModSounds.CRYSTAL.get(),
-            ModSounds.CRYSTAL.get(),
-            ModSounds.CRYSTAL.get(),
-            ModSounds.CRYSTAL.get(),
-            ModSounds.CRYSTAL.get()
-        );
         return properties
             .mapColor(MapColor.QUARTZ)
             .instrument(NoteBlockInstrument.HAT)
             .strength(0.7F, 1.0F)
-            .sound(sound)
+            .sound(CRYSTAL_SOUND)
             .lightLevel(state -> 7)
             .noOcclusion()
             .isSuffocating((state, level, pos) -> false)
