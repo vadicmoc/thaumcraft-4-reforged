@@ -82,7 +82,7 @@ public final class Registration {
     }
 
     private static HolderSet<Block> blockTag(TagKey<Block> tag) {
-        return BuiltInRegistries.BLOCK.getTag(tag).orElseGet(HolderSet::empty);
+        return HolderSet.direct(BuiltInRegistries.BLOCK.getTagOrEmpty(tag).stream().toList());
     }
 
     public static Item.Properties pickaxeAndShovel(Item.Properties properties, TcToolMaterial material, float attackDamage, float attackSpeed) {
