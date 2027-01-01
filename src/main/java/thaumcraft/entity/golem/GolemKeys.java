@@ -11,7 +11,7 @@ import thaumcraft.infusion.InfusionKeys;
 import thaumcraft.platform.StackKey;
 
 public final class GolemKeys {
-    public static final StackKey<Optional<thaumcraft.platform.FluidStack>> FLUID = StackKey.register("golem_fluid", net.neoforged.neoforge.fluids.FluidStackTemplate.CODEC.optionalFieldOf("fluid").codec(), ByteBufCodecs.optional(net.neoforged.neoforge.fluids.FluidStackTemplate.STREAM_CODEC));
+    public static final StackKey<Optional<thaumcraft.platform.FluidStack>> FLUID = StackKey.register("golem_fluid", thaumcraft.platform.FluidStack.CODEC.optionalFieldOf("fluid").codec(), ByteBufCodecs.optional(thaumcraft.platform.FluidStack.STREAM_CODEC));
     public static final StackKey<String> ESSENTIA = StackKey.register("golem_essentia", Codec.STRING, ByteBufCodecs.STRING_UTF8);
     public static final StackKey<Integer> ESSENTIA_AMOUNT = StackKey.register("golem_essentia_amount", Codec.INT, ByteBufCodecs.VAR_INT);
     public static final StackKey<Integer> TRUNK_UPGRADE = StackKey.register("trunk_upgrade", Codec.intRange(-1, 5), ByteBufCodecs.VAR_INT);
