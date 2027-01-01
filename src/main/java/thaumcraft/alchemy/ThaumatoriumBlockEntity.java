@@ -21,6 +21,7 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -28,7 +29,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectContainer;
@@ -244,7 +244,9 @@ public class ThaumatoriumBlockEntity extends TcBlockEntity implements AspectCont
         UUID playerId = currentCraft < recipePlayers.size() ? recipePlayers.get(currentCraft) : null;
         Player player = playerId == null ? null : level.getPlayerByUUID(playerId);
         if (player != null) {
-            EventHooks.firePlayerCraftingEvent(player, dropped, new SimpleContainer(stack.copyWithCount(1)));
+            if (player instanceof ServerPlayer serverPlayer) {
+                thaumcraft.research.WarpCraftingEvents.onItemCrafted(serverPlayer, dropped);
+            }
         }
         Direction facing = getFacing();
         BlockPos outputPos = worldPosition.relative(facing);
