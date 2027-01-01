@@ -41,8 +41,12 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractBackground(graphics)
         sheet(graphics, leftPos, topPos, imageWidth, imageHeight, 0, 0);
         ArcaneSpaBlockEntity spa = menu.spa();
         if (spa == null) {
@@ -69,8 +73,12 @@ public class ArcaneSpaScreen extends AbstractContainerScreen<ArcaneSpaMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float partialTick = graphics.partialTicks();
+        
+        super.extractRenderState(graphics)
         ArcaneSpaBlockEntity spa = menu.spa();
         if (spa == null) {
             return;
