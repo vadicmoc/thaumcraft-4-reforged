@@ -10,8 +10,8 @@ public final class MachineRenderers {
     }
 
     public static void register() {
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ARCANE_BORE.getId(), ArcaneBoreRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.ARCANE_BORE_BASE.getId(), ArcaneBoreBaseRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(ModBlockEntities.ARCANE_BORE.getId(), ArcaneBoreRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(ModBlockEntities.ARCANE_BORE_BASE.getId(), ArcaneBoreBaseRenderer::new);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("arcane_bore_base"), MachineSpecialRenderers.BoreBase.Unbaked.MAP_CODEC);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, Thaumcraft.id("arcane_bore"), MachineSpecialRenderers.Bore.Unbaked.MAP_CODEC);
     }
