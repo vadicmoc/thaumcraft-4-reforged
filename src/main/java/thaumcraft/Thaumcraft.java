@@ -68,6 +68,7 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.registry.EldritchEntities.register();
         thaumcraft.registry.EldritchWorld.register();
         ModCreativeTabs.register();
+        thaumcraft.device.BannerItem.register();
         ModSounds.register();
         ModFeatures.register();
         thaumcraft.world.gen.ModBiomeSpawns.register();
@@ -109,6 +110,9 @@ public final class Thaumcraft implements ModInitializer {
         thaumcraft.infusion.InfusionTriggers.register();
         thaumcraft.wand.ThaumonomiconTrigger.register();
         thaumcraft.device.InfernalFurnaceTriggers.register();
+        thaumcraft.command.ThaumcraftCommand.register();
+        thaumcraft.command.OuterLandsCommand.register();
+        thaumcraft.world.dim.MazeHandler.register();
     }
 
     public static Identifier id(String path) {
