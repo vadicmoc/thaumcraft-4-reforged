@@ -202,7 +202,7 @@ public final class ThaumcraftCommand {
                                                 .executes(context -> warpAdd(context, WarpType.STICKY))
                                                 .then(
                                                     Commands.argument("type", StringArgument.word())
-                                                        .suggests((context, builder) -> suggest(WARP_TYPES, builder))
+                                                        .suggests(serverSuggest(WARP_TYPES::stream))
                                                         .executes(context -> warpAdd(context, warpType(StringArgument.getString(context, "type"))))
                                                 )
                                         )
