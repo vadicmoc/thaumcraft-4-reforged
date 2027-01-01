@@ -50,8 +50,7 @@ public class ArcaneBoreRenderer implements BlockEntityRenderer<ArcaneBoreBlockEn
         BoreRendering.bore(collector, poseStack, state.lightCoords, new BoreRendering.BoreState(state.rotX, state.rotZ, state.baseDown, state.topRotation, state.hasFocus, state.vortexRotation));
     }
 
-    @Override
-    public AABB getRenderBoundingBox(ArcaneBoreBlockEntity entity) {
+        public AABB getRenderBoundingBox(ArcaneBoreBlockEntity entity) {
         return new AABB(entity.getBlockPos()).inflate(1.0);
     }
 }
