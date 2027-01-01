@@ -14,15 +14,15 @@ public final class EldritchBossRenderers {
     }
 
     public static void register() {
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, EldritchEntities.ELDRITCH_GOLEM.getId(), EldritchGolemRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, EldritchEntities.ELDRITCH_WARDEN.getId(), EldritchWardenRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, EldritchEntities.CULTIST_LEADER.getId(), CultistLeaderRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, EldritchEntities.TAINTACLE_GIANT.getId(), TaintacleGiantRenderer::new);
-        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, EldritchEntities.CULTIST_PORTAL.getId(), CultistPortalRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.ELDRITCH_GOLEM.getId(), EldritchGolemRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.ELDRITCH_WARDEN.getId(), EldritchWardenRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.CULTIST_LEADER.getId(), CultistLeaderRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.TAINTACLE_GIANT.getId(), TaintacleGiantRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.entity(EldritchEntities.CULTIST_PORTAL.getId(), CultistPortalRenderer::new);
 
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EldritchContent.ELDRITCH_BLOCK_ENTITY.getId(), EldritchBlockRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EldritchContent.ELDRITCH_PORTAL_ENTITY.getId(), EldritchPortalBlockRenderer::new);
-        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, EldritchContent.ELDRITCH_NOTHING_ENTITY.getId(), EldritchNothingRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_BLOCK_ENTITY.getId(), EldritchBlockRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_PORTAL_ENTITY.getId(), EldritchPortalBlockRenderer::new);
+        thaumcraft.client.platform.ClientRendererRegistry.blockEntity(EldritchContent.ELDRITCH_NOTHING_ENTITY.getId(), EldritchNothingRenderer::new);
 
         ModelLayerRegistry.registerModelLayer(EldritchGolemModel.LAYER, EldritchGolemModel::createBodyLayer);
     }
