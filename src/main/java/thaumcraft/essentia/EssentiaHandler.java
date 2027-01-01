@@ -82,7 +82,7 @@ public final class EssentiaHandler {
         }
         for (BlockPos source : SOURCES.get(tileLocation)) {
             if (!(level.getBlockEntity(source) instanceof AspectSource sourceTile)) {
-                break;
+                continue;
             }
             if (sourceTile.doesContainerContainAmount(aspect, 1)) {
                 return true;
