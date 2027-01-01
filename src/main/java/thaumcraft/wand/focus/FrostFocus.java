@@ -57,34 +57,47 @@ public class FrostFocus extends FocusItem {
     @Override
     public InteractionResult onFocusRightClick(ItemStack wand, Level level, Player player, @Nullable HitResult hit) {
         WandItem item = (WandItem) wand.getItem();
-        if (level instanceof ServerLevel serverLevel && item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
-            ItemStack focus = Wands.getFocusItem(wand);
-            int potency = Wands.getFocusPotency(wand);
-            int frosty = this.getUpgradeLevel(focus, FocusUpgradeType.ALCHEMISTS_FROST);
-            FrostShard shard = null;
-            if (this.isUpgradedWith(focus, SCATTERSHOT)) {
-                for (int index = 0; index < 5 + potency * 2; index++) {
-                    shard = FrostShard.create(serverLevel, player, 8.0F);
-                    shard.setDamage(1.0F);
-                    shard.setFragile(true);
-                    shard.setFrosty(frosty);
-                    serverLevel.addFreshEntity(shard);
-                }
-            } else if (this.isUpgradedWith(focus, ICEBOULDER)) {
-                shard = FrostShard.create(serverLevel, player, 1.0F);
-                shard.setDamage(4 + potency * 2);
-                shard.setBounce(0.8);
-                shard.bounceLimit = 6;
-                shard.setFrosty(frosty);
-                serverLevel.addFreshEntity(shard);
-            } else {
-                shard = FrostShard.create(serverLevel, player, 1.0F);
-                shard.setDamage((float) (3.0 + potency * 1.5));
-                shard.setFrosty(frosty);
-                serverLevel.addFreshEntity(shard);
-            }
-            serverLevel.playSound(null, shard.getX(), shard.getY(), shard.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
         }
+        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+            return InteractionResult.PASS;
+        }
+        ItemStack focus = Wands.getFocusItem(wand);
+        int potency = Wands.getFocusPotency(wand);
+        int frosty = this.getUpgradeLevel(focus, FocusUpgradeType.ALCHEMISTS_FROST);
+        FrostShard shard = null;
+        if (this.isUpgradedWith(focus, SCATTERSHOT)) {
+            for (int index = 0; index < 5 + potency * 2; index++) {
+                FrostShard next = FrostShard.create(serverLevel, player, 8.0F);
+                next.setDamage(1.0F);
+                next.setFragile(true);
+                next.setFrosty(frosty);
+                if (serverLevel.addFreshEntity(next)) {
+                    shard = next;
+                }
+            }
+        } else if (this.isUpgradedWith(focus, ICEBOULDER)) {
+            shard = FrostShard.create(serverLevel, player, 1.0F);
+            shard.setDamage(4 + potency * 2);
+            shard.setBounce(0.8);
+            shard.bounceLimit = 6;
+            shard.setFrosty(frosty);
+            if (!serverLevel.addFreshEntity(shard)) {
+                return InteractionResult.PASS;
+            }
+        } else {
+            shard = FrostShard.create(serverLevel, player, 1.0F);
+            shard.setDamage((float) (3.0 + potency * 1.5));
+            shard.setFrosty(frosty);
+            if (!serverLevel.addFreshEntity(shard)) {
+                return InteractionResult.PASS;
+            }
+        }
+        if (shard == null) {
+            return InteractionResult.PASS;
+        }
+        serverLevel.playSound(null, shard.getX(), shard.getY(), shard.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS, 0.4F, 1.0F + serverLevel.getRandom().nextFloat() * 0.1F);
         return InteractionResult.SUCCESS;
     }
 
