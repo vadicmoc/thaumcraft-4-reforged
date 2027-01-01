@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import thaumcraft.Thaumcraft;
 import thaumcraft.crafting.CraftingRecipeRef;
 import thaumcraft.crafting.TcRecipes;
 
