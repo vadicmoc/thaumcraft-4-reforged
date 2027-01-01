@@ -38,8 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.aspect.AspectHelper;
@@ -388,7 +387,7 @@ public class ArcaneBoreBlockEntity extends TcBlockEntity implements Container, M
 
     private void repair(ServerLevel serverLevel) {
         if (fakePlayer == null) {
-            fakePlayer = FakePlayerFactory.get(serverLevel, new GameProfile(UUID.nameUUIDFromBytes("FakeThaumcraftBore".getBytes()), "FakeThaumcraftBore"));
+            fakePlayer = FakePlayer.get(serverLevel, new GameProfile(UUID.nameUUIDFromBytes("FakeThaumcraftBore".getBytes()), "FakeThaumcraftBore"));
         }
         ItemStack pickaxe = items.get(PICKAXE_SLOT);
         if (repairCounter++ % 40L == 0L && pickaxe.isDamaged()) {
