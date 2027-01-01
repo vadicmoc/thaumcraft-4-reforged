@@ -197,18 +197,9 @@ public class ArcanePressurePlateBlock extends Block implements EntityBlock, Wand
                 case 1 -> "tc.device.plate_not_you";
                 default -> "tc.device.plate_only_you";
             }));
-            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.1F, 0.9F);
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 0.1F, 0.9F);
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
-        return false;
-    }
-
-    @Override
-    public void onBlockExploded(BlockState state, ServerLevel level, BlockPos pos, Explosion explosion) {
     }
 
     @Override
