@@ -99,8 +99,6 @@ public class WardingFocus extends FocusItem implements Architect {
         if (until != null && until > now) {
             return InteractionResult.SUCCESS;
         }
-        DELAY.put(key, now + 500L);
-
         WandItem wandItem = (WandItem) wand.getItem();
         boolean changed = false;
         if (warding) {
@@ -140,6 +138,7 @@ public class WardingFocus extends FocusItem implements Architect {
         if (!changed) {
             return InteractionResult.PASS;
         }
+        DELAY.put(key, now + 500L);
         level.playSound(null, origin, ModSounds.ZAP.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
         return InteractionResult.SUCCESS;
     }
