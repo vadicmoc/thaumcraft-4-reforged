@@ -390,6 +390,9 @@ public class CrucibleBlockEntity extends TcBlockEntity implements AspectContaine
 
     @Override
     public InteractionResult onWandUse(Level level, BlockPos pos, Player player, ItemStack wand) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide() && player.isShiftKeyDown()) {
             spillRemnants();
             return InteractionResult.SUCCESS;
