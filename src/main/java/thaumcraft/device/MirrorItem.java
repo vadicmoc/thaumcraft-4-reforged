@@ -40,8 +40,9 @@ public class MirrorItem extends BlockItem {
                 ItemStack linkedStack = stack.copyWithCount(1);
                 MirrorKeys.LINK.set(linkedStack, GlobalPos.of(level.dimension(), pos));
                 level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 1.0F, 2.0F);
-                if (!player.getInventory().add(linkedStack)) {
-                    level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), linkedStack));
+                if (!player.getInventory().add(linkedStack)
+                    && !level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), linkedStack))) {
+                    return InteractionResult.PASS;
                 }
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
@@ -50,6 +51,8 @@ public class MirrorItem extends BlockItem {
             } else {
                 player.sendSystemMessage(MirrorLinks.ALREADY_LINKED);
             }
+        } else {
+            return InteractionResult.PASS;
         }
         return InteractionResult.SUCCESS;
     }
