@@ -66,8 +66,9 @@ public class ArcaneKeyItem extends Item {
                 ItemStack bound = new ItemStack(this);
                 WardedKeys.KEY_LINK.set(bound, new WardedKeys.KeyLink(target, type));
                 if (!level.isClientSide()) {
-                    if (!player.getInventory().add(bound)) {
-                        level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), bound));
+                    if (!player.getInventory().add(bound)
+                        && !level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), bound))) {
+                        return InteractionResult.PASS;
                     }
                 }
                 if (!player.getAbilities().instabuild) {
