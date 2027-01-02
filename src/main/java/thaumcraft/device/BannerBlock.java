@@ -98,13 +98,17 @@ public class BannerBlock extends Block implements EntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
         if (stack.getItem() instanceof PhialItem) {
-            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof BannerBlockEntity banner && banner.getColor() >= 0) {
-                AspectList aspects = AspectKeys.ASPECTS.get(stack);
-                if (aspects != null && !aspects.isEmpty()) {
-                    banner.setAspect(aspects.getAspects().get(0));
-                    if (!player.getAbilities().instabuild) {
-                        stack.shrink(1);
-                    }
+            if (!(level.getBlockEntity(pos) instanceof BannerBlockEntity banner) || banner.getColor() < 0) {
+                return InteractionResult.PASS;
+            }
+            AspectList aspects = AspectKeys.ASPECTS.get(stack);
+            if (aspects == null || aspects.isEmpty()) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide()) {
+                banner.setAspect(aspects.getAspects().get(0));
+                if (!player.getAbilities().instabuild) {
+                    stack.shrink(1);
                 }
                 banner.sync();
                 level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
