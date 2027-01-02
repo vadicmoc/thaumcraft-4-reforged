@@ -201,6 +201,9 @@ public class InfusionMatrixBlockEntity extends TcBlockEntity implements WandInte
 
     @Override
     public InteractionResult onWandUseOn(Level useLevel, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!useLevel.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (active && !crafting) {
             if (!useLevel.isClientSide()) {
                 craftingStart(player);
@@ -224,6 +227,17 @@ public class InfusionMatrixBlockEntity extends TcBlockEntity implements WandInte
             return;
         }
         getSurroundings();
+        BlockPos centerPos = worldPosition.below(2);
+        if (!level.mayInteract(player, centerPos)) {
+            return;
+        }
+        for (BlockPos pedestalPos : pedestals) {
+            if (level.getBlockEntity(pedestalPos) instanceof PedestalBlockEntity pedestal
+                && !pedestal.getStack().isEmpty()
+                && !level.mayInteract(player, pedestalPos)) {
+                return;
+            }
+        }
         recipeInput = ItemStack.EMPTY;
         PedestalBlockEntity center = getCenterPedestal();
         if (center != null && !center.getStack().isEmpty()) {
