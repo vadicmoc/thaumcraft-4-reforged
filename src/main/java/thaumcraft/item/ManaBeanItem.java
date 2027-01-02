@@ -154,6 +154,11 @@ public class ManaBeanItem extends Item {
             return InteractionResult.PASS;
         }
         BlockPos podPos = logPos.below();
+        // The pod is placed in the block below the clicked log. Check permission
+        // for that actual target as well as the clicked face.
+        if (player != null && !player.mayUseItemAt(podPos, Direction.UP, context.getItemInHand())) {
+            return InteractionResult.PASS;
+        }
         if (!level.isEmptyBlock(podPos)) {
             return InteractionResult.PASS;
         }
