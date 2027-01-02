@@ -50,6 +50,7 @@ public class ArcaneSpaMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (id == BUTTON_MIX && spa != null) {
             spa.toggleMix();
+            return true;
         }
         return false;
     }
