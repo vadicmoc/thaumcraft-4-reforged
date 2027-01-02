@@ -1,6 +1,7 @@
 package thaumcraft.wand.focus;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -101,7 +102,14 @@ public final class BlockSwapper {
             drops = Block.getDrops(state, level, pos, null, player, FocusUtils.harvestTool(level, fortune, silk));
         }
         BlockState placed = LootBlock.stateForStack(swap.target());
-        if (level.getBlockEntity(pos) != null || !level.setBlock(pos, placed, Block.UPDATE_ALL)) {
+        if (level.getBlockEntity(pos) != null) {
+            return false;
+        }
+        List<ItemStack> inventoryBefore = new ArrayList<>(player.getInventory().getContainerSize());
+        for (int index = 0; index < player.getInventory().getContainerSize(); index++) {
+            inventoryBefore.add(player.getInventory().getItem(index).copy());
+        }
+        if (!level.setBlock(pos, placed, Block.UPDATE_ALL)) {
             return false;
         }
         if (!player.isCreative()) {
@@ -110,17 +118,28 @@ public final class BlockSwapper {
                 level.setBlock(pos, state, Block.UPDATE_ALL);
                 return false;
             }
+            List<ItemEntity> spawnedDrops = new ArrayList<>();
+            for (ItemStack drop : drops) {
+                if (!player.getInventory().add(drop)) {
+                    ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+                    if (!level.addFreshEntity(item)) {
+                        spawnedDrops.forEach(ItemEntity::discard);
+                        for (int index = 0; index < inventoryBefore.size(); index++) {
+                            player.getInventory().setItem(index, inventoryBefore.get(index));
+                        }
+                        level.setBlock(pos, state, Block.UPDATE_ALL);
+                        return false;
+                    }
+                    spawnedDrops.add(item);
+                }
+            }
             if (!wandItem.consumeAllVis(wand, player, focus.getVisCost(focusStack), true, false)) {
-                if (!player.getInventory().add(removed)) {
-                    level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), removed));
+                spawnedDrops.forEach(ItemEntity::discard);
+                for (int index = 0; index < inventoryBefore.size(); index++) {
+                    player.getInventory().setItem(index, inventoryBefore.get(index));
                 }
                 level.setBlock(pos, state, Block.UPDATE_ALL);
                 return false;
-            }
-            for (ItemStack drop : drops) {
-                if (!player.getInventory().add(drop)) {
-                    level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop));
-                }
             }
         }
         Block block = Block.byItem(swap.target().getItem());
