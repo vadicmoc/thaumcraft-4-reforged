@@ -164,11 +164,22 @@ public class AlembicBlock extends Block implements EntityBlock {
     }
 
     private static boolean giveOrDrop(Player player, ItemStack stack) {
-        if (player.getInventory().add(stack)) {
+        net.minecraft.world.entity.player.Inventory inventory = player.getInventory();
+        java.util.List<ItemStack> before = new java.util.ArrayList<>(inventory.getContainerSize());
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            before.add(inventory.getItem(slot).copy());
+        }
+        if (inventory.add(stack)) {
             return true;
         }
         ItemEntity item = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), stack);
-        return player.level().addFreshEntity(item);
+        if (player.level().addFreshEntity(item)) {
+            return true;
+        }
+        for (int slot = 0; slot < before.size(); slot++) {
+            inventory.setItem(slot, before.get(slot));
+        }
+        return false;
     }
 
     @Override
