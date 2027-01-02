@@ -263,6 +263,9 @@ public class EssentiaReservoirBlockEntity extends TcBlockEntity implements Aspec
 
     @Override
     public InteractionResult onWandUseOn(Level useLevel, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!useLevel.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!useLevel.isClientSide()) {
             Direction facing = player.isShiftKeyDown() ? side : side.getOpposite();
             useLevel.setBlock(pos, getBlockState().setValue(EssentiaReservoirBlock.FACING, facing), Block.UPDATE_ALL);
