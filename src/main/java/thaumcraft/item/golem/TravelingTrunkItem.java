@@ -11,9 +11,10 @@ public class TravelingTrunkItem extends Item {
     public TravelingTrunkItem(Properties properties) { super(properties.stacksTo(1)); }
     @Override public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() == null) return InteractionResult.PASS;
+        var pos = context.getClickedPos().relative(context.getClickedFace());
+        if (!context.getPlayer().mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
         if (!context.getLevel().isClientSide()) {
             TravelingTrunk trunk = new TravelingTrunk(ModEntities.TRAVELING_TRUNK.get(), context.getLevel());
-            var pos = context.getClickedPos().relative(context.getClickedFace());
             trunk.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
             trunk.restore(context.getItemInHand());
             trunk.setOwnerUUID(context.getPlayer().getUUID());
