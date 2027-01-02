@@ -62,18 +62,24 @@ public class ElementalShovelItem extends Item implements Repairable, Architect {
         Item blockItem = state.getBlock().asItem();
         boolean placed = false;
         for (BlockPos target : targets(stack, level, pos, side, player)) {
+            if (!level.mayInteract(player, target) || level.getBlockEntity(target) != null) {
+                continue;
+            }
+            BlockState replacement = blockItem != Items.AIR ? state
+                : state.is(Blocks.GRASS_BLOCK) ? Blocks.DIRT.defaultBlockState() : null;
+            Item requiredItem = blockItem != Items.AIR ? blockItem
+                : state.is(Blocks.GRASS_BLOCK) ? Items.DIRT : Items.AIR;
+            if (requiredItem == Items.AIR) {
+                continue;
+            }
             if (level.isClientSide()) {
-                if (player.isCreative() || has(player, blockItem) || state.is(Blocks.GRASS_BLOCK) && has(player, Items.DIRT)) {
+                if (player.isCreative() || has(player, requiredItem)) {
                     Fx.get().blockSparkle(level, target, PLACE_COLOR, 4);
                     placed = true;
                 }
                 continue;
             }
-            if (blockItem != Items.AIR && ToolHarvest.consumeInventoryItem(player, blockItem)) {
-                place(level, target, state, stack, player, context.getHand());
-                placed = true;
-            } else if (state.is(Blocks.GRASS_BLOCK) && ToolHarvest.consumeInventoryItem(player, Items.DIRT)) {
-                place(level, target, Blocks.DIRT.defaultBlockState(), stack, player, context.getHand());
+            if (place(level, target, replacement, requiredItem, stack, player, context.getHand())) {
                 placed = true;
             }
         }
@@ -84,10 +90,18 @@ public class ElementalShovelItem extends Item implements Repairable, Architect {
         return item != Items.AIR && player.getInventory().hasAnyMatching(stack -> stack.is(item));
     }
 
-    private static void place(Level level, BlockPos target, BlockState state, ItemStack stack, Player player, InteractionHand hand) {
+    private static boolean place(Level level, BlockPos target, BlockState state, Item requiredItem, ItemStack tool, Player player, InteractionHand hand) {
+        BlockState original = level.getBlockState(target);
+        if (!level.mayInteract(player, target) || level.getBlockEntity(target) != null || !level.setBlock(target, state, Block.UPDATE_ALL)) {
+            return false;
+        }
+        if (!ToolHarvest.consumeInventoryItem(player, requiredItem)) {
+            level.setBlock(target, original, Block.UPDATE_ALL);
+            return false;
+        }
         level.playSound(null, target, state.getSounds(level).placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, 0.9F + level.getRandom().nextFloat() * 0.2F);
-        level.setBlock(target, state, Block.UPDATE_ALL);
-        stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
+        tool.hurtAndBreak(1, player, hand.asEquipmentSlot());
+        return true;
     }
 
     private static List<BlockPos> targets(ItemStack stack, Level level, BlockPos pos, Direction side, Player player) {
