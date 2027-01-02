@@ -220,7 +220,7 @@ public class WardingFocus extends FocusItem implements Architect {
         if (tiles && !((WardedBlockEntity) blockEntity).isOwner(player.getUUID())) {
             return;
         }
-        if (level.getBlockState(pos).isAir()) {
+        if (level.getBlockState(pos).isAir() || !level.mayInteract(player, pos)) {
             return;
         }
         list.add(pos);
