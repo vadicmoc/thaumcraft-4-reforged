@@ -317,6 +317,9 @@ public class TubeBlockEntity extends TcBlockEntity implements EssentiaTransport,
 
     @Override
     public InteractionResult onWandUseOn(Level useLevel, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!useLevel.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         int hit = TubeArms.trace(player, pos, traceBoxes());
         if (hit < 0) {
             return InteractionResult.PASS;
