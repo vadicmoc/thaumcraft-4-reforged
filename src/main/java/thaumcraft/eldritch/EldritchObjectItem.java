@@ -66,8 +66,12 @@ public final class EldritchObjectItem extends Item {
             return InteractionResult.PASS;
         }
         if (this.kind == 4) {
-            if (context.getClickedFace() != net.minecraft.core.Direction.UP || player.level().isClientSide()) {
+            if (context.getClickedFace() != Direction.UP) {
                 return InteractionResult.PASS;
+            }
+            // Predict the interaction client-side so the server receives the use-on-block action.
+            if (level.isClientSide()) {
+                return InteractionResult.SUCCESS;
             }
             BlockPos base = pos.above();
             for (int y = 0; y <= 6; y++) {
@@ -75,10 +79,31 @@ public final class EldritchObjectItem extends Item {
                     return InteractionResult.FAIL;
                 }
             }
-            level.setBlock(base, EldritchContent.ELDRITCH_ALTAR.get().defaultBlockState(), 3);
-            level.setBlock(base.above(2), EldritchContent.ELDRITCH_OBELISK.get().defaultBlockState().setValue(EldritchBlock.PART, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 3);
+
+            java.util.List<BlockPos> positions = new java.util.ArrayList<>(6);
+            java.util.List<net.minecraft.world.level.block.state.BlockState> states = new java.util.ArrayList<>(6);
+            positions.add(base);
+            states.add(EldritchContent.ELDRITCH_ALTAR.get().defaultBlockState());
+            positions.add(base.above(2));
+            states.add(EldritchContent.ELDRITCH_OBELISK.get().defaultBlockState()
+                .setValue(EldritchBlock.PART, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
             for (int y = 3; y <= 6; y++) {
-                level.setBlock(base.above(y), EldritchContent.ELDRITCH_OBELISK.get().defaultBlockState().setValue(EldritchBlock.PART, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 3);
+                positions.add(base.above(y));
+                states.add(EldritchContent.ELDRITCH_OBELISK.get().defaultBlockState()
+                    .setValue(EldritchBlock.PART, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+            }
+
+            java.util.List<net.minecraft.world.level.block.state.BlockState> originals = new java.util.ArrayList<>(positions.size());
+            for (BlockPos target : positions) {
+                originals.add(level.getBlockState(target));
+            }
+            for (int index = 0; index < positions.size(); index++) {
+                if (!level.setBlock(positions.get(index), states.get(index), 3)) {
+                    for (int rollback = index - 1; rollback >= 0; rollback--) {
+                        level.setBlock(positions.get(rollback), originals.get(rollback), 3);
+                    }
+                    return InteractionResult.FAIL;
+                }
             }
             return InteractionResult.SUCCESS;
         }
