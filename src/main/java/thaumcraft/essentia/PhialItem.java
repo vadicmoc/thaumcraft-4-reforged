@@ -122,9 +122,20 @@ public class PhialItem extends AspectContainerItem implements AspectProvidingIte
     }
 
     private static boolean give(Level level, BlockPos pos, Player player, ItemStack result) {
-        if (player.getInventory().add(result)) {
+        net.minecraft.world.entity.player.Inventory inventory = player.getInventory();
+        java.util.List<ItemStack> before = new java.util.ArrayList<>(inventory.getContainerSize());
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            before.add(inventory.getItem(slot).copy());
+        }
+        if (inventory.add(result)) {
             return true;
         }
-        return level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, result));
+        if (level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, result))) {
+            return true;
+        }
+        for (int slot = 0; slot < before.size(); slot++) {
+            inventory.setItem(slot, before.get(slot));
+        }
+        return false;
     }
 }
