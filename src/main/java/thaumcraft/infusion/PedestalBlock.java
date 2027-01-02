@@ -96,7 +96,9 @@ public class PedestalBlock extends Block implements EntityBlock {
         if (!held.isEmpty()) {
             if (!level.isClientSide()) {
                 pedestal.setStack(held.copyWithCount(1));
-                held.shrink(1);
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
                 player.getInventory().setChanged();
                 playPop(level, pos, 1.6F);
             }
