@@ -108,15 +108,10 @@ public class FireFocus extends FocusItem {
             return;
         }
         ItemStack focus = Wands.getFocusItem(wand);
-        if (player.tickCount % 10 == 0) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FIRELOOP.get(), SoundSource.PLAYERS, 0.33F, 2.0F);
-        }
-        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
-            return;
-        }
         int potency = Wands.getFocusPotency(wand);
         boolean beam = this.isUpgradedWith(focus, FIREBEAM);
         float scatter = beam ? 0.25F : 15.0F;
+        java.util.List<Ember> spawned = new java.util.ArrayList<>();
         for (int index = 0; index < 2 + potency; index++) {
             Ember ember = Ember.create(level, player, scatter);
             ember.damage = 2 + potency;
@@ -127,7 +122,21 @@ public class FireFocus extends FocusItem {
             }
             ember.firey = this.getUpgradeLevel(focus, FocusUpgradeType.ALCHEMISTS_FIRE);
             ember.setPos(ember.position().add(ember.getDeltaMovement()));
-            level.addFreshEntity(ember);
+            if (level.addFreshEntity(ember)) {
+                spawned.add(ember);
+            } else {
+                ember.discard();
+            }
+        }
+        if (spawned.isEmpty()) {
+            return;
+        }
+        if (!item.consumeAllVis(wand, player, this.getVisCost(wand), true, false)) {
+            spawned.forEach(Ember::discard);
+            return;
+        }
+        if (player.tickCount % 10 == 0) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.FIRELOOP.get(), SoundSource.PLAYERS, 0.33F, 2.0F);
         }
     }
 
