@@ -49,7 +49,7 @@ public class ArcaneDoorItem extends Item {
     }
 
     private static boolean canPlace(Level level, BlockPos pos) {
-        if (pos.getY() >= level.getMaxY()) {
+        if (pos.getY() + 1 >= level.getMaxY()) {
             return false;
         }
         BlockPos below = pos.below();
