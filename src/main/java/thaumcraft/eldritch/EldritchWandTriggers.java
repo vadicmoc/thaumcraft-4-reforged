@@ -32,6 +32,9 @@ public final class EldritchWandTriggers {
     }
 
     private static boolean activateAltar(Level level, ItemStack stack, Player player, BlockPos pos, Direction side) {
+        if (!level.mayInteract(player, pos) || !level.mayInteract(player, pos.above())) {
+            return false;
+        }
         if (!(level instanceof ServerLevel serverLevel)
             || !(player instanceof ServerPlayer serverPlayer)
             || !Wands.isWand(stack)
