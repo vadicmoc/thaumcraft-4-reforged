@@ -102,6 +102,9 @@ public class WandPedestalBlock extends Block implements EntityBlock {
     }
 
     public static InteractionResult interact(Level level, BlockPos pedestalPos, Player player, InteractionHand hand, ItemStack held) {
+        if (!level.mayInteract(player, pedestalPos)) {
+            return InteractionResult.PASS;
+        }
         if (held.is(ModBlocks.COMPOUND_RECHARGE_FOCUS.get().asItem())) {
             return InteractionResult.PASS;
         }
