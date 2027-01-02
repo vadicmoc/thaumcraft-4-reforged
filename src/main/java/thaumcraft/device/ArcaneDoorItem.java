@@ -42,7 +42,9 @@ public class ArcaneDoorItem extends Item {
         if (!place(level, pos, orientation, player)) {
             return InteractionResult.FAIL;
         }
-        context.getItemInHand().shrink(1);
+        if (!player.getAbilities().instabuild) {
+            context.getItemInHand().shrink(1);
+        }
         return InteractionResult.SUCCESS;
     }
 
