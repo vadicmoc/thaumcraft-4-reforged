@@ -61,4 +61,6 @@ public class LootBagItem extends Item {
         serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.COINS.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
         stack.consume(1, player);
         return InteractionResult.SUCCESS;
-    }}
+    }
+}
+
