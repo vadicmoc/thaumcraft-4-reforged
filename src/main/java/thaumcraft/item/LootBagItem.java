@@ -36,18 +36,29 @@ public class LootBagItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level instanceof ServerLevel serverLevel) {
-            int tier = tier(stack);
-            int rolls = 8 + level.getRandom().nextInt(5);
-            for (int index = 0; index < rolls; index++) {
-                ItemStack loot = TcLoot.generateLoot(level.registryAccess(), tier, level.getRandom());
-                if (!loot.isEmpty()) {
-                    serverLevel.addFreshEntity(new ItemEntity(serverLevel, player.getX(), player.getY(), player.getZ(), loot));
-                }
-            }
-            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.COINS.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
         }
+        int tier = tier(stack);
+        int rolls = 8 + level.getRandom().nextInt(5);
+        java.util.List<ItemEntity> drops = new java.util.ArrayList<>(rolls);
+        for (int index = 0; index < rolls; index++) {
+            ItemStack loot = TcLoot.generateLoot(level.registryAccess(), tier, level.getRandom());
+            if (!loot.isEmpty()) {
+                drops.add(new ItemEntity(serverLevel, player.getX(), player.getY(), player.getZ(), loot));
+            }
+        }
+        java.util.List<ItemEntity> spawned = new java.util.ArrayList<>(drops.size());
+        for (ItemEntity drop : drops) {
+            if (!serverLevel.addFreshEntity(drop)) {
+                for (ItemEntity inserted : spawned) {
+                    inserted.discard();
+                }
+                return InteractionResult.PASS;
+            }
+            spawned.add(drop);
+        }
+        serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.COINS.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
         stack.consume(1, player);
         return InteractionResult.SUCCESS;
-    }
-}
+    }}
