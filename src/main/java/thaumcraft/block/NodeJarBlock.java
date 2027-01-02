@@ -74,20 +74,32 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof NodeJarBlockEntity jar) {
-            jar.setDrop(false);
             AspectList aspects = jar.getAspects().copy();
             NodeType type = jar.getNodeType();
             NodeModifier modifier = jar.getNodeModifier();
             String id = jar.getId();
-            level.setBlock(pos, ModBlocks.AURA_NODE.get().defaultBlockState(), Block.UPDATE_ALL);
-            if (level.getBlockEntity(pos) instanceof Node node) {
-                node.setAspects(aspects);
-                node.setNodeModifier(modifier);
-                node.setNodeType(type);
-                node.setId(id);
-                if (node instanceof NodeBlockEntity released) {
-                    released.sync();
+            jar.setDrop(false);
+            if (!level.setBlock(pos, ModBlocks.AURA_NODE.get().defaultBlockState(), Block.UPDATE_ALL)) {
+                jar.setDrop(true);
+                return InteractionResult.PASS;
+            }
+            if (!(level.getBlockEntity(pos) instanceof Node node)) {
+                level.setBlock(pos, defaultBlockState(), Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof NodeJarBlockEntity restored) {
+                    restored.setAspects(aspects);
+                    restored.setNodeType(type);
+                    restored.setNodeModifier(modifier);
+                    restored.setId(id);
+                    restored.sync();
                 }
+                return InteractionResult.PASS;
+            }
+            node.setAspects(aspects);
+            node.setNodeModifier(modifier);
+            node.setNodeType(type);
+            node.setId(id);
+            if (node instanceof NodeBlockEntity released) {
+                released.sync();
             }
         }
         level.levelEvent(2001, pos, Block.getId(defaultBlockState()));
