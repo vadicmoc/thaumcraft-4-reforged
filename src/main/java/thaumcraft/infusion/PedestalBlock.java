@@ -88,7 +88,13 @@ public class PedestalBlock extends Block implements EntityBlock {
         }
         if (!pedestal.getStack().isEmpty()) {
             if (!level.isClientSide()) {
-                Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), pedestal.removeStack());
+                net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(
+                    level, player.getX(), player.getY(), player.getZ(), pedestal.getStack().copy()
+                );
+                if (!level.addFreshEntity(item)) {
+                    return InteractionResult.FAIL;
+                }
+                pedestal.removeStack();
                 playPop(level, pos, 1.5F);
             }
             return InteractionResult.SUCCESS;
