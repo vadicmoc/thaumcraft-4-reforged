@@ -230,6 +230,9 @@ public class EssentiaBufferBlockEntity extends TcBlockEntity implements AspectCo
 
     @Override
     public InteractionResult onWandUseOn(Level useLevel, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!useLevel.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         int hit = TubeArms.trace(player, pos, traceBoxes());
         Direction arm = TubeArms.direction(hit);
         if (arm == null) {
