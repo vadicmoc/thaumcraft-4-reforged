@@ -92,6 +92,19 @@ public final class NodeJarTrigger {
         return true;
     }
 
+    private static boolean canModify(Level level, Player player, BlockPos origin) {
+        for (int layer = 0; layer < 4; layer++) {
+            for (int x = 0; x < 3; x++) {
+                for (int z = 0; z < 3; z++) {
+                    if (!level.mayInteract(player, cell(origin, layer, x, z))) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     private static void replace(Level level, BlockPos origin) {
         for (int layer = 0; layer < 4; layer++) {
             for (int x = 0; x < 3; x++) {
