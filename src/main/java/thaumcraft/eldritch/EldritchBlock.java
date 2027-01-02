@@ -128,6 +128,9 @@ public class EldritchBlock extends Block implements EntityBlock {
 
     @Override
     public InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (this.kind == 0 && stack.is(EldritchContent.ELDRITCH_EYE.get()) && !player.isShiftKeyDown()) {
             if (level.getBlockEntity(pos) instanceof EldritchBlockEntity altar && altar.eyeCount() < 4) {
                 if (!level.isClientSide() && altar.addEye()) {
