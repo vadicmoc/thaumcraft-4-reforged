@@ -38,11 +38,15 @@ public class ArcaneSpaBlock extends Block implements EntityBlock {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (level.getBlockEntity(pos) instanceof ArcaneSpaBlockEntity spa) {
-            if (!level.isClientSide() && spa.fillFrom(new FluidStack(bucket.getContent(), 1000))) {
-                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
-                RandomSource random = level.getRandom();
-                level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.33F, 1.0F + (random.nextFloat() - random.nextFloat()) * 0.3F);
+            if (level.isClientSide()) {
+                return InteractionResult.SUCCESS;
             }
+            if (!spa.fillFrom(new FluidStack(bucket.getContent(), 1000))) {
+                return InteractionResult.PASS;
+            }
+            player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.BUCKET)));
+            RandomSource random = level.getRandom();
+            level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.33F, 1.0F + (random.nextFloat() - random.nextFloat()) * 0.3F);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
