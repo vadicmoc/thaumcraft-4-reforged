@@ -169,17 +169,20 @@ public class JarBlock extends Block implements EntityBlock, WandInteractable {
         }
         if (player.isShiftKeyDown() && jar.getAspectFilter() != null && side == jar.getFacing()) {
             if (!level.isClientSide()) {
-                jar.setAspectFilter(null);
-                jar.sync();
-                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
                 Direction facing = jar.getFacing();
-                level.addFreshEntity(new ItemEntity(
+                ItemEntity label = new ItemEntity(
                     level,
                     pos.getX() + 0.5F + facing.getStepX() / 3.0F,
                     pos.getY() + 0.5F,
                     pos.getZ() + 0.5F + facing.getStepZ() / 3.0F,
                     new ItemStack(ModItems.JAR_LABEL.get())
-                ));
+                );
+                if (!level.addFreshEntity(label)) {
+                    return InteractionResult.PASS;
+                }
+                jar.setAspectFilter(null);
+                jar.sync();
+                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }
