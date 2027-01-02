@@ -103,17 +103,18 @@ public class ElementalAxeItem extends Item implements Repairable {
         Block block = state.getBlock();
         BlockPos furthest = findFurthest(level, origin, block);
         boolean worked = ToolHarvest.destroyUnlessProtected(player, furthest, 10);
+        if (!worked) {
+            return false;
+        }
         ModNetwork.sendToNear(level, null, origin.getX(), origin.getY(), origin.getZ(), 32.0, new BlockBubbleFxPayload(origin, BUBBLE_COLOR));
         level.playSound(null, origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5, ModSounds.BUBBLE.get(), SoundSource.BLOCKS, 0.15F, 1.0F);
-        if (worked) {
-            for (int offsetX = -3; offsetX <= 3; offsetX++) {
-                for (int offsetY = -3; offsetY <= 3; offsetY++) {
-                    for (int offsetZ = -3; offsetZ <= 3; offsetZ++) {
-                        BlockPos around = furthest.offset(offsetX, offsetY, offsetZ);
-                        BlockState aroundState = level.getBlockState(around);
-                        if (!aroundState.isAir()) {
-                            level.scheduleTick(around, aroundState.getBlock(), 150 + level.getRandom().nextInt(150));
-                        }
+        for (int offsetX = -3; offsetX <= 3; offsetX++) {
+            for (int offsetY = -3; offsetY <= 3; offsetY++) {
+                for (int offsetZ = -3; offsetZ <= 3; offsetZ++) {
+                    BlockPos around = furthest.offset(offsetX, offsetY, offsetZ);
+                    BlockState aroundState = level.getBlockState(around);
+                    if (!aroundState.isAir()) {
+                        level.scheduleTick(around, aroundState.getBlock(), 150 + level.getRandom().nextInt(150));
                     }
                 }
             }
@@ -137,6 +138,9 @@ public class ElementalAxeItem extends Item implements Repairable {
                             return last;
                         }
                         BlockPos candidate = last.offset(offsetX, offsetY, offsetZ);
+                        if (!level.hasChunkAt(candidate)) {
+                            continue;
+                        }
                         BlockState candidateState = level.getBlockState(candidate);
                         if (candidateState.is(block) && candidateState.is(BlockTags.LOGS) && candidateState.getDestroySpeed(level, candidate) >= 0.0F) {
                             double distance = candidate.distSqr(origin);
