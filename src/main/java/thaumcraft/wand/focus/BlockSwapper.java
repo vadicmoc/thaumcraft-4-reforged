@@ -94,6 +94,12 @@ public final class BlockSwapper {
         if (state != swap.source() || slot < 0) {
             return false;
         }
+        List<ItemStack> drops = List.of();
+        if (!player.isCreative()) {
+            int fortune = Wands.getFocusTreasure(wand);
+            boolean silk = focus.isUpgradedWith(focusStack, FocusUpgradeType.SILKTOUCH);
+            drops = Block.getDrops(state, level, pos, null, player, FocusUtils.harvestTool(level, fortune, silk));
+        }
         BlockState placed = LootBlock.stateForStack(swap.target());
         if (level.getBlockEntity(pos) != null || !level.setBlock(pos, placed, Block.UPDATE_ALL)) {
             return false;
@@ -111,9 +117,6 @@ public final class BlockSwapper {
                 level.setBlock(pos, state, Block.UPDATE_ALL);
                 return false;
             }
-            int fortune = Wands.getFocusTreasure(wand);
-            boolean silk = focus.isUpgradedWith(focusStack, FocusUpgradeType.SILKTOUCH);
-            List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, FocusUtils.harvestTool(level, fortune, silk));
             for (ItemStack drop : drops) {
                 if (!player.getInventory().add(drop)) {
                     level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop));
