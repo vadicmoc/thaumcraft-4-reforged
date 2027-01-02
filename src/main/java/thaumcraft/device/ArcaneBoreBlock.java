@@ -133,6 +133,9 @@ public class ArcaneBoreBlock extends Block implements EntityBlock, WandInteracta
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (level.getBlockEntity(pos) instanceof ArcaneBoreBlockEntity bore) {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 Menus.open(serverPlayer, bore, pos);
