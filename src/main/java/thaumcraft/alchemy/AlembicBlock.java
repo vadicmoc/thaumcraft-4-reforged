@@ -79,6 +79,9 @@ public class AlembicBlock extends Block implements EntityBlock {
     protected InteractionResult useItemOn(
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (Wands.isWand(stack)) {
             return InteractionResult.PASS;
         }
@@ -184,6 +187,9 @@ public class AlembicBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!(level.getBlockEntity(pos) instanceof AlembicBlockEntity alembic) || !player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
