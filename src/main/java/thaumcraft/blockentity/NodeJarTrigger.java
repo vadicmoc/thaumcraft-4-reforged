@@ -44,7 +44,7 @@ public final class NodeJarTrigger {
             for (int y = pos.getY() - 3; y <= pos.getY(); y++) {
                 for (int z = pos.getZ() - 2; z <= pos.getZ(); z++) {
                     BlockPos origin = new BlockPos(x, y, z);
-                    if (fits(level, origin) && consume(player, wand)) {
+                    if (fits(level, origin) && canModify(level, player, origin) && consume(player, wand)) {
                         if (!level.isClientSide()) {
                             replace(level, origin);
                         }
