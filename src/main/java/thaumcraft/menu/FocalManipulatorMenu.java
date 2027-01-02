@@ -59,10 +59,13 @@ public class FocalManipulatorMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (id >= 0 && table != null && !table.startCraft(id, player) && player.level() != null) {
+        if (id < 0 || table == null) {
+            return false;
+        }
+        if (!table.startCraft(id, player) && player.level() != null) {
             player.level().playSound(null, pos, ModSounds.CRAFTFAIL.get(), SoundSource.BLOCKS, 0.33F, 1.0F);
         }
-        return false;
+        return true;
     }
 
     @Override
