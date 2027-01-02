@@ -116,7 +116,10 @@ public class PortableHoleFocus extends FocusItem {
             cost.merge(aspect, cost.getAmount(aspect) * distance);
         }
         WandItem wandItem = (WandItem) wand.getItem();
-        if (wandItem.consumeAllVis(wand, player, cost, false, false)) {
+        if (!wandItem.consumeAllVis(wand, player, cost, false, false)) {
+            return InteractionResult.PASS;
+        }
+        {
             int extend = getUpgradeLevel(Wands.getFocusItem(wand), FocusUpgradeType.EXTEND);
             BlockState original = level.getBlockState(origin);
             if (!createHole(level, origin, side.get3DDataValue(), (byte) (distance + 1), (short) (120 + 60 * extend))) {
