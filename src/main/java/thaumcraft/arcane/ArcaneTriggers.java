@@ -22,6 +22,9 @@ public final class ArcaneTriggers {
     }
 
     private static boolean createWorkbench(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return false;
+        }
         if (level.isClientSide()) {
             return true;
         }
