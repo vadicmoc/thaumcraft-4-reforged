@@ -162,6 +162,9 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
         if (Config.wardedStone() && (owned == null || !owned.isOwner(player.getUUID()))) {
             return InteractionResult.PASS;
