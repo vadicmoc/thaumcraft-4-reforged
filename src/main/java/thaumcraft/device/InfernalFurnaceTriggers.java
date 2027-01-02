@@ -48,7 +48,7 @@ public final class InfernalFurnaceTriggers {
             for (int y = pos.getY() - 2; y <= pos.getY(); y++) {
                 for (int z = pos.getZ() - 2; z <= pos.getZ(); z++) {
                     BlockPos origin = new BlockPos(x, y, z);
-                    if (fits(level, origin) && consume(player, wand)) {
+                    if (fits(level, origin) && canModify(level, player, origin) && consume(player, wand)) {
                         if (level instanceof ServerLevel serverLevel) {
                             form(serverLevel, origin);
                         }
@@ -58,6 +58,19 @@ public final class InfernalFurnaceTriggers {
             }
         }
         return false;
+    }
+
+    private static boolean canModify(Level level, Player player, BlockPos origin) {
+        for (int y = 0; y < 3; y++) {
+            for (int x = 0; x < 3; x++) {
+                for (int z = 0; z < 3; z++) {
+                    if (!level.mayInteract(player, origin.offset(x, y, z))) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     private static boolean consume(Player player, ItemStack wand) {
