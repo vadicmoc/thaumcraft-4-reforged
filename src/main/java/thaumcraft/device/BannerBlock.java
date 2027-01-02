@@ -102,7 +102,9 @@ public class BannerBlock extends Block implements EntityBlock {
                 AspectList aspects = AspectKeys.ASPECTS.get(stack);
                 if (aspects != null && !aspects.isEmpty()) {
                     banner.setAspect(aspects.getAspects().get(0));
-                    stack.shrink(1);
+                    if (!player.getAbilities().instabuild) {
+                        stack.shrink(1);
+                    }
                 }
                 banner.sync();
                 level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.UI_BUTTON_CLICK, SoundSource.BLOCKS, 1.0F, 1.0F);
