@@ -38,7 +38,7 @@ public final class InfusionTriggers {
             for (int y = pos.getY() - 2; y <= pos.getY(); y++) {
                 for (int z = pos.getZ() - 2; z <= pos.getZ(); z++) {
                     BlockPos origin = new BlockPos(x, y, z);
-                    if (fits(level, origin) && consume(player, wand)) {
+                    if (fits(level, origin) && canModify(level, player, origin) && consume(player, wand)) {
                         if (!level.isClientSide()) {
                             replace(level, origin);
                             return true;
@@ -49,6 +49,19 @@ public final class InfusionTriggers {
             }
         }
         return false;
+    }
+
+    private static boolean canModify(Level level, Player player, BlockPos origin) {
+        for (int layer = 0; layer < 3; layer++) {
+            for (int x = 0; x < 3; x++) {
+                for (int z = 0; z < 3; z++) {
+                    if (!level.mayInteract(player, cell(origin, layer, x, z))) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     private static boolean consume(Player player, ItemStack wand) {
