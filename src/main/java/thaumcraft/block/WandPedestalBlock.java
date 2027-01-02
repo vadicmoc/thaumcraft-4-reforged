@@ -105,7 +105,13 @@ public class WandPedestalBlock extends Block implements EntityBlock {
         }
         if (!pedestal.getStack().isEmpty()) {
             if (!level.isClientSide()) {
-                Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), pedestal.removeStack());
+                net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(
+                    level, player.getX(), player.getY(), player.getZ(), pedestal.getStack().copy()
+                );
+                if (!level.addFreshEntity(item)) {
+                    return InteractionResult.FAIL;
+                }
+                pedestal.removeStack();
                 level.playSound(null, pedestalPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, ((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.7F + 1.0F) * 1.5F);
             }
             return InteractionResult.SUCCESS;
