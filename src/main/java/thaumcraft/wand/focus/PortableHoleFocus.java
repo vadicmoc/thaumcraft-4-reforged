@@ -91,6 +91,9 @@ public class PortableHoleFocus extends FocusItem {
             return InteractionResult.PASS;
         }
         BlockPos origin = blockHit.getBlockPos();
+        if (!level.mayInteract(player, origin)) {
+            return InteractionResult.PASS;
+        }
         if (level.dimension().identifier().equals(OUTER_LANDS)) {
             if (!level.isClientSide()) {
                 level.playSound(null, origin, ModSounds.WANDFAIL.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
