@@ -58,7 +58,9 @@ public class ArcaneDoorBlock extends DoorBlock implements EntityBlock, WandInter
     protected InteractionResult useItemOn(
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
-        if (stack.getItem() instanceof ArcaneKeyItem || stack.getItem() instanceof WandItem) {
+        OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
+        if (stack.getItem() instanceof ArcaneKeyItem
+            || stack.getItem() instanceof WandItem && owned != null && owned.isOwner(player.getUUID())) {
             return InteractionResult.PASS;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
