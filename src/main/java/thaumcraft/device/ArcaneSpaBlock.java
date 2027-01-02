@@ -34,6 +34,9 @@ public class ArcaneSpaBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (player.isShiftKeyDown() || Wands.isWand(stack) || !(stack.getItem() instanceof BucketItem bucket) || bucket.getContent() == Fluids.EMPTY) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
