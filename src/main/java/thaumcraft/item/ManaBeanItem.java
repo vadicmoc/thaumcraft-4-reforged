@@ -158,10 +158,17 @@ public class ManaBeanItem extends Item {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
+            BlockState original = level.getBlockState(podPos);
             BlockState pod = ModBlocks.MANA_POD.get().defaultBlockState();
-            level.setBlock(podPos, pod, Block.UPDATE_CLIENTS);
+            if (!level.setBlock(podPos, pod, Block.UPDATE_ALL)) {
+                return InteractionResult.FAIL;
+            }
+            if (!(level.getBlockEntity(podPos) instanceof ManaPodBlockEntity entity)) {
+                level.setBlock(podPos, original, Block.UPDATE_ALL);
+                return InteractionResult.FAIL;
+            }
             Aspect aspect = getAspect(context.getItemInHand());
-            if (aspect != null && level.getBlockEntity(podPos) instanceof ManaPodBlockEntity entity) {
+            if (aspect != null) {
                 entity.setAspect(aspect);
             }
             if (player == null || !player.getAbilities().instabuild) {
