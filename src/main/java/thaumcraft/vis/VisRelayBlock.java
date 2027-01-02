@@ -131,6 +131,9 @@ public class VisRelayBlock extends Block implements EntityBlock, WandInteractabl
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof VisRelayBlockEntity relay) {
             relay.cycleColor();
         }
