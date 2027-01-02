@@ -166,8 +166,8 @@ public class ExcavationFocus extends FocusItem {
         }
         if (level.isClientSide()) {
             state.breakCount = breakCount >= hardness ? 0.0F : breakCount + speed;
-        } else if (breakCount >= hardness && wand.consumeAllVis(stack, player, cost, true, false)) {
-            if (excavate(level, stack, player, pos, blockState)) {
+        } else if (breakCount >= hardness) {
+            if (excavate(level, stack, player, pos, blockState) && wand.consumeAllVis(stack, player, cost, true, false)) {
                 int enlarge = Wands.getFocusEnlarge(stack);
                 for (int index = 0; index < enlarge; index++) {
                     if (wand.consumeAllVis(stack, player, cost, false, false) && breakNeighbour(player, pos, blockState, stack)) {
@@ -210,11 +210,13 @@ public class ExcavationFocus extends FocusItem {
                 }
             }
         }
+        if (!serverLevel.destroyBlock(pos, false, serverPlayer)) {
+            return false;
+        }
         for (ItemStack drop : drops) {
             Block.popResource(serverLevel, pos, drop);
         }
         blockState.spawnAfterBreak(serverLevel, pos, tool, true, null);
-        serverLevel.destroyBlock(pos, false, serverPlayer);
         return true;
     }
 
@@ -223,7 +225,9 @@ public class ExcavationFocus extends FocusItem {
         Collections.shuffle(directions, new java.util.Random(player.level().getRandom().nextLong()));
         for (Direction direction : directions) {
             BlockPos neighbour = pos.relative(direction);
-            if (player.level().getBlockState(neighbour).equals(blockState) && excavate(player.level(), wandStack, player, neighbour, blockState)) {
+            if (player.level().mayInteract(player, neighbour)
+                && player.level().getBlockState(neighbour).equals(blockState)
+                && excavate(player.level(), wandStack, player, neighbour, blockState)) {
                 return true;
             }
         }
