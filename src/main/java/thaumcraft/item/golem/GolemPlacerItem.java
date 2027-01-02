@@ -25,9 +25,10 @@ public class GolemPlacerItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (context.getPlayer() == null || context.getPlayer().isShiftKeyDown()) return InteractionResult.PASS;
+        BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
+        if (!context.getPlayer().mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand())) return InteractionResult.FAIL;
         if (!context.getLevel().isClientSide()) {
             GolemBase golem = new GolemBase(ModEntities.GOLEM.get(), context.getLevel());
-            BlockPos pos = context.getClickedPos().relative(context.getClickedFace());
             golem.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
             golem.setYRot(context.getLevel().getRandom().nextFloat() * 360);
             golem.configure(type, GolemKeys.snapshot(context.getItemInHand()));
