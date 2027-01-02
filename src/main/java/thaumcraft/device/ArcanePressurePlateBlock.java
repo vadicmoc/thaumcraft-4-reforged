@@ -36,7 +36,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import thaumcraft.Config;
 import thaumcraft.wand.WandInteractable;
-import thaumcraft.wand.WandItem;
 
 public class ArcanePressurePlateBlock extends Block implements EntityBlock, WandInteractable {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
@@ -175,11 +174,9 @@ public class ArcanePressurePlateBlock extends Block implements EntityBlock, Wand
     protected InteractionResult useItemOn(
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult
     ) {
-        OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
-        if (stack.getItem() instanceof WandItem && !state.getValue(POWERED) && owned != null && owned.isOwner(player.getUUID())) {
-            return InteractionResult.PASS;
-        }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
+        // Do not route held items through the empty-hand toggle: food, buckets,
+        // and other item interactions must still get their normal use attempt.
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -213,7 +210,10 @@ public class ArcanePressurePlateBlock extends Block implements EntityBlock, Wand
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(this)));
+            ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(this));
+            if (!level.addFreshEntity(drop)) {
+                return InteractionResult.FAIL;
+            }
             level.levelEvent(2001, pos, Block.getId(state));
             level.removeBlock(pos, false);
         }
