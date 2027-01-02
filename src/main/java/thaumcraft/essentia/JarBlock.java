@@ -143,6 +143,9 @@ public class JarBlock extends Block implements EntityBlock, WandInteractable {
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof JarBlockEntity jar)) {
             return InteractionResult.PASS;
         }
