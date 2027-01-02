@@ -141,10 +141,12 @@ public class AlembicBlock extends Block implements EntityBlock {
                 contents.reduce(aspect, contents.getAmount(aspect) - 64);
             }
             jar.setAspects(single, contents);
+            if (stack.getCount() > 1 && !giveOrDrop(player, single)) {
+                return false;
+            }
             alembic.removeAmount(amount);
             if (stack.getCount() > 1) {
                 stack.shrink(1);
-                giveOrDrop(player, single);
             } else {
                 player.setItemInHand(hand, single);
             }
@@ -154,16 +156,20 @@ public class AlembicBlock extends Block implements EntityBlock {
         ItemStack filled = new ItemStack(voidJar ? ModBlocks.FILLED_VOID_JAR.get() : ModBlocks.FILLED_JAR.get());
         FilledJarItem filledItem = (FilledJarItem) filled.getItem();
         filledItem.setAspects(filled, new AspectList().add(aspect, alembic.getAmount()));
+        if (!giveOrDrop(player, filled)) {
+            return false;
+        }
         alembic.removeAmount(alembic.getAmount());
         stack.shrink(1);
-        giveOrDrop(player, filled);
         return true;
     }
 
-    private static void giveOrDrop(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) {
-            Containers.dropItemStack(player.level(), player.getX(), player.getY(), player.getZ(), stack);
+    private static boolean giveOrDrop(Player player, ItemStack stack) {
+        if (player.getInventory().add(stack)) {
+            return true;
         }
+        ItemEntity item = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), stack);
+        return player.level().addFreshEntity(item);
     }
 
     @Override
@@ -175,8 +181,6 @@ public class AlembicBlock extends Block implements EntityBlock {
         if (player.isShiftKeyDown()) {
             if (alembic.getAspectFilter() != null) {
                 if (!level.isClientSide()) {
-                    alembic.setAspectFilter(null);
-                    alembic.sync();
                     Direction face = hitResult.getDirection();
                     ItemEntity label = new ItemEntity(
                         level,
@@ -185,7 +189,11 @@ public class AlembicBlock extends Block implements EntityBlock {
                         pos.getZ() + 0.5 + face.getStepZ() / 3.0,
                         new ItemStack(ModItems.JAR_LABEL.get())
                     );
-                    level.addFreshEntity(label);
+                    if (!level.addFreshEntity(label)) {
+                        return InteractionResult.FAIL;
+                    }
+                    alembic.setAspectFilter(null);
+                    alembic.sync();
                     level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.1F);
                 }
                 return InteractionResult.SUCCESS;
