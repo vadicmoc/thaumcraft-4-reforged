@@ -111,6 +111,9 @@ public class HungryChestBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof HungryChestBlockEntity chest) {
             player.openMenu(chest);
         }
