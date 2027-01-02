@@ -111,6 +111,7 @@ public class HellbatFocus extends FocusItem {
         } else {
             bat.discard();
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WANDFAIL.get(), SoundSource.PLAYERS, 0.1F, 0.8F + serverLevel.getRandom().nextFloat() * 0.1F);
+            return InteractionResult.PASS;
         }
         return InteractionResult.SUCCESS;
     }
