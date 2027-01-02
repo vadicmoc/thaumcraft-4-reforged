@@ -723,6 +723,9 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
 
     @Override
     public InteractionResult onWandUse(Level useLevel, BlockPos pos, Player player, ItemStack wand) {
+        if (!useLevel.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         WandKeys.TARGET.set(wand, worldPosition);
         return InteractionResult.CONSUME;
     }
@@ -730,6 +733,11 @@ public class NodeBlockEntity extends TcBlockEntity implements Node, WandInteract
     @Override
     public void onUsingWandTick(ItemStack wand, Player player, int remaining) {
         Level useLevel = player.level();
+        if (!useLevel.mayInteract(player, worldPosition)) {
+            player.stopUsingItem();
+            onWandStoppedUsing(wand, useLevel, player, remaining);
+            return;
+        }
         boolean changed = false;
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, true);
         if (hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK) {
