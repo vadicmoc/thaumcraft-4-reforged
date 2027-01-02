@@ -130,13 +130,14 @@ public class MirrorBlockEntity extends LinkedMirrorBlockEntity {
         if (stack.isEmpty()) {
             return;
         }
-        inbound.setItem(0, ItemStack.EMPTY);
         if (target(true) instanceof MirrorBlockEntity other) {
             other.addStack(stack.copy());
+            inbound.setItem(0, ItemStack.EMPTY);
             addInstability(null, stack.getCount());
             level.blockEvent(worldPosition, getBlockState().getBlock(), 1, 0);
-        } else {
-            spawnItem(stack.copy());
+        } else if (spawnItem(stack.copy())) {
+            // Keep the inbound stack until the ejected entity is accepted by the level.
+            inbound.setItem(0, ItemStack.EMPTY);
         }
     }
 
