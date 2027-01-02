@@ -186,16 +186,19 @@ public class TubeBlock extends Block implements EntityBlock {
         }
         if (player.isShiftKeyDown() && filter.getAspectFilter() != null) {
             if (!level.isClientSide()) {
-                filter.setAspectFilter(null);
-                filter.sync();
-                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.addFreshEntity(new ItemEntity(
+                ItemEntity label = new ItemEntity(
                     level,
                     pos.getX() + 0.5F + side.getStepX() / 3.0F,
                     pos.getY() + 0.5F,
                     pos.getZ() + 0.5F + side.getStepZ() / 3.0F,
                     new ItemStack(ModItems.JAR_LABEL.get())
-                ));
+                );
+                if (!level.addFreshEntity(label)) {
+                    return InteractionResult.FAIL;
+                }
+                filter.setAspectFilter(null);
+                filter.sync();
+                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return InteractionResult.SUCCESS;
         }
