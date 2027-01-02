@@ -65,6 +65,9 @@ public class ThaumatoriumBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (player.isShiftKeyDown()) {
             return InteractionResult.PASS;
         }
