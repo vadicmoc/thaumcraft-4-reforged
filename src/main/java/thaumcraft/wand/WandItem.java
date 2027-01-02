@@ -265,11 +265,7 @@ public class WandItem extends Item implements Architect {
         FocusItem focus = Wands.getFocus(stack);
         if (focus != null && !WandManager.isOnCooldown(entity)) {
             WandManager.setCooldown(entity, focus.getActivationCooldown(Wands.getFocusItem(stack)));
-            boolean handled = focus.onEntitySwing(entity, stack);
-            if (!handled) {
-                WandManager.setCooldown(entity, 0);
-            }
-            return handled;
+            return focus.onEntitySwing(entity, stack);
         }
         return false;
     }
