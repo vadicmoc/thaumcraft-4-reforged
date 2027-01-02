@@ -39,14 +39,24 @@ public class ScribingToolsItem extends Item {
             if (level.isClientSide()) {
                 return InteractionResult.SUCCESS;
             }
-            level.setBlock(partnerPos, ModBlocks.RESEARCH_TABLE_PART.get().defaultBlockState().setValue(ResearchTablePartBlock.FACING, direction.getOpposite()), Block.UPDATE_CLIENTS);
-            level.setBlock(pos, ModBlocks.RESEARCH_TABLE.get().defaultBlockState().setValue(ResearchTableBlock.FACING, direction), Block.UPDATE_CLIENTS);
-            if (level.getBlockEntity(pos) instanceof ResearchTableBlockEntity table) {
-                table.setItem(ResearchTableBlockEntity.SCRIBE_SLOT, context.getItemInHand().copyWithCount(1));
-                Player player = context.getPlayer();
-                if (player == null || !player.hasInfiniteMaterials()) {
-                    context.getItemInHand().shrink(1);
-                }
+            var originalPartner = level.getBlockState(partnerPos);
+            var originalTable = level.getBlockState(pos);
+            if (!level.setBlock(partnerPos, ModBlocks.RESEARCH_TABLE_PART.get().defaultBlockState().setValue(ResearchTablePartBlock.FACING, direction.getOpposite()), Block.UPDATE_ALL)) {
+                return InteractionResult.FAIL;
+            }
+            if (!level.setBlock(pos, ModBlocks.RESEARCH_TABLE.get().defaultBlockState().setValue(ResearchTableBlock.FACING, direction), Block.UPDATE_ALL)) {
+                level.setBlock(partnerPos, originalPartner, Block.UPDATE_ALL);
+                return InteractionResult.FAIL;
+            }
+            if (!(level.getBlockEntity(pos) instanceof ResearchTableBlockEntity table)) {
+                level.setBlock(pos, originalTable, Block.UPDATE_ALL);
+                level.setBlock(partnerPos, originalPartner, Block.UPDATE_ALL);
+                return InteractionResult.FAIL;
+            }
+            table.setItem(ResearchTableBlockEntity.SCRIBE_SLOT, context.getItemInHand().copyWithCount(1));
+            Player player = context.getPlayer();
+            if (player == null || !player.hasInfiniteMaterials()) {
+                context.getItemInHand().shrink(1);
             }
             return InteractionResult.SUCCESS;
         }
