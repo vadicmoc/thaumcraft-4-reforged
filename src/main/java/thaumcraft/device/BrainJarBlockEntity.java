@@ -176,16 +176,23 @@ public class BrainJarBlockEntity extends TcBlockEntity {
         }
     }
 
-    public void release(int amount) {
-        if (level == null) {
-            return;
+    public boolean release(int amount) {
+        if (level == null || level.isClientSide() || amount <= 0) {
+            return false;
         }
         int remaining = amount;
+        java.util.List<ExperienceOrb> spawned = new java.util.ArrayList<>();
         while (remaining > 0) {
             int split = ExperienceOrb.getExperienceValue(remaining);
             remaining -= split;
-            level.addFreshEntity(new ExperienceOrb(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, split));
+            ExperienceOrb orb = new ExperienceOrb(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, split);
+            if (!level.addFreshEntity(orb)) {
+                spawned.forEach(ExperienceOrb::discard);
+                return false;
+            }
+            spawned.add(orb);
         }
+        return true;
     }
 
     @Override
