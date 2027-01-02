@@ -59,14 +59,17 @@ public class ResearchNotesItem extends Item {
         }
         String key = ResearchManager.findHiddenResearch(serverPlayer);
         if (key == null) {
-            stack.shrink(1);
-            level.addFreshEntity(new ItemEntity(
+            ItemEntity fragments = new ItemEntity(
                 level,
                 player.getX(),
                 player.getY() + player.getEyeHeight() / 2.0F,
                 player.getZ(),
                 new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get(), 7 + level.getRandom().nextInt(3))
-            ));
+            );
+            if (!level.addFreshEntity(fragments)) {
+                return InteractionResult.PASS;
+            }
+            stack.shrink(1);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ERASE.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
         } else {
             ResearchItem research = ResearchCategories.getResearch(key);
