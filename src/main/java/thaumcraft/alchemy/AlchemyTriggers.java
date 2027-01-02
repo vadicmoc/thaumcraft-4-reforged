@@ -51,6 +51,9 @@ public final class AlchemyTriggers {
     }
 
     private static boolean createCrucible(Level level, ItemStack wand, Player player, BlockPos pos, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return false;
+        }
         if (level instanceof ServerLevel serverLevel) {
             playWand(serverLevel, pos);
             serverLevel.setBlock(pos, ModBlocks.CRUCIBLE.get().defaultBlockState(), Block.UPDATE_ALL);
@@ -70,6 +73,9 @@ public final class AlchemyTriggers {
                 return false;
             }
             bottom = bottom.below();
+        }
+        if (!level.mayInteract(player, bottom) || !level.mayInteract(player, bottom.above())) {
+            return false;
         }
         AspectList cost = new AspectList().add(Aspect.FIRE, 15).add(Aspect.ORDER, 30).add(Aspect.WATER, 30);
         if (!consume(player, wand, cost)) {
@@ -123,6 +129,9 @@ public final class AlchemyTriggers {
                             }
                         }
                     }
+                    if (!canModify(level, player, core)) {
+                        return false;
+                    }
                     AspectList cost = new AspectList().add(Aspect.FIRE, 50).add(Aspect.WATER, 50).add(Aspect.ORDER, 50);
                     if (!consume(player, wand, cost)) {
                         return false;
@@ -135,6 +144,19 @@ public final class AlchemyTriggers {
             }
         }
         return false;
+    }
+
+    private static boolean canModify(Level level, Player player, BlockPos core) {
+        for (int y = 0; y <= 1; y++) {
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    if (!level.mayInteract(player, core.offset(x, y, z))) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     private static void formFurnace(ServerLevel level, BlockPos core) {
