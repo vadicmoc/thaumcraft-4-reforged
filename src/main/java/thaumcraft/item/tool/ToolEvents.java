@@ -24,10 +24,11 @@ public final class ToolEvents {
         if (ToolHarvest.isHarvesting() || !(held.getItem() instanceof ElementalAxeItem) || player.isShiftKeyDown() || !state.is(BlockTags.LOGS)) {
             return true;
         }
-        if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-            ElementalAxeItem.breakFurthest(serverLevel, serverPlayer, pos, state);
+        if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer
+            && ElementalAxeItem.breakFurthest(serverLevel, serverPlayer, pos, state)) {
             held.hurtAndBreak(1, serverPlayer, EquipmentSlot.MAINHAND);
+            return false;
         }
-        return false;
+        return true;
     }
 }
