@@ -103,7 +103,9 @@ public class HandMirrorItem extends Item {
         }
         BlockEntity entity = MirrorLinks.fetch(targetLevel, link.pos());
         if (entity instanceof MirrorBlockEntity target) {
-            targetLevel.addFreshEntity(MirrorLinks.ejected(targetLevel, link.pos(), target.getFacing(), items.copy()));
+            if (!targetLevel.addFreshEntity(MirrorLinks.ejected(targetLevel, link.pos(), target.getFacing(), items.copy()))) {
+                return false;
+            }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.1F, 1.0F);
             targetLevel.blockEvent(link.pos(), target.getBlockState().getBlock(), 1, 0);
             return true;
