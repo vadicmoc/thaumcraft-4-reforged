@@ -144,6 +144,9 @@ public class ArcaneBoreBlock extends Block implements EntityBlock, WandInteracta
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (level.getBlockEntity(pos) instanceof ArcaneBoreBlockEntity bore) {
             bore.setOrientation(side, false);
             if (!level.isClientSide()) {
