@@ -69,12 +69,23 @@ public class PhialItem extends AspectContainerItem implements AspectProvidingIte
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        AspectContainer container = (AspectContainer) entity;
-        if (container.takeFromContainer(aspect, CAPACITY)) {
+        boolean drained;
+        if (entity instanceof JarBlockEntity jar) {
+            drained = jar.takeFromContainer(aspect, CAPACITY);
+        } else if (entity instanceof AspectContainer container) {
+            drained = container.takeFromContainer(aspect, CAPACITY);
+        } else {
+            return InteractionResult.PASS;
+        }
+        if (drained) {
             ItemStack phial = new ItemStack(ModItems.ESSENTIA_PHIAL.get());
             AspectKeys.ASPECTS.set(phial, new AspectList().add(aspect, CAPACITY));
             if (!give(level, pos, player, phial)) {
-                container.addToContainer(aspect, CAPACITY);
+                if (entity instanceof JarBlockEntity jar) {
+                    jar.addToContainer(aspect, CAPACITY);
+                } else if (entity instanceof AspectContainer container) {
+                    container.addToContainer(aspect, CAPACITY);
+                }
                 return InteractionResult.PASS;
             }
             stack.consume(1, player);
