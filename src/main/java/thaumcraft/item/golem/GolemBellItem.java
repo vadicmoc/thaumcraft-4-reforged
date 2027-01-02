@@ -81,7 +81,11 @@ public class GolemBellItem extends Item {
         }
         GlobalPos pos = GlobalPos.of(level.dimension(), context.getClickedPos());
         if (context.getPlayer().isShiftKeyDown() && Transfer.hasItems(level, context.getClickedPos(), context.getClickedFace())) {
-            golem.setHome(context.getClickedPos().relative(context.getClickedFace()), context.getClickedFace());
+            BlockPos homePos = context.getClickedPos().relative(context.getClickedFace());
+            if (!context.getPlayer().mayUseItemAt(homePos, net.minecraft.core.Direction.UP, context.getItemInHand())) {
+                return InteractionResult.PASS;
+            }
+            golem.setHome(homePos, context.getClickedFace());
             golem.getNavigation().stop();
             golem.rebuildGoals();
             GolemKeys.BELL.set(context.getItemInHand(), selection(golem));
