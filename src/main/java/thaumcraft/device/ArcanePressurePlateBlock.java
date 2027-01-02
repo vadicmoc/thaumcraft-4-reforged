@@ -201,6 +201,9 @@ public class ArcanePressurePlateBlock extends Block implements EntityBlock, Wand
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         BlockState state = level.getBlockState(pos);
         if (state.getValue(POWERED)) {
             return InteractionResult.PASS;
