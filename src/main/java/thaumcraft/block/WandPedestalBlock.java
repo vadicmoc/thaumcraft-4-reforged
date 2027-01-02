@@ -113,7 +113,9 @@ public class WandPedestalBlock extends Block implements EntityBlock {
         if (VisStorage.isStorage(held)) {
             if (!level.isClientSide()) {
                 pedestal.setStack(held.copyWithCount(1));
-                held.shrink(1);
+                if (!player.getAbilities().instabuild) {
+                    held.shrink(1);
+                }
                 player.getInventory().setChanged();
                 level.playSound(null, pedestalPos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, ((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.7F + 1.0F) * 1.6F);
             }
