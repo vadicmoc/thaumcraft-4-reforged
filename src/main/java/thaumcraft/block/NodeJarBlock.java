@@ -73,6 +73,9 @@ public class NodeJarBlock extends Block implements EntityBlock, WandInteractable
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof NodeJarBlockEntity jar) {
             AspectList aspects = jar.getAspects().copy();
             NodeType type = jar.getNodeType();
