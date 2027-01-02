@@ -82,6 +82,9 @@ public class PedestalBlock extends Block implements EntityBlock {
     }
 
     private static InteractionResult interact(Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack held) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (!(level.getBlockEntity(pos) instanceof PedestalBlockEntity pedestal)) {
             return InteractionResult.PASS;
         }
