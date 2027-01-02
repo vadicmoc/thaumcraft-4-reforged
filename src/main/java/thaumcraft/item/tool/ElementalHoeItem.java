@@ -40,7 +40,7 @@ public class ElementalHoeItem extends Item implements Repairable {
             for (int z = -1; z <= 1; z++) {
                 BlockPos target = pos.offset(x, 0, z);
                 BlockHitResult hit = new BlockHitResult(context.getClickLocation().add(x, 0, z), context.getClickedFace(), target, context.isInside());
-                if (super.useOn(new UseOnContext(level, player, context.getHand(), stack, hit)).consumesAction()) {
+                if (Items.DIAMOND_HOE.useOn(new UseOnContext(level, player, context.getHand(), stack, hit)).consumesAction()) {
                     if (level.isClientSide()) {
                         Fx.get().blockSparkle(level, target, TILL_COLOR, 2);
                     }
