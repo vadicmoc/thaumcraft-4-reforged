@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -77,7 +78,12 @@ public class WandPedestalBlock extends Block implements EntityBlock {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof WandPedestalBlockEntity pedestal) {
             BlockState above = level.getBlockState(pos.above());
             if (!above.isAir() && !above.is(ModBlocks.COMPOUND_RECHARGE_FOCUS.get()) && !pedestal.getStack().isEmpty()) {
-                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, pedestal.removeStack());
+                ItemEntity drop = new ItemEntity(
+                    level, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, pedestal.getStack().copy()
+                );
+                if (level.addFreshEntity(drop)) {
+                    pedestal.removeStack();
+                }
             }
         }
         super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
