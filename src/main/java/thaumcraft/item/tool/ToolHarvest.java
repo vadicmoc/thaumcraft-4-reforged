@@ -94,10 +94,11 @@ public final class ToolHarvest {
                 if (state.isAir() || state.getDestroySpeed(level, target) < 0.0F || !effective.test(state)) {
                     continue;
                 }
-                stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
-                destroy(player, target, followColor);
-                if (stack.isEmpty()) {
-                    return;
+                if (destroy(player, target, followColor)) {
+                    stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                    if (stack.isEmpty()) {
+                        return;
+                    }
                 }
             }
         }
