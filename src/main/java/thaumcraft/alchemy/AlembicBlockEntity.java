@@ -97,6 +97,9 @@ public class AlembicBlockEntity extends TcBlockEntity implements AspectContainer
 
     @Override
     public InteractionResult onWandUseOn(Level level, BlockPos pos, Player player, ItemStack wand, Direction side) {
+        if (!level.mayInteract(player, pos)) {
+            return InteractionResult.PASS;
+        }
         if (side.getAxis().isVertical()) {
             return InteractionResult.PASS;
         }
