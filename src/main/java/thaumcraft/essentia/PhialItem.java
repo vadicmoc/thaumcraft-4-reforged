@@ -73,8 +73,11 @@ public class PhialItem extends AspectContainerItem implements AspectProvidingIte
         if (container.takeFromContainer(aspect, CAPACITY)) {
             ItemStack phial = new ItemStack(ModItems.ESSENTIA_PHIAL.get());
             AspectKeys.ASPECTS.set(phial, new AspectList().add(aspect, CAPACITY));
+            if (!give(level, pos, player, phial)) {
+                container.addToContainer(aspect, CAPACITY);
+                return InteractionResult.PASS;
+            }
             stack.consume(1, player);
-            give(level, pos, player, phial);
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_SWIM, SoundSource.PLAYERS, 0.25F, 1.0F);
             player.containerMenu.broadcastChanges();
             return InteractionResult.SUCCESS;
@@ -95,8 +98,11 @@ public class PhialItem extends AspectContainerItem implements AspectProvidingIte
             return InteractionResult.SUCCESS;
         }
         if (jar.addToContainer(aspect, CAPACITY) == 0) {
+            if (!give(level, pos, player, new ItemStack(ModItems.GLASS_PHIAL.get()))) {
+                jar.takeFromContainer(aspect, CAPACITY);
+                return InteractionResult.PASS;
+            }
             stack.consume(1, player);
-            give(level, pos, player, new ItemStack(ModItems.GLASS_PHIAL.get()));
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_SWIM, SoundSource.PLAYERS, 0.25F, 1.0F);
             player.containerMenu.broadcastChanges();
             return InteractionResult.SUCCESS;
@@ -104,9 +110,10 @@ public class PhialItem extends AspectContainerItem implements AspectProvidingIte
         return InteractionResult.PASS;
     }
 
-    private static void give(Level level, BlockPos pos, Player player, ItemStack result) {
-        if (!player.getInventory().add(result)) {
-            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, result));
+    private static boolean give(Level level, BlockPos pos, Player player, ItemStack result) {
+        if (player.getInventory().add(result)) {
+            return true;
         }
+        return level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, result));
     }
 }
