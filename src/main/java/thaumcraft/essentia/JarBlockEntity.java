@@ -104,18 +104,17 @@ public class JarBlockEntity extends TcBlockEntity implements AspectSource, Essen
 
     @Override
     public int addToContainer(Aspect added, int addedAmount) {
-        if (addedAmount == 0) {
+        if (addedAmount <= 0 || !doesContainerAccept(added) || amount > 0 && added != aspect) {
             return addedAmount;
         }
-        int remaining = addedAmount;
-        if (amount < maxAmount && added == aspect || amount == 0) {
-            aspect = added;
-            int accepted = Math.min(remaining, maxAmount - amount);
-            amount += accepted;
-            remaining -= accepted;
+        int accepted = Math.min(addedAmount, maxAmount - amount);
+        if (accepted <= 0) {
+            return addedAmount;
         }
+        aspect = added;
+        amount += accepted;
         sync();
-        return remaining;
+        return addedAmount - accepted;
     }
 
     @Override
