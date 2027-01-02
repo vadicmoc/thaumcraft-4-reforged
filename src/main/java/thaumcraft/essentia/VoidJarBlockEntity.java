@@ -29,23 +29,17 @@ public class VoidJarBlockEntity extends JarBlockEntity {
 
     @Override
     public int addToContainer(Aspect added, int addedAmount) {
-        boolean changed = getAmount() < getMaxAmount();
-        if (addedAmount == 0) {
+        if (addedAmount <= 0 || !doesContainerAccept(added) || getAmount() > 0 && added != getAspect()) {
             return addedAmount;
         }
-        int remaining = addedAmount;
-        if (added == getAspect() || getAmount() == 0) {
-            setAspect(added);
-            setAmount(getAmount() + remaining);
-            remaining = 0;
-            if (getAmount() > getMaxAmount()) {
-                setAmount(getMaxAmount());
-            }
+        int accepted = Math.min(addedAmount, getMaxAmount() - getAmount());
+        if (accepted <= 0) {
+            return addedAmount;
         }
-        if (changed) {
-            sync();
-        }
-        return remaining;
+        setAspect(added);
+        setAmount(getAmount() + accepted);
+        sync();
+        return addedAmount - accepted;
     }
 
     @Override
