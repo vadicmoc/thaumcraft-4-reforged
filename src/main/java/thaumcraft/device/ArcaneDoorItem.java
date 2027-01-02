@@ -36,8 +36,11 @@ public class ArcaneDoorItem extends Item {
             return InteractionResult.FAIL;
         }
         int orientation = Mth.floor((player.getYRot() + 180.0F) * 4.0F / 360.0F - 0.5) & 3;
-        if (!level.isClientSide()) {
-            place(level, pos, orientation, player);
+        if (level.isClientSide()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (!place(level, pos, orientation, player)) {
+            return InteractionResult.FAIL;
         }
         context.getItemInHand().shrink(1);
         return InteractionResult.SUCCESS;
@@ -53,7 +56,7 @@ public class ArcaneDoorItem extends Item {
             && level.getBlockState(pos.above()).canBeReplaced();
     }
 
-    public static void place(Level level, BlockPos pos, int orientation, Player player) {
+    public static boolean place(Level level, BlockPos pos, int orientation, Player player) {
         ArcaneDoorBlock block = ModBlocks.ARCANE_DOOR.get();
         int stepX = OFFSETS[orientation][0];
         int stepZ = OFFSETS[orientation][1];
@@ -71,18 +74,27 @@ public class ArcaneDoorItem extends Item {
             .setValue(ArcaneDoorBlock.OPEN, false)
             .setValue(ArcaneDoorBlock.POWERED, false)
             .setValue(ArcaneDoorBlock.HALF, DoubleBlockHalf.LOWER);
-        level.setBlock(pos, lower, 2);
+        BlockState originalLower = level.getBlockState(pos);
+        BlockState originalUpper = level.getBlockState(above);
+        if (!level.setBlock(pos, lower, 3)) {
+            return false;
+        }
+        if (!level.setBlock(above, lower.setValue(ArcaneDoorBlock.HALF, DoubleBlockHalf.UPPER), 3)) {
+            level.setBlock(pos, originalLower, 3);
+            return false;
+        }
         OwnedBlockEntity owned = OwnedBlockEntity.at(level, pos);
-        if (owned != null) {
-            owned.setOwner(player.getUUID());
-        }
-        level.setBlock(above, lower.setValue(ArcaneDoorBlock.HALF, DoubleBlockHalf.UPPER), 2);
         OwnedBlockEntity ownedAbove = OwnedBlockEntity.at(level, above);
-        if (ownedAbove != null) {
-            ownedAbove.setOwner(player.getUUID());
+        if (owned == null || ownedAbove == null) {
+            level.setBlock(pos, originalLower, 3);
+            level.setBlock(above, originalUpper, 3);
+            return false;
         }
+        owned.setOwner(player.getUUID());
+        ownedAbove.setOwner(player.getUUID());
         level.updateNeighborsAt(pos, block);
         level.updateNeighborsAt(above, block);
+        return true;
     }
 
     private static boolean solid(Level level, BlockPos pos) {
