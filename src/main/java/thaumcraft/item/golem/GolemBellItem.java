@@ -64,6 +64,10 @@ public class GolemBellItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         var selection = GolemKeys.BELL.get(context.getItemInHand());
         if (context.getPlayer() == null) return InteractionResult.PASS;
+        // Do not allow the bell to set golem homes or markers on protected blocks.
+        if (!context.getPlayer().mayUseItemAt(context.getClickedPos(), context.getClickedFace(), context.getItemInHand())) {
+            return InteractionResult.PASS;
+        }
         if (!(context.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
         if (selection == null) {
             ring(level, context.getClickedPos());
