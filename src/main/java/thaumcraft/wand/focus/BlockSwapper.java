@@ -94,21 +94,33 @@ public final class BlockSwapper {
         if (state != swap.source() || slot < 0) {
             return false;
         }
+        BlockState placed = LootBlock.stateForStack(swap.target());
+        if (level.getBlockEntity(pos) != null || !level.setBlock(pos, placed, Block.UPDATE_ALL)) {
+            return false;
+        }
         if (!player.isCreative()) {
+            ItemStack removed = player.getInventory().removeItem(slot, 1);
+            if (removed.isEmpty()) {
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+                return false;
+            }
+            if (!wandItem.consumeAllVis(wand, player, focus.getVisCost(focusStack), true, false)) {
+                if (!player.getInventory().add(removed)) {
+                    level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), removed));
+                }
+                level.setBlock(pos, state, Block.UPDATE_ALL);
+                return false;
+            }
             int fortune = Wands.getFocusTreasure(wand);
             boolean silk = focus.isUpgradedWith(focusStack, FocusUpgradeType.SILKTOUCH);
-            player.getInventory().removeItem(slot, 1);
             List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, FocusUtils.harvestTool(level, fortune, silk));
             for (ItemStack drop : drops) {
                 if (!player.getInventory().add(drop)) {
                     level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop));
                 }
             }
-            wandItem.consumeAllVis(wand, player, focus.getVisCost(focusStack), true, false);
         }
         Block block = Block.byItem(swap.target().getItem());
-        BlockState placed = LootBlock.stateForStack(swap.target());
-        level.setBlock(pos, placed, Block.UPDATE_ALL);
         block.setPlacedBy(level, pos, placed, player, swap.target());
         ModNetwork.sendToNear(level, null, pos.getX(), pos.getY(), pos.getZ(), 32.0, new BlockSparkleFxPayload(pos, SPARKLE_COLOR));
         level.levelEvent(2001, pos, Block.getId(swap.source()));
