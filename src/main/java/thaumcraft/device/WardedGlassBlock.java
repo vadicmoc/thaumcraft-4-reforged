@@ -48,9 +48,15 @@ public class WardedGlassBlock extends TransparentBlock implements EntityBlock, W
         }
         if (!level.isClientSide()) {
             BlockState state = level.getBlockState(pos);
-            level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(this)));
+            ItemEntity drop = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(this));
+            if (!level.addFreshEntity(drop)) {
+                return InteractionResult.PASS;
+            }
+            if (!level.removeBlock(pos, false)) {
+                drop.discard();
+                return InteractionResult.PASS;
+            }
             level.levelEvent(2001, pos, Block.getId(state));
-            level.removeBlock(pos, false);
         }
         return InteractionResult.SUCCESS;
     }
