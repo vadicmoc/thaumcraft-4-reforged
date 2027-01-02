@@ -45,12 +45,13 @@ public class HandMirrorItem extends Item {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (level.getBlockEntity(pos) instanceof MirrorBlockEntity) {
-            MirrorKeys.LINK.set(stack, GlobalPos.of(level.dimension(), pos));
-            level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 1.0F, 2.0F);
-            player.sendSystemMessage(Component.translatable("tc.handmirrorlinked").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-            player.inventoryMenu.broadcastChanges();
+        if (!(level.getBlockEntity(pos) instanceof MirrorBlockEntity)) {
+            return InteractionResult.PASS;
         }
+        MirrorKeys.LINK.set(stack, GlobalPos.of(level.dimension(), pos));
+        level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 1.0F, 2.0F);
+        player.sendSystemMessage(Component.translatable("tc.handmirrorlinked").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+        player.inventoryMenu.broadcastChanges();
         return InteractionResult.SUCCESS;
     }
 
