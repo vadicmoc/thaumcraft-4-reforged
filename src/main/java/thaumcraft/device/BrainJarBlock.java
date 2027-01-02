@@ -83,9 +83,8 @@ public class BrainJarBlock extends Block implements EntityBlock {
             jar.setEatDelay(40);
             if (!level.isClientSide()) {
                 int released = level.getRandom().nextInt(Math.min(jar.getXp() + 1, 64));
-                if (released > 0) {
+                if (released > 0 && jar.release(released)) {
                     jar.setXp(jar.getXp() - released);
-                    jar.release(released);
                     jar.sync();
                 }
                 level.playSound(null, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F, ModSounds.JAR.get(), SoundSource.BLOCKS, 0.2F, 1.0F);
